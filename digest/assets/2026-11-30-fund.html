@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>증안펀드 — 돈은 걷는데 방아쇠는 어디 있나</title>
+<style>
+  :root{
+    --text:#2C2C2B; --text2:#7D7A75; --canvas:#FFFFFF; --soft:#F9F8F7; --surface2:#F0EFED;
+    --border:#E6E5E3; --blue:#2783DE; --blue-soft:#E5F2FC; --orange:#D5803B; --orange-soft:#FBEBDE;
+    --red:#E56458; --red-soft:#FCE9E7; --green:#46A171; --green-soft:#E8F1EC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Apple SD Gothic Neo",Roboto,sans-serif;color:var(--text);background:var(--canvas);line-height:1.5;font-size:16px}
+  .wrap{max-width:960px;margin:0 auto;padding:24px 24px 32px}
+  .eyebrow{font-size:13px;font-weight:600;color:var(--blue);letter-spacing:.04em;margin-bottom:6px}
+  h1{font-size:24px;line-height:1.3;margin-bottom:6px}
+  .sub{font-size:15px;color:var(--text2);margin-bottom:20px}
+  .section-title{font-size:17px;font-weight:700;margin:26px 0 12px}
+  .section-title:first-of-type{margin-top:0}
+
+  /* 단계 흐름도 */
+  .flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+  .step{flex:1 1 150px;min-width:136px;border-radius:10px;padding:12px;font-size:13.5px;font-weight:600;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:4px}
+  .step small{font-weight:500;font-size:12px;opacity:.85}
+  .step.done{background:var(--green-soft);color:#2F7A52}
+  .step.now{background:var(--blue-soft);color:#1B6BB8;box-shadow:inset 0 0 0 2px #9CC9ED}
+  .step.locked{background:var(--red-soft);color:#B23F34}
+  .step.after{background:var(--surface2);color:#6E6B66}
+  .arrow{align-self:center;color:#B9B6B1;font-size:16px;font-weight:700}
+  .note{margin-top:10px;font-size:13px;color:var(--text2)}
+  .note b{color:var(--text)}
+
+  /* 막대 비교 */
+  .bars{border:1px solid var(--border);border-radius:12px;padding:18px 20px;background:var(--soft)}
+  .bar-row{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .bar-row:last-child{margin-bottom:0}
+  .bar-label{flex:0 0 150px;font-size:13.5px;font-weight:600}
+  .bar-label small{display:block;font-weight:500;font-size:12px;color:var(--text2)}
+  .bar-track{flex:1 1 auto;background:var(--surface2);border-radius:99px;height:26px;position:relative;overflow:hidden}
+  .bar-fill{height:100%;border-radius:99px;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap}
+  .f-now{background:var(--blue)}
+  .f-low{background:var(--orange)}
+  .f-trigger{background:var(--red)}
+  .divider{border-top:1px dashed var(--border);margin:14px 0}
+
+  /* 타임라인 */
+  .tl{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+  .tl-item{flex:1 1 150px;min-width:140px;border:1px solid var(--border);border-radius:10px;padding:12px 14px;background:var(--soft)}
+  .tl-item .when{font-size:12px;font-weight:700;color:var(--blue);margin-bottom:4px}
+  .tl-item .what{font-size:13.5px}
+  .tl-item .what b{display:block;margin-bottom:2px}
+  .tl-item .what span{color:var(--text2);font-size:12.5px}
+  .tl-item.today{background:var(--blue-soft);border-color:#CBE3F8}
+  .tl-item.today .when{color:#15528C}
+  .tl-item.next{background:var(--surface2)}
+  .tl-item.next .when{color:var(--text2)}
+  .t-arrow{align-self:center;color:#B9B6B1;font-size:16px;font-weight:700}
+
+  /* 이력 표 */
+  table{width:100%;border-collapse:collapse;font-size:13.5px;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+  th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--border)}
+  th{background:var(--surface2);font-size:12.5px;font-weight:700;color:var(--text2)}
+  tr:last-child td{border-bottom:none}
+  td b{color:var(--text)}
+  .tag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px}
+  .tag.fired{background:var(--red-soft);color:#B23F34}
+  .tag.idle{background:var(--green-soft);color:#2F7A52}
+
+  .paradox{margin-top:16px;background:var(--blue-soft);border-radius:10px;padding:12px 16px;font-size:14px;color:#1B6BB8}
+  .paradox b{color:#15528C}
+  .paradox > b:first-child{display:block;margin-bottom:2px;font-size:14.5px;color:#1B6BB8}
+  .warn{margin-top:12px;background:var(--red-soft);border-radius:10px;padding:12px 16px;font-size:14px;color:#B23F34}
+  .warn b{color:#8E2F26}
+  .warn > b:first-child{display:block;margin-bottom:2px;font-size:14.5px;color:#B23F34}
+
+  .foot{margin-top:20px;font-size:12.5px;color:var(--text2)}
+  @media (max-width:640px){
+    .wrap{padding:16px 16px 24px}
+    h1{font-size:21px}
+    .bar-label{flex:0 0 112px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">2026.11.30 데일리 뉴스 · 시각자료</div>
+  <h1>🛡️ 증안펀드 — 돈은 걷는데, 방아쇠는 어디 있어?</h1>
+  <div class="sub">어제 10조 7,600억 전액에 '돈 내라'는 호출이 걸렸어. 그런데 걷은 돈을 쏠 수 있는 규정상 기준은 아직 코스피 1,500선이야 — 세 칸이 왜 따로 움직이는지 한 장으로</div>
+
+  <div class="section-title">① 약속 → 돈 → 방아쇠, 세 칸은 따로 움직여</div>
+  <div class="flow">
+    <div class="step done">① 약정<small>"필요하면 내겠다"는 약속<br>10조 7,600억</small></div>
+    <div class="arrow">→</div>
+    <div class="step done">② 캐피털콜<small>약속을 현금으로 바꾸는 호출<br>어제(11/29) 결정</small></div>
+    <div class="arrow">→</div>
+    <div class="step now">③ 납입<small>계좌에 돈이 실제로 꽂히는 단계<br>오늘(11/30) 확정 예정</small></div>
+    <div class="arrow">→</div>
+    <div class="step locked">④ 발동 요건<small>⊘ 여기서 걸려 있어<br>지침상 '코스피 1,500선 아래'</small></div>
+    <div class="arrow">→</div>
+    <div class="step after">⑤ 시장 매수<small>그래야 실제로 주식을 사<br>1990·2003·2008 세 번뿐</small></div>
+  </div>
+  <div class="note">뉴스에서 "증안펀드 10조"라고 하면 보통 ①을 말해. 어제 넘어간 건 ②고, 오늘 ③이 확정돼. <b>돈이 모였다 ≠ 주식을 산다</b>— 사이에 ④가 한 칸 더 있어서, 걷어도 규정이 안 바뀌면 쏠 수가 없어.</div>
+
+  <div class="section-title">② 그 방아쇠가 지금 얼마나 멀리 있냐면</div>
+  <div class="bars">
+    <div class="bar-row">
+      <div class="bar-label">현재 코스피<small>11/27 종가 · 4,900선 위</small></div>
+      <div class="bar-track"><div class="bar-fill f-now" style="width:98%">약 4,900</div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">이번 급락 장중 저점<small>11/23 · −5.81%, 사이드카 발동</small></div>
+      <div class="bar-track"><div class="bar-fill f-low" style="width:92%">4,586.80</div></div>
+    </div>
+    <div class="divider"></div>
+    <div class="bar-row">
+      <div class="bar-label">지침상 발동 기준<small>2020년에 정한 선 · 그 뒤로 안 고쳤어</small></div>
+      <div class="bar-track"><div class="bar-fill f-trigger" style="width:30%">1,500</div></div>
+    </div>
+  </div>
+  <div class="note">기준은 2020년 코스피에 맞춰 만든 숫자고, 지수는 그 뒤로 세 배 넘게 올랐어. <b>지금 지수가 반토막 나도 1,500선엔 못 닿아</b>— 그래서 어제 회의에서 같이 손댄 게 금액이 아니라 <b>발동 요건</b>이야.</div>
+
+  <div class="section-title">③ 새 기준을 공개하지 않는 이유</div>
+  <div class="paradox"><b>🔎 바닥을 알려주면, 거기까지 팔려</b>어제 지침 개정을 논의했지만 내용은 <b>비공개</b>야. 기준을 밝히면 그게 <b>"이 선까지는 안 받아준다"는 안내</b>가 돼서, 시장은 그 선까지는 팔아도 된다고 읽어. 받아 줄 쪽이 <b>어디에 있을지 모를 때</b> 급히 파는 게 가장 무섭거든 — 그래서 숨기는 게 이 장치 성능의 일부야.</div>
+
+  <div class="section-title">④ 실제로 쏜 적은 세 번, 그리고 2020년</div>
+  <table>
+    <tr><th>시점</th><th>상황</th><th>집행</th></tr>
+    <tr><td><b>1990 · 2003 · 2008</b></td><td>증시 급락 국면</td><td><span class="tag fired">투입</span> 세 차례</td></tr>
+    <tr><td><b>2020</b> (코로나)</td><td>약정 10조 7,600억 조성</td><td><span class="tag idle">거의 미집행</span> 1조 원대만 걷고 반환</td></tr>
+    <tr><td><b>2026 · 지금</b></td><td>AI 거품 공포 · 11월 급락</td><td>캐피털콜 단계 — <b>18년 만의 투입 준비</b></td></tr>
+  </table>
+  <div class="note">2020년이 중요해. <b>거의 안 쓰고 돌려줬는데도 증시는 먼저 돌아섰어</b>— 받아 줄 쪽이 있다는 기대만으로 급매가 줄었기 때문이야. 증안펀드의 효과는 쏜 돈의 크기보다 <b>"쏠 수도 있다"는 상태</b>에서 나와.</div>
+
+  <div class="section-title">⑤ 이 돈이 어디서 나와서 나한테 뭐가 오나</div>
+  <div class="tl">
+    <div class="tl-item"><div class="when">출처</div><div class="what"><b>5대 금융지주 등 금융권</b><span>지주 몫 약정 4조 7,000억 · 최대 2배 증액 검토</span></div></div>
+    <div class="t-arrow">→</div>
+    <div class="tl-item"><div class="when">묶이는 돈</div><div class="what"><b>은행 자본이 주식으로</b><span>그만큼은 대출·배당에 못 쓰는 돈이야</span></div></div>
+    <div class="t-arrow">→</div>
+    <div class="tl-item today"><div class="when">나한테</div><div class="what"><b>하방이 '보장'되는 건 아니야</b><span>낙폭 속도를 늦추는 장치일 뿐</span></div></div>
+    <div class="t-arrow">→</div>
+    <div class="tl-item next"><div class="when">볼 자리</div><div class="what"><b>오늘 회의 · 증액 여부</b><span>10조 7,600억 → 최대 20조원대?</span></div></div>
+  </div>
+
+  <div class="warn"><b>⚠️ 헷갈리면 안 되는 한 가지</b>증안펀드는 <b>바닥을 만드는 장치가 아니라 공포의 속도를 늦추는 장치</b>야. 이번 11월만 봐도 23일 −3.31%(장중 −5.81%) → 24일 ＋6.32% → 25일 −6%대로 하루 만에 왕복했어. 이런 장에서 "정부가 받쳐 준다"를 <b>내 연금·펀드의 하방 보장</b>으로 읽으면 안 돼.</div>
+
+  <div class="foot">※ 이해를 돕기 위한 개략도 · 2026.11.30 데일리 딥다이브 내용 기반. 캐피털콜·발동요건 재논의는 11/29 금융권 보도, 30일 '금융권 시장안정 긴급점검회의'와 증액 검토는 같은 보도의 전망이야(개최 전 작성). 막대 길이는 5,000을 100%로 둔 상대 비교이고, 현재 지수는 4,900선 기준 근사치야.</div>
+</div>
+</body>
+</html>
