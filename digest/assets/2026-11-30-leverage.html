@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2배 ETF가 지수를 흔드는 법</title>
+<style>
+  :root{
+    --text:#2C2C2B; --text2:#7D7A75; --canvas:#FFFFFF; --soft:#F9F8F7; --surface2:#F0EFED;
+    --border:#E6E5E3; --blue:#2783DE; --blue-soft:#E5F2FC; --orange:#D5803B; --orange-soft:#FBEBDE;
+    --red:#E56458; --red-soft:#FCE9E7; --green:#46A171; --green-soft:#E8F1EC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Apple SD Gothic Neo",Roboto,sans-serif;color:var(--text);background:var(--canvas);line-height:1.5;font-size:16px}
+  .wrap{max-width:960px;margin:0 auto;padding:24px 24px 32px}
+  .eyebrow{font-size:13px;font-weight:600;color:var(--blue);letter-spacing:.04em;margin-bottom:6px}
+  h1{font-size:24px;line-height:1.3;margin-bottom:6px}
+  .sub{font-size:15px;color:var(--text2);margin-bottom:20px}
+  .section-title{font-size:17px;font-weight:700;margin:26px 0 12px}
+  .section-title:first-of-type{margin-top:0}
+
+  /* 숫자 카드 */
+  .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .num{border:1px solid var(--border);border-radius:10px;padding:12px 14px;background:var(--soft)}
+  .num .v{font-size:19px;font-weight:700;margin-bottom:2px}
+  .num .k{font-size:12.5px;color:var(--text2)}
+  .num.hot .v{color:#C6493E}
+
+  /* 메커니즘 */
+  .mech{border:1px solid var(--border);border-radius:12px;padding:18px 20px;background:var(--canvas)}
+  .mstep{display:flex;gap:14px;align-items:flex-start;position:relative;padding-bottom:18px}
+  .mstep:last-of-type{padding-bottom:0}
+  .mstep::before{content:"";position:absolute;left:15px;top:34px;bottom:2px;width:2px;background:var(--border)}
+  .mstep:last-of-type::before{display:none}
+  .mnum{flex:0 0 32px;width:32px;height:32px;border-radius:50%;background:var(--blue-soft);color:#1B6BB8;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+  .mstep.hot .mnum{background:var(--red-soft);color:#C6493E}
+  .mtxt{padding-top:4px;font-size:14.5px}
+  .mtxt b{font-size:15px}
+  .mtxt .mdesc{display:block;font-size:13.5px;color:var(--text2);margin-top:2px}
+  .paradox{margin-top:16px;background:var(--red-soft);border-radius:10px;padding:12px 16px;font-size:14px;color:#B23F34}
+  .paradox b{display:block;margin-bottom:2px;font-size:14.5px}
+
+  /* 표 */
+  table{width:100%;border-collapse:collapse;font-size:14px;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+  th,td{padding:10px 12px;text-align:center;border-bottom:1px solid var(--border)}
+  th{background:var(--surface2);font-size:13px;color:var(--text2);font-weight:700}
+  td:first-child{text-align:left;font-weight:600}
+  tr:last-child td{border-bottom:none}
+  .up{color:#2F7A52;font-weight:700}
+  .down{color:#C6493E;font-weight:700}
+  .tnote{margin-top:10px;font-size:13px;color:var(--text2)}
+  .tnote b{color:var(--text)}
+
+  /* 타임라인 */
+  .timeline{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
+  .t-item{flex:1 1 190px;border:1px solid var(--border);border-radius:10px;padding:12px 14px;background:var(--soft)}
+  .t-item .when{font-size:12.5px;font-weight:700;color:var(--blue);margin-bottom:2px}
+  .t-item .what{font-size:14px}
+  .t-item.next{background:var(--blue-soft);border-color:#CBE3F8}
+  .t-arrow{align-self:center;color:#B9B6B1;font-size:16px;font-weight:700}
+
+  .foot{margin-top:20px;font-size:12.5px;color:var(--text2)}
+  @media (max-width:640px){
+    .wrap{padding:16px 16px 24px}
+    h1{font-size:21px}
+    .nums{grid-template-columns:repeat(2,1fr)}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">2026.11.30 데일리 뉴스 · 시각자료</div>
+  <h1>📉 2배 ETF가 지수를 흔드는 법</h1>
+  <div class="sub">6월 9000선에서 11월 4700선까지 — 왜 '정부 책임론'이 ETF 한 상품을 가리키는지 한 장으로 보기</div>
+
+  <div class="section-title">올해 코스피가 남긴 숫자</div>
+  <div class="nums">
+    <div class="num hot"><div class="v">−47%</div><div class="k">6월 고점(9000선) 대비 11/25 저점</div></div>
+    <div class="num hot"><div class="v">3,600조</div><div class="k">6월 이후 사라진 시가총액(추산)</div></div>
+    <div class="num"><div class="v">43일</div><div class="k">하루에 ±5% 넘게 움직인 거래일</div></div>
+    <div class="num"><div class="v">103 / 11</div><div class="k">사이드카 / 서킷브레이커 발동</div></div>
+  </div>
+
+  <div class="section-title">① 쏠림이 증폭기로 바뀌는 경로</div>
+  <div class="mech">
+    <div class="mstep">
+      <div class="mnum">1</div>
+      <div class="mtxt"><b>단일종목 2배 ETF 상장 (5월 27일)</b><span class="mdesc">삼성전자·SK하이닉스 하루 등락을 2배로 따라가는 상품이 열렸어</span></div>
+    </div>
+    <div class="mstep">
+      <div class="mnum">2</div>
+      <div class="mtxt"><b>개인 자금이 한 달 만에 8조 9,000억 원 유입</b><span class="mdesc">6월 중순 운용자산 — SK하이닉스 9.15조 · 삼성전자 5.22조</span></div>
+    </div>
+    <div class="mstep">
+      <div class="mnum">3</div>
+      <div class="mtxt"><b>운용사는 '2배'를 매일 다시 맞춰야 해 (리밸런싱)</b><span class="mdesc">주가가 오른 날은 노출을 더 늘리려 사고, 내린 날은 줄이려 팔아 — 방향이 항상 그날 흐름과 같은 쪽</span></div>
+    </div>
+    <div class="mstep">
+      <div class="mnum">4</div>
+      <div class="mtxt"><b>두 종목의 하루 변동 폭이 커짐</b><span class="mdesc">오를 땐 더 오르고 내릴 땐 더 내리는 꼬리가 붙음</span></div>
+    </div>
+    <div class="mstep hot">
+      <div class="mnum">5</div>
+      <div class="mtxt"><b>그 두 종목이 코스피 시총의 약 60%</b><span class="mdesc">연초 37%대 → 6월 60% 근처. 두 종목이 흔들리면 지수 전체가 흔들려</span></div>
+    </div>
+    <div class="paradox"><b>⚠️ 그래서 '정부 책임론'</b>상품을 허가한 쪽이 쏠림을 키웠다는 지적이야. 금융감독원장도 "드러누워서라도 막았어야 했다"고 했어. 업계는 "변동성에 영향은 줬지만 근본 원인은 아니다"라고 반박해 — 세계적 AI·반도체 의심이 먼저였다는 거지.</div>
+  </div>
+
+  <div class="section-title">② 롤러코스터 자체가 손실이 되는 이유</div>
+  <table>
+    <thead>
+      <tr><th>100만 원을 넣었다면</th><th>첫날 ＋10%</th><th>다음 날 −10%</th><th>이틀 뒤 잔액</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>그냥 지수를 따라가는 상품</td><td class="up">110만</td><td class="down">99만</td><td><b>99만 원</b> (−1%)</td></tr>
+      <tr><td>하루 등락 2배 상품</td><td class="up">120만</td><td class="down">96만</td><td><b>96만 원</b> (−4%)</td></tr>
+    </tbody>
+  </table>
+  <div class="tnote">2배는 <b>'기간 전체'가 아니라 '하루'를 두 배로 따라가</b>. 올랐다 내렸다를 반복하면 두 배로 커진 손실이 작아진 원금에 다시 곱해져서, 지수가 제자리로 돌아와도 내 잔액은 돌아오지 않아 — 손실 −2%가 아니라 −4%가 되는 자리. 올해 ±5% 넘는 날이 43일이었으니 이 구멍이 계속 벌어진 셈이야.</div>
+
+  <div class="section-title">③ 지금 어디쯤이야</div>
+  <div class="timeline">
+    <div class="t-item"><div class="when">6월</div><div class="what">코스피 <b>9000선</b> 돌파 — 사상 최고</div></div>
+    <div class="t-arrow">→</div>
+    <div class="t-item"><div class="when">11/25</div><div class="what"><b>4,697.51</b> — 10개월 만의 최저</div></div>
+    <div class="t-arrow">→</div>
+    <div class="t-item"><div class="when">11/27</div><div class="what"><b>4,915.68</b>(＋4.34%) — 증안펀드 증액 기대</div></div>
+    <div class="t-arrow">→</div>
+    <div class="t-item next"><div class="when">12/3</div><div class="what"><b>엔비디아 미 상원 청문회</b> — 첫 고비</div></div>
+  </div>
+
+  <div class="foot">※ 이해를 돕기 위한 개략도 · 2026.11.30 오늘의 딥다이브 내용 기반</div>
+</div>
+</body>
+</html>
