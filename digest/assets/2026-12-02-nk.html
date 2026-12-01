@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>44년 만의 국빈 방중 — 열차가 지난 길과 빠진 단어</title>
+<style>
+  :root{
+    --text:#2C2C2B; --text2:#7D7A75; --canvas:#FFFFFF; --soft:#F9F8F7; --surface2:#F0EFED;
+    --border:#E6E5E3; --blue:#2783DE; --blue-soft:#E5F2FC; --orange:#D5803B; --orange-soft:#FBEBDE;
+    --red:#E56458; --red-soft:#FCE9E7; --green:#46A171; --green-soft:#E8F1EC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Apple SD Gothic Neo",Roboto,sans-serif;color:var(--text);background:var(--canvas);line-height:1.5;font-size:16px}
+  .wrap{max-width:960px;margin:0 auto;padding:24px 24px 32px}
+  .eyebrow{font-size:13px;font-weight:600;color:var(--blue);letter-spacing:.04em;margin-bottom:6px}
+  h1{font-size:24px;line-height:1.3;margin-bottom:6px}
+  .sub{font-size:15px;color:var(--text2);margin-bottom:20px}
+  .section-title{font-size:17px;font-weight:700;margin:28px 0 12px}
+  .section-title:first-of-type{margin-top:0}
+
+  .card{border:1px solid var(--border);border-radius:12px;background:var(--canvas);overflow:hidden}
+  .map-scroll{overflow-x:auto}
+  .map-scroll svg{display:block;min-width:720px;width:100%;height:auto}
+  .legend{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;padding:12px 16px;border-top:1px solid var(--border);background:var(--soft);font-size:13px;color:var(--text2)}
+  .legend .item{display:flex;align-items:center;gap:8px}
+  .dash-sample{display:inline-block;width:34px;height:0;border-top:3px dashed var(--red)}
+  .dot-sample{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--blue)}
+  .dot-sample.border{background:var(--red)}
+
+  /* 비교 카드 */
+  .vs-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .vs{border:1px solid var(--border);border-radius:12px;padding:15px 17px;background:var(--soft)}
+  .badge{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;margin-bottom:7px}
+  .badge.top{background:var(--red-soft);color:#C6493E}
+  .badge.mid{background:var(--surface2);color:var(--text2)}
+  .vs h3{font-size:15.5px;margin-bottom:5px}
+  .vs p{font-size:13.5px;color:var(--text2)}
+  .vs p b{color:var(--text)}
+  .vs p + p{margin-top:7px}
+
+  /* 타임라인 */
+  .timeline{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}
+  .t-item{flex:1 1 150px;border:1px solid var(--border);border-radius:10px;padding:12px 13px;background:var(--soft)}
+  .t-item .when{font-size:12px;font-weight:700;color:var(--blue);margin-bottom:4px}
+  .t-item .what{font-size:13px;color:var(--text2)}
+  .t-item .what b{color:var(--text)}
+  .t-arrow{align-self:center;color:#B9B6B1;font-size:16px;font-weight:700}
+
+  /* 들어간 말 / 빠진 말 */
+  .words{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .wbox{border-radius:12px;padding:15px 17px;border:1px solid var(--border)}
+  .wbox.inw{background:var(--green-soft);border-color:#CBE3D4}
+  .wbox.outw{background:var(--red-soft);border-color:#F3CFCA}
+  .wbox h3{font-size:15px;margin-bottom:8px}
+  .wbox ul{list-style:none;font-size:13.5px;color:var(--text2)}
+  .wbox li{padding-left:16px;position:relative;margin-bottom:5px}
+  .wbox li::before{content:"·";position:absolute;left:4px;font-weight:700}
+  .wbox li b{color:var(--text)}
+
+  /* 영향 흐름도 */
+  .flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+  .step{flex:1 1 150px;min-width:140px;border-radius:10px;padding:12px;font-size:13.5px;font-weight:600;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:4px}
+  .step small{font-weight:500;font-size:12px;opacity:.85}
+  .step.s1{background:var(--blue-soft);color:#1B6BB8}
+  .step.s2,.step.s3{background:var(--orange-soft);color:#9A5620}
+  .step.s4{background:var(--red-soft);color:#B23F34}
+  .arrow{align-self:center;color:#B9B6B1;font-size:16px;font-weight:700}
+  .foot{margin-top:22px;font-size:12.5px;color:var(--text2)}
+
+  @media (max-width:640px){
+    .wrap{padding:16px 16px 24px}
+    h1{font-size:21px}
+    .vs-grid,.words{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">2026.12.02 데일리 뉴스 · 시각자료</div>
+  <h1>🚂 평양에서 베이징까지, 열차가 지난 길</h1>
+  <div class="sub">44년 만의 국빈 방중 — 어디를 어떻게 건넜고, 발표문에서 어떤 단어가 빠졌는지 한 장으로 보기</div>
+
+  <div class="section-title">① 개략 지도 — 압록강 국경을 열차로 건넜어</div>
+  <div class="card">
+    <div class="map-scroll">
+      <svg viewBox="0 0 760 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="평양에서 신의주·단둥을 거쳐 선양·베이징으로 가는 열차 경로 개략 지도">
+        <!-- 바다 -->
+        <rect x="0" y="0" width="760" height="390" fill="#E5F2FC"/>
+        <!-- 중국 본토 -->
+        <path d="M0,0 L560,0 L575,60 L545,120 L560,175 L520,215 L470,250 L430,300 L360,340 L250,370 L120,390 L0,390 Z" fill="#F4F2EF" stroke="#DCD9D4" stroke-width="1.5"/>
+        <!-- 한반도 -->
+        <path d="M575,60 L640,40 L700,70 L720,130 L700,200 L690,270 L660,330 L625,355 L600,320 L605,255 L585,200 L560,175 L545,120 Z" fill="#FBEBDE" stroke="#E6C9AC" stroke-width="1.5"/>
+        <!-- 압록강 국경선 -->
+        <path d="M545,120 L560,175 L585,200" fill="none" stroke="#E56458" stroke-width="3" stroke-dasharray="2 4"/>
+        <!-- 라벨: 지역 -->
+        <text x="150" y="70" font-size="19" font-weight="700" fill="#8F8B85" font-family="sans-serif">중국</text>
+        <text x="648" y="118" font-size="16" font-weight="700" fill="#B0804F" font-family="sans-serif">북한</text>
+        <text x="650" y="300" font-size="15" font-weight="700" fill="#B0804F" font-family="sans-serif">한국</text>
+        <text x="420" y="200" font-size="14" fill="#6FA8D8" font-family="sans-serif">황해(서해)</text>
+        <text x="730" y="215" font-size="13" fill="#6FA8D8" font-family="sans-serif" text-anchor="end">동해</text>
+        <!-- 열차 경로 -->
+        <path d="M606,152 L556,148 L470,120 L330,105 L190,112" fill="none" stroke="#E56458" stroke-width="3.5" stroke-dasharray="9 7" stroke-linecap="round"/>
+        <polygon points="190,112 204,106 204,118" fill="#E56458"/>
+        <!-- 지점: 평양 -->
+        <circle cx="614" cy="158" r="7" fill="#2783DE"/>
+        <text x="626" y="163" font-size="14.5" font-weight="700" fill="#2C2C2B" font-family="sans-serif">평양</text>
+        <text x="626" y="180" font-size="12" fill="#7D7A75" font-family="sans-serif">11/30 밤 출발</text>
+        <!-- 지점: 신의주-단둥 국경 -->
+        <circle cx="556" cy="148" r="8.5" fill="#E56458"/>
+        <circle cx="556" cy="148" r="14" fill="none" stroke="#E56458" stroke-width="2"/>
+        <text x="480" y="186" font-size="14" font-weight="700" fill="#C6493E" font-family="sans-serif">신의주 ↔ 단둥</text>
+        <text x="480" y="203" font-size="12" fill="#7D7A75" font-family="sans-serif">압록강 다리 · 12/1 오전 1시 통과</text>
+        <!-- 지점: 선양 -->
+        <circle cx="398" cy="110" r="6" fill="#2783DE"/>
+        <text x="380" y="96" font-size="13.5" font-weight="700" fill="#2C2C2B" font-family="sans-serif">선양</text>
+        <!-- 지점: 베이징 -->
+        <circle cx="190" cy="112" r="8" fill="#2783DE"/>
+        <text x="168" y="98" font-size="15" font-weight="700" fill="#2C2C2B" font-family="sans-serif" text-anchor="end">베이징</text>
+        <text x="168" y="115" font-size="12" fill="#7D7A75" font-family="sans-serif" text-anchor="end">12/1 오후 도착 · 인민대회당 환영식</text>
+        <!-- 거리 메모 -->
+        <text x="330" y="140" font-size="12" fill="#7D7A75" font-family="sans-serif">전용열차 · 평양→베이징 약 1,300km, 20시간 안팎</text>
+      </svg>
+    </div>
+    <div class="legend">
+      <span class="item"><span class="dash-sample"></span> 전용열차 경로</span>
+      <span class="item"><span class="dot-sample border"></span> 국경 통과 지점(압록강)</span>
+      <span class="item"><span class="dot-sample"></span> 주요 도시</span>
+      <span class="item">※ 정밀 지도가 아니라 위치 관계만 보는 개략도야</span>
+    </div>
+  </div>
+
+  <div class="section-title">② 왜 비행기가 아니라 열차야?</div>
+  <div class="vs-grid">
+    <div class="vs">
+      <span class="badge mid">실무 이유</span>
+      <h3>통제할 수 있는 이동 수단</h3>
+      <p>전용열차는 경로·정차·보안을 북한이 직접 관리할 수 있어. 항공은 영공 통과 허가와 공항 보안을 남의 손에 맡겨야 해.</p>
+      <p>선대(김일성·김정일)가 쓴 이동 방식을 그대로 따른다는 <b>상징</b>도 같이 붙어.</p>
+    </div>
+    <div class="vs">
+      <span class="badge top">이번의 차이</span>
+      <h3>'국빈' 자격이라는 등급</h3>
+      <p>국빈 방문(state visit)은 공식 환영식·국빈만찬까지 붙는 <b>최고 예우 등급</b>이야. 실무 성과를 따내는 자리보다 <b>관계를 공개 선언하는 자리</b>에 가까워.</p>
+      <p>북 최고지도자의 국빈 방중은 <b>1982년 9월 김일성</b> 이후 <b>44년 만</b>. 시진핑의 6월 국빈 방북에 대한 '화답' 성격이야.</p>
+    </div>
+  </div>
+
+  <div class="section-title">③ 발표문에 들어간 말과 빠진 말</div>
+  <div class="words">
+    <div class="wbox inw">
+      <h3>✅ 들어간 말</h3>
+      <ul>
+        <li>김정은: 북중관계를 대외정책 <b>제1 전략순위</b>로</li>
+        <li>시진핑: 북한에 <b>확고한 지지</b> · "관계의 확실성으로 외부의 불확실성에 대응"</li>
+        <li><b>국경 인프라</b> 건설 · 인적 왕래 · <b>물류 편의</b> 확대</li>
+        <li>최근 개통한 <b>신압록강대교</b>를 성과로 언급</li>
+        <li>지난달 미·중·러 3자 정상회담을 김정은이 "높이 평가"</li>
+      </ul>
+    </div>
+    <div class="wbox outw">
+      <h3>❌ 빠진 말</h3>
+      <ul>
+        <li><b>한반도 비핵화</b> — 중국 측 발표문에 없음</li>
+        <li><b>핵 문제</b>·북미 대화에 대한 언급</li>
+        <li>이행 일정이 붙은 <b>구체적 합의문</b></li>
+        <li>지난달 3자 회담 때도 선언문에서 <b>한반도</b>가 빠졌어 — 같은 흐름</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-title">④ 이게 나한테 오는 경로</div>
+  <div class="flow">
+    <div class="step s1">비핵화 문구 빠짐<small>북한을 '비핵화 대상'이 아니라 현상으로 다루는 쪽</small></div>
+    <div class="arrow">→</div>
+    <div class="step s2">국경·물류 협력 확대<small>단둥–신의주 교역이 제재 틀의 빈틈을 넓힘</small></div>
+    <div class="arrow">→</div>
+    <div class="step s3">한국은 협상 테이블 밖<small>미·중·러 선언문에도 한반도가 없었음</small></div>
+    <div class="arrow">→</div>
+    <div class="step s4">지정학 할인(코리아 디스카운트)<small>같은 실적에도 한국 주식·원화에 붙는 위험 가산이 커질 수 있어</small></div>
+  </div>
+
+  <div class="section-title">⑤ 일정</div>
+  <div class="timeline">
+    <div class="t-item"><div class="when">11/30 밤</div><div class="what"><b>평양 출발</b> — 리설주·조용원·최선희 동행</div></div>
+    <div class="t-arrow">→</div>
+    <div class="t-item"><div class="when">12/1 오전 1시</div><div class="what">신의주–단둥 <b>압록강 교량 통과</b>(한국시간)</div></div>
+    <div class="t-arrow">→</div>
+    <div class="t-item"><div class="when">12/1 오후</div><div class="what">베이징역 도착 · <b>인민대회당 환영식</b>·정상회담</div></div>
+    <div class="t-arrow">→</div>
+    <div class="t-item"><div class="when">12/3</div><div class="what">북한 귀환 전망(<b>국정원 보고</b>)</div></div>
+  </div>
+
+  <div class="foot">출처: 조선중앙통신 보도 인용 국내 기사(경향·MBC·뉴스핌·파이낸셜뉴스 등) 2026년 12월 1일, 국가정보원 국회 보고. 도착 시각은 매체마다 차이가 있어. 지도는 위치 관계만 보여 주는 개략도이고, 경로 선은 실제 노선을 정확히 따라 그린 게 아니야.</div>
+</div>
+</body>
+</html>
