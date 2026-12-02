@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>버핏의 '눈덩이' — 가치투자가 쌓이는 방식</title>
+<style>
+  :root{
+    --text:#2C2C2B; --text2:#7D7A75; --canvas:#FFFFFF; --soft:#F9F8F7; --surface2:#F0EFED;
+    --border:#E6E5E3; --blue:#2783DE; --blue-soft:#E5F2FC; --orange:#D5803B; --orange-soft:#FBEBDE;
+    --red:#E56458; --red-soft:#FCE9E7; --green:#46A171; --green-soft:#E8F1EC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Apple SD Gothic Neo",Roboto,sans-serif;color:var(--text);background:var(--canvas);line-height:1.5;font-size:16px}
+  .wrap{max-width:900px;margin:0 auto;padding:22px 22px 28px}
+  .eyebrow{font-size:13px;font-weight:600;color:var(--blue);letter-spacing:.04em;margin-bottom:6px}
+  h1{font-size:22px;line-height:1.3;margin-bottom:6px}
+  .sub{font-size:14.5px;color:var(--text2);margin-bottom:18px}
+
+  .mech{border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--canvas)}
+  .mstep{display:flex;gap:14px;align-items:flex-start;position:relative;padding-bottom:16px}
+  .mstep:last-of-type{padding-bottom:0}
+  .mstep::before{content:"";position:absolute;left:15px;top:34px;bottom:2px;width:2px;background:var(--border)}
+  .mstep:last-of-type::before{display:none}
+  .mnum{flex:0 0 32px;width:32px;height:32px;border-radius:50%;background:var(--blue-soft);color:#1B6BB8;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+  .mstep.hot .mnum{background:var(--green-soft);color:#2F7A52}
+  .mtxt{padding-top:4px;font-size:14.5px}
+  .mtxt b{font-size:15px}
+  .mtxt .mdesc{display:block;font-size:13.5px;color:var(--text2);margin-top:2px}
+
+  .quote{margin-top:16px;background:var(--orange-soft);border-radius:10px;padding:12px 16px;font-size:14px;color:#8A4E1E}
+  .quote b{display:block;margin-bottom:2px;font-size:14.5px}
+
+  .foot{margin-top:16px;font-size:12.5px;color:var(--text2)}
+  @media (max-width:640px){
+    .wrap{padding:16px 14px 22px}
+    h1{font-size:19px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">2026.12.03 데일리 뉴스 · 시각자료</div>
+  <h1>❄️ 버핏의 '눈덩이' — 가치투자가 쌓이는 방식</h1>
+  <div class="sub">60대 이후에 자산 대부분이 쌓인 이유, 네 단계로 보기</div>
+
+  <div class="mech">
+    <div class="mstep">
+      <div class="mnum">1</div>
+      <div class="mtxt"><b>저평가된 좋은 회사를 찾는다</b><span class="mdesc">시장이 일시적으로 낮게 매긴 가격, 회사의 본질 가치는 그대로</span></div>
+    </div>
+    <div class="mstep">
+      <div class="mnum">2</div>
+      <div class="mtxt"><b>싸다고 바로 안 판다 — 오래 들고 간다</b><span class="mdesc">버핏의 대표 보유 종목 다수가 수십 년 보유</span></div>
+    </div>
+    <div class="mstep">
+      <div class="mnum">3</div>
+      <div class="mtxt"><b>번 돈을 다시 그 안에 넣는다(복리)</b><span class="mdesc">이자가 이자를 낳고, 그 이자가 또 이자를 낳는 효과</span></div>
+    </div>
+    <div class="mstep hot">
+      <div class="mnum">4</div>
+      <div class="mtxt"><b>시간이 지날수록 증가 속도가 빨라진다</b><span class="mdesc">자산 대부분이 60대 이후에 쌓인 이유 — 눈덩이는 처음엔 작지만 굴린 시간이 길수록 불어나는 양이 커짐</span></div>
+    </div>
+  </div>
+
+  <div class="quote"><b>"인생은 눈덩이와 같다. 중요한 건 눈이 아니라 언덕의 길이다."</b>버핏이 자신의 복리 철학을 설명할 때 든 비유야 — 눈(초기 자본)보다 굴리는 시간(언덕의 길이)이 더 크게 작용한다는 뜻.</div>
+
+  <div class="foot">※ 이해를 돕기 위한 개략도 · 2026.12.03 오늘의 딥다이브 내용 기반</div>
+</div>
+</body>
+</html>
