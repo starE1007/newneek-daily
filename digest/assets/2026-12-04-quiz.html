@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026.12.04 오늘의 뉴스 퀴즈</title>
+<style>
+  :root{
+    --text:#2C2C2B; --text2:#7D7A75; --canvas:#FFFFFF; --soft:#F9F8F7; --surface2:#F0EFED;
+    --border:#E6E5E3; --blue:#2783DE; --blue-soft:#E5F2FC; --orange:#D5803B; --orange-soft:#FBEBDE;
+    --red:#E56458; --red-soft:#FCE9E7; --green:#46A171; --green-soft:#E8F1EC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Apple SD Gothic Neo",Roboto,sans-serif;color:var(--text);background:var(--canvas);line-height:1.5;font-size:16px}
+  .wrap{max-width:720px;margin:0 auto;padding:22px 20px 32px}
+  .eyebrow{font-size:13px;font-weight:600;color:var(--blue);letter-spacing:.04em;margin-bottom:6px}
+  h1{font-size:21px;line-height:1.3;margin-bottom:4px}
+  .sub{font-size:14px;color:var(--text2);margin-bottom:18px}
+
+  .qcard{border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--soft);margin-bottom:14px}
+  .qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .qnum{font-size:12.5px;font-weight:700;color:var(--blue);background:var(--blue-soft);padding:2px 9px;border-radius:99px}
+  .qtype{font-size:12px;color:var(--text2)}
+  .qtext{font-size:15px;font-weight:600;margin-bottom:12px}
+
+  .opt{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:9px;padding:10px 12px;margin-bottom:8px;background:var(--canvas);cursor:pointer;font-size:14px;transition:border-color .15s,background .15s}
+  .opt:hover{border-color:var(--blue)}
+  .opt input{accent-color:var(--blue)}
+  .opt.picked{border-color:var(--blue);background:var(--blue-soft)}
+  .opt.correct{border-color:var(--green);background:var(--green-soft)}
+  .opt.wrong{border-color:var(--red);background:var(--red-soft)}
+
+  .sa-input{width:100%;border:1px solid var(--border);border-radius:9px;padding:10px 12px;font-size:14px;font-family:inherit}
+  .sa-input:focus{outline:none;border-color:var(--blue)}
+  .sa-input.correct{border-color:var(--green);background:var(--green-soft)}
+  .sa-input.wrong{border-color:var(--red);background:var(--red-soft)}
+
+  .explain{display:none;margin-top:10px;font-size:13.5px;color:var(--text2);background:var(--surface2);border-radius:8px;padding:10px 12px}
+  .explain.show{display:block}
+  .explain b{color:var(--text)}
+
+  .btnrow{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+  button{font-family:inherit;font-size:14.5px;font-weight:700;border-radius:99px;padding:11px 20px;border:none;cursor:pointer}
+  #submitBtn{background:var(--blue);color:#fff}
+  #submitBtn:disabled{background:#B9D4EC;cursor:default}
+  #retryBtn{background:var(--surface2);color:var(--text)}
+
+  .score{display:none;margin-top:16px;border-radius:12px;padding:16px 18px;background:var(--blue-soft);font-size:15px;font-weight:700;color:#1B6BB8}
+  .score.show{display:block}
+  .score span{font-weight:400;font-size:13px;color:var(--text2);display:block;margin-top:4px}
+
+  @media (max-width:640px){
+    .wrap{padding:16px 14px 24px}
+    h1{font-size:19px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">2026.12.04 데일리 뉴스 · 퀴즈</div>
+  <h1>🧠 오늘의 뉴스 퀴즈</h1>
+  <div class="sub">암기 말고 이해! 객관식 4문제 + 주관식 1문제. 제출하면 바로 채점 · 해설이 떠.</div>
+
+  <div id="quizArea"></div>
+
+  <div class="btnrow">
+    <button id="submitBtn">제출하고 채점하기</button>
+    <button id="retryBtn">🔄 새 문제 출제</button>
+  </div>
+  <div class="score" id="score"></div>
+</div>
+<script>
+
+const MC_BANK = [
+
+  { id:'jaechohwan-base', variants:[
+    { q:'재초환 부담금이 재건축 단지 가격을 끌어내리는 경로를 가장 정확히 설명한 것은?',
+      opts:['부담금이 \'앞으로 오를 것으로 계산된 이익\'에 매겨지기 때문에, 청구서가 도착하면 그 기대수익에서 부담금만큼 빠져 단지의 프리미엄이 깎인다',
+            '부담금을 내지 못한 조합원의 주택이 즉시 공매로 넘어가면서 시세보다 낮은 거래가 지수에 반영된다',
+            '부담금이 매수자에게 승계되도록 설계돼 있어, 사는 사람이 내야 할 세금만큼 호가를 깎아 부르기 때문이다',
+            '부담금 부과 단지는 일정 기간 매매가 금지돼, 거래가 끊긴 단지의 가격이 통계에서 하락으로 잡힌다'],
+      answer:0,
+      explain:'재초환은 <b>실현된 이익이 아니라 계산된(예상) 이익</b>에 매겨져. 그래서 청구서가 곧 기대수익의 차감이 되고, 프리미엄이 깎이면서 급매가 나와. 매매 금지나 공매 같은 장치는 없어.' },
+    { q:'"재초환은 이익을 걷으려는 제도인데 오히려 이익의 근거를 깎았다"는 평가가 나오는 이유로 가장 알맞은 것은?',
+      opts:['부담금이 이익이 생긴다는 전제로 설계됐는데, 청구서가 도착한 순간 기대수익이 줄어들어 그 전제 자체가 흔들렸기 때문',
+            '정부가 부담금을 걷는 대신 재건축 용적률을 함께 낮춰 사업 규모를 줄였기 때문',
+            '부담금 수입이 해당 단지의 재건축 공사비로 다시 투입되도록 규정돼 있기 때문',
+            '부담금이 조합이 아니라 시공사에 부과돼 공사비 인상으로 전가되기 때문'],
+      answer:0,
+      explain:'제도는 "이익이 난다"를 전제로 설계됐어. 그런데 예정액 통보 자체가 기대수익을 깎아버려서, 걷으려던 이익의 근거를 먼저 흔든 셈이야.' },
+  ]},
+
+  { id:'why-gangnam-first', variants:[
+    { q:'서울 전체는 −0.01%인데 송파가 −0.57%로 유독 크게 빠진 이유를 가장 잘 설명한 것은?',
+      opts:['부담금 예정액을 통보받은 재건축 단지가 그 지역에 몰려 있어 매물이 늘었는데, 금리·대출 규제로 받아줄 매수세가 동시에 줄었기 때문',
+            '송파가 서울에서 아파트 가구 수가 가장 많아 지수를 끌어내리는 가중치가 가장 크기 때문',
+            '송파에만 스트레스 DSR이 추가로 적용돼 다른 구보다 대출 한도가 더 줄었기 때문',
+            '송파의 재건축 단지가 모두 리모델링으로 전환해 재건축 기대가 완전히 사라졌기 때문'],
+      answer:0,
+      explain:'공급(매물) 쪽에서는 <b>재초환 청구서</b>가, 수요 쪽에서는 <b>금리·대출 규제</b>가 동시에 작동했어. 둘이 겹친 자리가 재건축 단지 밀집 지역이라 거기부터 먼저 꺾인 거야. 스트레스 DSR은 수도권 공통이야.' },
+    { q:'송파·강남3구는 내리는데 노원·성북은 아직 오르는 상황을 읽는 방식으로 가장 적절한 것은?',
+      opts:['서울이 통째로 싸지는 국면이 아니라, 비싼 쪽이 먼저 빠지고 수요가 중저가 쪽으로 흘러가는 국면으로 봐야 한다',
+            '지역별 수치가 엇갈리는 것은 통계 표본 오류이므로, 서울 전체 지수만 신뢰해야 한다',
+            '중저가 지역이 오르는 것은 재초환 부담금이 그 지역에도 곧 부과된다는 선반영 신호다',
+            '고가 지역의 하락은 일시적이고 중저가 지역의 상승이 곧 전 지역으로 확산된다는 뜻이다'],
+      answer:0,
+      explain:'방향이 갈리는 게 핵심이야. 고가·재건축에서 눌린 수요가 사라지는 게 아니라 <b>아래로 이동</b>해. 7월에 본 \'똘똘한 한 채\' 쏠림이 거꾸로 도는 장면이기도 해.' },
+  ]},
+
+  { id:'direction-not-size', variants:[
+    { q:'−0.01%라는 거의 0에 가까운 수치가 뉴스가 된 이유로 가장 알맞은 것은?',
+      opts:['하락 폭보다 95주 만에 상승에서 하락으로 방향이 바뀌었다는 점이 의미가 있기 때문',
+            '−0.01%는 통계적으로 측정 가능한 최대 하락 폭이어서 실제로는 매우 큰 변동이기 때문',
+            '주간 지수가 마이너스로 가면 정부가 자동으로 규제를 해제하는 기준이기 때문',
+            '0.01%가 서울 아파트 총액으로 환산하면 수십조원 규모라 금액 자체가 크기 때문'],
+      answer:0,
+      explain:'폭은 거의 0이야. 의미는 <b>방향 전환</b>에 있어 — 95주(약 1년 10개월) 동안 한 번도 안 꺾였던 흐름이 돌아섰다는 신호지. 자동 규제 해제 같은 기준은 없어.' },
+  ]},
+
+  { id:'won-yen', variants:[
+    { q:'원·엔이 100엔당 824원까지 내려간 것이 한국 인바운드(방한 관광)에 부담이 되는 이유는?',
+      opts:['같은 엔화를 들고 와도 바꿀 수 있는 원화가 줄어들어, 일본인 입장에서 한국의 물가가 비싸지기 때문',
+            '엔화 가치가 낮아지면 일본인의 한국 입국 시 환전 수수료율이 자동으로 올라가기 때문',
+            '원·엔 환율이 떨어지면 한국 항공사가 일본 노선 운항을 줄여야 하기 때문',
+            '엔저가 이어지면 일본 정부가 자국민의 해외 지출에 세금을 부과하기 때문'],
+      answer:0,
+      explain:'핵심은 <b>구매력</b>이야. 100엔으로 받던 원화가 줄면 일본인에게 한국이 비싸져. 올해 방한 일본인이 늘어난 배경이 "한국이 싸다"였으니, 그 전제가 흔들리는 거지.' },
+    { q:'원화는 강세, 엔화는 약세로 방향이 갈린 배경으로 본문이 든 설명과 가장 가까운 것은?',
+      opts:['한국은 반도체 흑자로 달러가 유입되는 반면, 일본은 무역적자에 미·일 금리 격차까지 벌어져 있다',
+            '한국은행과 일본은행이 공동으로 원화 강세·엔화 약세를 유도하는 통화 협정을 맺었다',
+            '일본이 보유한 미국 국채를 대량 매각해 엔화 공급이 급격히 늘어났다',
+            '한국이 외환보유액을 사용해 원화를 사들이며 인위적으로 가치를 끌어올렸다'],
+      answer:0,
+      explain:'두 나라가 서로 반대 방향으로 움직인 결과야 — 한국은 <b>반도체 경상흑자</b>로 달러가 들어오고, 일본은 <b>무역적자 + 미·일 금리차</b>로 엔화가 약해졌어. 그래서 한일 실질환율 격차가 사상 최대가 됐어.' },
+  ]},
+
+  { id:'fomc-independence', variants:[
+    { q:'이번 12월 FOMC가 \'워시 의장의 독립성 시험대\'로 불리는 상황을 가장 정확히 요약한 것은?',
+      opts:['시장은 금리 인상을 유력하게 보는데 대통령은 인하를 요구하고 있어, 정치적 요구와 물가 대응이 반대 방향을 가리키는 상황이다',
+            '대통령이 FOMC 표결에 직접 참여할 수 있게 되어 연준의 결정 구조가 바뀌었기 때문이다',
+            '연준이 금리 결정 권한을 의회로 넘기는 법안이 이번 회의에서 함께 논의되기 때문이다',
+            '워시 의장이 대통령과의 통화 내용을 모두 공개하기로 약속해 회의 내용이 사전에 알려졌기 때문이다'],
+      answer:0,
+      explain:'시장은 25bp <b>인상</b> 확률을 91.5%로 보는데, 대통령은 통화까지 하며 <b>인하</b>를 요구했어. 두 방향이 충돌하는 자리에서 어느 쪽을 따르는지가 독립성 문제가 되는 거야.' },
+  ]},
+
+  { id:'merger-dilution', variants:[
+    { q:'테슬라·스페이스X 합병에서 \'주식 교환비율\'이 최대 쟁점인 이유로 가장 알맞은 것은?',
+      opts:['테슬라를 비싸게 평가할수록 스페이스X가 새로 발행해야 할 주식이 늘어나, 기존 스페이스X 주주의 지분이 그만큼 묽어지기 때문',
+            '교환비율이 정해지면 두 회사의 합산 기업가치가 그에 맞춰 자동으로 조정되기 때문',
+            '교환비율이 높을수록 합병 후 회사가 내야 할 법인세율이 높아지기 때문',
+            '교환비율은 규제 당국이 정하는 값이라 기업이 협상할 수 없기 때문'],
+      answer:0,
+      explain:'주식으로 값을 치르는 합병이라, 한쪽을 비싸게 쳐주면 그만큼 <b>신주</b>를 더 찍어야 해. 발행 주식이 늘면 기존 주주 몫이 줄어드는 <b>희석</b>이 일어나 — 그래서 손익이 갈려.' },
+  ]},
+
+  { id:'rate-to-demand', variants:[
+    { q:'기준금리 인상과 스트레스 DSR이 집값에 영향을 주는 경로를 순서대로 가장 잘 나타낸 것은?',
+      opts:['금리↑ → 주담대 이자↑ · 심사에 적용되는 가산금리로 대출 한도↓ → 매수 여력↓ → 매물을 받아줄 수요 부족',
+            '금리↑ → 은행 예금 이자↓ → 가계 저축↓ → 주택 구입 자금↑ → 매수 수요 증가',
+            '스트레스 DSR↑ → 기존 대출 금리가 소급 인상 → 보유자 전원 강제 매각 → 급락',
+            '금리↑ → 건설사 분양가↓ → 신축 공급 급증 → 기존 아파트 가격 하락'],
+      answer:0,
+      explain:'두 가지가 같은 방향으로 작동해 — 금리는 <b>갚는 비용</b>을 올리고, 스트레스 DSR은 심사 때 가산금리를 얹어 <b>빌릴 수 있는 한도</b>를 줄여. 결과는 매수 여력 축소야. 기존 대출에 소급 적용되진 않아.' },
+  ]},
+];
+
+const SA_BANK = [
+  { q:'재초환에서 이 금액까지는 부담금을 걷지 않는 기준선은 조합원 1인당 평균 얼마야? (숫자＋단위, 예: 8천만원)',
+    accept:['8000만원','8천만원','8,000만원','80000000','8000','8천'],
+    explain:'정답은 <b>8,000만원</b>. 1인당 평균 이익이 이 선을 넘으면 초과분의 최대 50%를 부담금으로 내야 해.' },
+  { q:'재초환 부담금은 이미 손에 쥔 이익이 아니라 어떤 이익에 매겨져? (두~세 글자, 예: ○○된 이익)',
+    accept:['예상','계산','미실현','예상된','기대'],
+    explain:'정답은 <b>예상(계산된·미실현) 이익</b>. 실현되지 않은 이익에 매겨지기 때문에, 집값 기대가 꺾이면 이익은 사라지고 청구서만 남는 구조야.' },
+  { q:'서울 아파트값이 몇 주 만에 하락으로 돌아섰어? (숫자만)',
+    accept:['95','95주'],
+    explain:'정답은 <b>95주</b>(약 1년 10개월). 하락 폭은 −0.01%로 거의 0이지만, 방향이 바뀐 게 핵심이야.' },
+  { q:'11월 다섯째 주에 서울에서 하락률이 가장 컸던 구는 어디야? (두~세 글자)',
+    accept:['송파','송파구'],
+    explain:'정답은 <b>송파구</b>(−0.57%). 4주 연속 낙폭을 키웠고, 부담금 예정액을 통보받은 재건축 단지가 몰려 있는 지역이야.' },
+  { q:'원·엔 환율이 100엔당 몇 원까지 내려가 19년 만에 최저가 됐어? (숫자만)',
+    accept:['824','824원'],
+    explain:'정답은 <b>824원</b>(12/2 종가). 2007년 12월 이후 최저로, 일본인 입장에서는 한국 물가가 그만큼 비싸진다는 뜻이야.' },
+  { q:'테슬라·스페이스X 합병에서 기존 주주 지분이 묽어지는 현상을 뭐라고 해? (두 글자)',
+    accept:['희석','희석화'],
+    explain:'정답은 <b>희석</b>. 주식으로 값을 치르면 신주 발행이 늘고, 그만큼 기존 주주의 지분율이 낮아져. 그래서 교환비율이 최대 쟁점이야.' },
+  { q:'변동금리 주담대의 금리 기준이 되는, 12월 중순에 11월분이 공시되는 지표 이름은? (세 글자)',
+    accept:['코픽스','COFIX','cofix'],
+    explain:'정답은 <b>코픽스</b>(COFIX). 은행들의 자금 조달 비용을 모은 지표야. 변동금리 빚이 있으면 공시일과 내 금리 변경일을 같이 봐 둬야 해.' },
+  { q:'재초환 부담 때문에 재건축 대신 선택지로 떠오르고 있는 정비 방식은? (네 글자)',
+    accept:['리모델링','리모'],
+    explain:'정답은 <b>리모델링</b>. 골조를 남기고 고치는 방식이라 초과이익 환수 대상에서 비켜날 수 있어서, 부담금이 커진 단지에서 대안으로 거론되고 있어.' },
+];
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+let current = [];
+
+function buildQuiz(){
+  current = [];
+  const pickedConcepts = shuffle(MC_BANK).slice(0,4);
+  pickedConcepts.forEach(c=>{
+    const variant = c.variants[Math.floor(Math.random()*c.variants.length)];
+    const optOrder = shuffle(variant.opts.map((text,idx)=>({text,idx})));
+    current.push({
+      type:'mc',
+      q: variant.q,
+      opts: optOrder.map(o=>o.text),
+      answerIdx: optOrder.findIndex(o=>o.idx===variant.answer),
+      explain: variant.explain,
+    });
+  });
+  const sa = SA_BANK[Math.floor(Math.random()*SA_BANK.length)];
+  current.push({ type:'sa', q: sa.q, accept: sa.accept, explain: sa.explain });
+
+  render();
+}
+
+function render(){
+  const area = document.getElementById('quizArea');
+  area.innerHTML = '';
+  current.forEach((item,i)=>{
+    const card = document.createElement('div');
+    card.className = 'qcard';
+    card.dataset.idx = i;
+    let inner = `<div class="qhead"><span class="qnum">Q${i+1}</span><span class="qtype">${item.type==='mc' ? '객관식' : '주관식 · 단답형'}</span></div>`;
+    inner += `<div class="qtext">${item.q}</div>`;
+    if(item.type==='mc'){
+      item.opts.forEach((opt,oi)=>{
+        inner += `<label class="opt" data-oi="${oi}"><input type="radio" name="q${i}" value="${oi}">${opt}</label>`;
+      });
+    } else {
+      inner += `<input type="text" class="sa-input" placeholder="답을 입력해줘">`;
+    }
+    inner += `<div class="explain"></div>`;
+    card.innerHTML = inner;
+    area.appendChild(card);
+  });
+
+  area.querySelectorAll('.opt').forEach(label=>{
+    label.addEventListener('click', ()=>{
+      const card = label.closest('.qcard');
+      card.querySelectorAll('.opt').forEach(o=>o.classList.remove('picked'));
+      label.classList.add('picked');
+    });
+  });
+
+  document.getElementById('submitBtn').disabled = false;
+  document.getElementById('score').classList.remove('show');
+}
+
+function grade(){
+  let correctCount = 0;
+  const cards = document.querySelectorAll('.qcard');
+  cards.forEach((card,i)=>{
+    const item = current[i];
+    const explainEl = card.querySelector('.explain');
+    if(item.type==='mc'){
+      const picked = card.querySelector('.opt.picked');
+      const pickedIdx = picked ? parseInt(picked.dataset.oi) : -1;
+      card.querySelectorAll('.opt').forEach(o=>{
+        const oi = parseInt(o.dataset.oi);
+        if(oi === item.answerIdx) o.classList.add('correct');
+        else if(oi === pickedIdx) o.classList.add('wrong');
+      });
+      if(pickedIdx === item.answerIdx) correctCount++;
+    } else {
+      const input = card.querySelector('.sa-input');
+      const val = input.value.trim().toLowerCase().replace(/\s+/g,' ');
+      const ok = val.length>0 && item.accept.some(a=>{
+        const t = a.toLowerCase();
+        if(val === t) return true;
+        if(t.length >= 2 && val.includes(t)) return true;
+        if(val.length >= 2 && t.includes(val)) return true;
+        return false;
+      });
+      input.classList.add(ok ? 'correct' : 'wrong');
+      input.disabled = true;
+      if(ok) correctCount++;
+    }
+    explainEl.innerHTML = `<b>해설.</b> ${item.explain}`;
+    explainEl.classList.add('show');
+  });
+
+  document.querySelectorAll('.opt').forEach(o=>o.style.pointerEvents='none');
+  document.getElementById('submitBtn').disabled = true;
+
+  const scoreEl = document.getElementById('score');
+  scoreEl.innerHTML = `${correctCount} / ${current.length} 문제 정답!<span>다시 풀고 싶으면 '새 문제 출제'를 눌러봐 — 보기 순서와 문제가 바뀌어.</span>`;
+  scoreEl.classList.add('show');
+}
+
+document.getElementById('submitBtn').addEventListener('click', grade);
+document.getElementById('retryBtn').addEventListener('click', buildQuiz);
+
+buildQuiz();
+</script>
+</body>
+</html>
