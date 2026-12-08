@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI가 암호의 틈을 먼저 찾아냈다</title>
+<style>
+  :root{
+    --text:#2C2C2B; --text2:#7D7A75; --canvas:#FFFFFF; --soft:#F9F8F7; --surface2:#F0EFED;
+    --border:#E6E5E3; --blue:#2783DE; --blue-soft:#E5F2FC; --orange:#D5803B; --orange-soft:#FBEBDE;
+    --red:#E56458; --red-soft:#FCE9E7; --green:#46A171; --green-soft:#E8F1EC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Apple SD Gothic Neo",Roboto,sans-serif;color:var(--text);background:var(--canvas);line-height:1.5;font-size:16px}
+  .wrap{max-width:960px;margin:0 auto;padding:24px 24px 32px}
+  .eyebrow{font-size:13px;font-weight:600;color:var(--blue);letter-spacing:.04em;margin-bottom:6px}
+  h1{font-size:24px;line-height:1.3;margin-bottom:6px}
+  .sub{font-size:15px;color:var(--text2);margin-bottom:20px}
+  .section-title{font-size:17px;font-weight:700;margin:26px 0 12px}
+  .section-title:first-of-type{margin-top:0}
+
+  .tax-row{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap}
+  .tax-box{flex:1 1 180px;border:1px solid var(--border);border-radius:10px;padding:12px 14px;background:var(--soft)}
+  .tax-box b{display:block;font-size:14.5px;margin-bottom:2px}
+  .tax-box span{font-size:13px;color:var(--text2)}
+  .tax-op{align-self:center;font-size:20px;font-weight:700;color:#B9B6B1}
+  .tax-box.result{background:var(--blue-soft);border-color:#CBE3F8}
+  .tax-note{margin-top:10px;font-size:13px;color:var(--text2)}
+
+  .mech{border:1px solid var(--border);border-radius:12px;padding:18px 20px;background:var(--canvas)}
+  .mstep{display:flex;gap:14px;align-items:flex-start;position:relative;padding-bottom:18px}
+  .mstep:last-of-type{padding-bottom:0}
+  .mstep::before{content:"";position:absolute;left:15px;top:34px;bottom:2px;width:2px;background:var(--border)}
+  .mstep:last-of-type::before{display:none}
+  .mnum{flex:0 0 32px;width:32px;height:32px;border-radius:50%;background:var(--blue-soft);color:#1B6BB8;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+  .mstep.hot .mnum{background:var(--red-soft);color:#C6493E}
+  .mtxt{padding-top:4px;font-size:14.5px}
+  .mtxt b{font-size:15px}
+  .mtxt .mdesc{display:block;font-size:13.5px;color:var(--text2);margin-top:2px}
+  .paradox{margin-top:16px;background:var(--red-soft);border-radius:10px;padding:12px 16px;font-size:14px;color:#B23F34}
+  .paradox b{display:block;margin-bottom:2px;font-size:14.5px}
+
+  .vs-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .vs{border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--soft)}
+  .vs .badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;margin-bottom:8px}
+  .badge.push{background:var(--red-soft);color:#C6493E}
+  .badge.wait{background:var(--green-soft);color:#2F7A52}
+  .vs h3{font-size:15.5px;margin-bottom:6px}
+  .vs p{font-size:13.5px;color:var(--text2)}
+  .vs p b{color:var(--text)}
+
+  .timeline{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
+  .t-item{flex:1 1 220px;border:1px solid var(--border);border-radius:10px;padding:12px 14px;background:var(--soft)}
+  .t-item .when{font-size:12.5px;font-weight:700;color:var(--blue);margin-bottom:2px}
+  .t-item .what{font-size:14px}
+  .t-item.next{background:var(--blue-soft);border-color:#CBE3F8}
+  .t-arrow{align-self:center;color:#B9B6B1;font-size:16px;font-weight:700}
+
+  .foot{margin-top:20px;font-size:12.5px;color:var(--text2)}
+  @media (max-width:640px){
+    .wrap{padding:16px 16px 24px}
+    .vs-grid{grid-template-columns:1fr}
+    h1{font-size:21px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">2026.12.09 데일리 뉴스 · 시각자료</div>
+  <h1>🔐 AI가 암호의 틈을 먼저 찾아냈다</h1>
+  <div class="sub">위협의 주인공이 '미래의 양자컴퓨터'에서 '지금의 AI'로 바뀐 이유, 한 장으로 보기</div>
+
+  <div class="section-title">공개키 암호 30초 정리</div>
+  <div class="tax-row">
+    <div class="tax-box"><b>공개키</b><span>누구나 볼 수 있는 자물쇠</span></div>
+    <div class="tax-op">+</div>
+    <div class="tax-box"><b>개인키</b><span>나만 아는 열쇠 — 거꾸로 못 풀어</span></div>
+    <div class="tax-op">=</div>
+    <div class="tax-box result"><b>지갑 보안</b><span>열쇠 없인 못 연다는 '수학적 전제'로 잠김</span></div>
+  </div>
+  <div class="tax-note">그동안은 "고성능 양자컴퓨터가 나와야 이 전제가 무너진다"고 봤어 — 그런데 AI가 양자컴퓨터보다 먼저 수학적 빈틈을 건드리기 시작했어.</div>
+
+  <div class="section-title">공포가 가격에 번진 경로</div>
+  <div class="mech">
+    <div class="mstep">
+      <div class="mnum">1</div>
+      <div class="mtxt"><b>앤트로픽, 새 '이론적 공격법' 논문 공개</b><span class="mdesc">11/30 · 미공개 모델로 차세대 암호 수학문제의 빈틈을 찾았다고 발표</span></div>
+    </div>
+    <div class="mstep">
+      <div class="mnum">2</div>
+      <div class="mtxt"><b>오픈AI·앤트로픽 "기존 암호 일부에 수학적 약점"</b><span class="mdesc">12/5 · 당장 위협은 아니라고 선을 그었지만 공개 자체로 불안 확산</span></div>
+    </div>
+    <div class="mstep">
+      <div class="mnum">3</div>
+      <div class="mtxt"><b>미 NSA 등 "암호체계 얼른 바꾸세요"</b><span class="mdesc">12/2 · 빅테크 8곳(오픈AI·구글·애플 등) 공동성명으로 지지</span></div>
+    </div>
+    <div class="mstep hot">
+      <div class="mnum">4</div>
+      <div class="mtxt"><b>암호화폐 시총 2,000억 달러 증발</b><span class="mdesc">12/3~5 · 비트코인 4만 810달러, 한 달 새 −50%대</span></div>
+    </div>
+    <div class="paradox"><b>⚠️ 아직 실제로 뚫린 사례는 없다</b>'언젠가 깨질 수도 있다'는 공포가, '오늘 깨졌다'처럼 가격부터 먼저 반응했어.</div>
+  </div>
+
+  <div class="section-title">엇갈리는 두 반응</div>
+  <div class="vs-grid">
+    <div class="vs">
+      <span class="badge push">곧 닥칠 현실</span>
+      <h3>서두르는 쪽</h3>
+      <p>클라우드플레어는 차세대 암호 전환 목표를 <b>2027년</b>으로 2년 앞당겼어. 주요 코인 진영도 전환책을 서두르는 중.</p>
+    </div>
+    <div class="vs">
+      <span class="badge wait">지나친 우려</span>
+      <h3>신중한 쪽</h3>
+      <p>수학적 약점을 찾았어도 실제로 뚫으려면 <b>막대한 연산·시간</b>이 더 필요해 실질적 위협은 아니라는 반론.</p>
+    </div>
+  </div>
+
+  <div class="section-title">다음 확인 포인트</div>
+  <div class="timeline">
+    <div class="t-item"><div class="when">12/5</div><div class="what">오픈AI·앤트로픽 "수학적 약점 발견" 공개</div></div>
+    <div class="t-arrow">→</div>
+    <div class="t-item"><div class="when">진행 중</div><div class="what">미 정부, AI 기업 암호 연구 규제안 검토</div></div>
+    <div class="t-arrow">→</div>
+    <div class="t-item next"><div class="when">2031년→?</div><div class="what"><b>한국 핵심시스템 전환 목표</b> — 더 당겨야 한다는 지적</div></div>
+  </div>
+
+  <div class="foot">※ 이해를 돕기 위한 개략도 · 2026.12.09 오늘의 딥다이브 내용 기반</div>
+</div>
+</body>
+</html>
