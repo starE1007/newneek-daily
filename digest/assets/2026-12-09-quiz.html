@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026.12.08 오늘의 뉴스 퀴즈</title>
+<style>
+  :root{
+    --text:#2C2C2B; --text2:#7D7A75; --canvas:#FFFFFF; --soft:#F9F8F7; --surface2:#F0EFED;
+    --border:#E6E5E3; --blue:#2783DE; --blue-soft:#E5F2FC; --orange:#D5803B; --orange-soft:#FBEBDE;
+    --red:#E56458; --red-soft:#FCE9E7; --green:#46A171; --green-soft:#E8F1EC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Apple SD Gothic Neo",Roboto,sans-serif;color:var(--text);background:var(--canvas);line-height:1.5;font-size:16px}
+  .wrap{max-width:720px;margin:0 auto;padding:22px 20px 32px}
+  .eyebrow{font-size:13px;font-weight:600;color:var(--blue);letter-spacing:.04em;margin-bottom:6px}
+  h1{font-size:21px;line-height:1.3;margin-bottom:4px}
+  .sub{font-size:14px;color:var(--text2);margin-bottom:18px}
+
+  .qcard{border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--soft);margin-bottom:14px}
+  .qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .qnum{font-size:12.5px;font-weight:700;color:var(--blue);background:var(--blue-soft);padding:2px 9px;border-radius:99px}
+  .qtype{font-size:12px;color:var(--text2)}
+  .qtext{font-size:15px;font-weight:600;margin-bottom:12px}
+
+  .opt{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:9px;padding:10px 12px;margin-bottom:8px;background:var(--canvas);cursor:pointer;font-size:14px;transition:border-color .15s,background .15s}
+  .opt:hover{border-color:var(--blue)}
+  .opt input{accent-color:var(--blue)}
+  .opt.picked{border-color:var(--blue);background:var(--blue-soft)}
+  .opt.correct{border-color:var(--green);background:var(--green-soft)}
+  .opt.wrong{border-color:var(--red);background:var(--red-soft)}
+
+  .sa-input{width:100%;border:1px solid var(--border);border-radius:9px;padding:10px 12px;font-size:14px;font-family:inherit}
+  .sa-input:focus{outline:none;border-color:var(--blue)}
+  .sa-input.correct{border-color:var(--green);background:var(--green-soft)}
+  .sa-input.wrong{border-color:var(--red);background:var(--red-soft)}
+
+  .explain{display:none;margin-top:10px;font-size:13.5px;color:var(--text2);background:var(--surface2);border-radius:8px;padding:10px 12px}
+  .explain.show{display:block}
+  .explain b{color:var(--text)}
+
+  .btnrow{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+  button{font-family:inherit;font-size:14.5px;font-weight:700;border-radius:99px;padding:11px 20px;border:none;cursor:pointer}
+  #submitBtn{background:var(--blue);color:#fff}
+  #submitBtn:disabled{background:#B9D4EC;cursor:default}
+  #retryBtn{background:var(--surface2);color:var(--text)}
+
+  .score{display:none;margin-top:16px;border-radius:12px;padding:16px 18px;background:var(--blue-soft);font-size:15px;font-weight:700;color:#1B6BB8}
+  .score.show{display:block}
+  .score span{font-weight:400;font-size:13px;color:var(--text2);display:block;margin-top:4px}
+
+  @media (max-width:640px){
+    .wrap{padding:16px 14px 24px}
+    h1{font-size:19px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">2026.12.09 데일리 뉴스 · 퀴즈</div>
+  <h1>🧠 오늘의 뉴스 퀴즈</h1>
+  <div class="sub">암기 말고 이해! 객관식 4문제 + 주관식 1문제. 제출하면 바로 채점 · 해설이 떠.</div>
+
+  <div id="quizArea"></div>
+
+  <div class="btnrow">
+    <button id="submitBtn">제출하고 채점하기</button>
+    <button id="retryBtn">🔄 새 문제 출제</button>
+  </div>
+  <div class="score" id="score"></div>
+</div>
+<script>
+
+
+
+
+
+const MC_BANK = [
+
+  { id:'nego-flow', variants:[
+    { q:'반도체 수출이 사상 최대를 기록하자 원·달러 환율이 내려간 경로를 가장 잘 설명한 것은?',
+      opts:['수출이 늘면 한국은행이 기준금리를 자동으로 내리도록 정해져 있어, 그 인하가 환율을 끌어내렸기 때문',
+            '수출 대금으로 받은 달러를 기업이 국내 지출에 쓰려고 원화로 바꾸면서, 시장에 달러를 파는 물량이 늘었기 때문',
+            '수출 대금이 처음부터 원화로 결제돼, 외환시장에 달러가 들어올 일 자체가 없어졌기 때문',
+            '수출이 늘어난 만큼 수입도 같은 규모로 늘어, 달러의 수요와 공급이 동시에 사라졌기 때문'],
+      answer:1,
+      explain:'환율은 달러의 <b>가격표</b>라서 수요·공급으로 움직여. 수출로 들어온 달러가 원화로 바뀌는 과정에서 <b>달러를 파는 쪽</b>이 많아지면 달러값(=환율)이 내려가는 거야.' },
+    { q:'수출기업이 벌어온 달러를 외환시장에 내다 파는 이유로 가장 알맞은 것은?',
+      opts:['기업이 보유한 외화는 일정 기간 안에 전액 매각하도록 법에 정해져 있기 때문',
+            '달러로 들고 있으면 가치가 자동으로 줄어들도록 설계돼 있기 때문',
+            '월급·세금·부품값처럼 국내에서 치러야 할 비용은 원화로 내야 해서, 달러를 원화로 바꿔야 하기 때문',
+            '외환시장에 달러를 팔아야만 다음 수출 계약을 맺을 수 있기 때문'],
+      answer:2,
+      explain:'수출 대금은 달러로 들어오지만 <b>국내에서 쓸 돈은 원화</b>야. 이 환전 수요가 쌓인 게 이른바 네고 물량이고, 그게 환율을 누르는 힘이 돼.' },
+  ]},
+
+  { id:'fx-direction', variants:[
+    { q:'"원·달러 환율이 1,555원에서 1,314원으로 내렸다"와 같은 뜻인 것은?',
+      opts:['달러의 값이 싸졌고, 그만큼 원화의 값은 비싸졌다',
+            '달러의 값이 비싸졌고, 원화의 값도 함께 비싸졌다',
+            '원화의 값이 싸져서 수입품을 사기가 더 어려워졌다',
+            '환율이 내린 폭만큼 한국의 물가 자체가 내려갔다'],
+      answer:0,
+      explain:'환율은 <b>달러 한 장의 원화 가격</b>이야. 숫자가 내려가면 달러가 싸진 것이고, 뒤집어 말하면 원화가 비싸진 거지. 국내 물가와는 다른 얘기야.' },
+    { q:'원화가 비싸졌을 때 나타나는 변화로 가장 알맞게 짝지어진 것은?',
+      opts:['수입품 값과 수출기업의 원화 매출이 둘 다 올라가는 쪽',
+            '수입품 값은 올라가고, 해외여행 비용도 함께 올라가는 쪽',
+            '국내 물가와 해외 물가가 같은 폭으로 내려가는 쪽',
+            '수입 원자재·소비재 값은 내려가는 쪽, 수출기업이 손에 쥐는 원화 매출은 줄어드는 쪽'],
+      answer:3,
+      explain:'원화가 비싸지면 <b>사올 때는 유리하고 팔아서 바꿀 때는 불리해</b>. 그래서 수입물가·해외여행에는 호재, 수출기업의 원화 환산 실적에는 악재로 갈린 효과가 나와.' },
+  ]},
+
+  { id:'now-vs-next', variants:[
+    { q:'반도체 수출이 역대 최대인데도 번스타인이 삼성전자·SK하이닉스 목표주가를 낮춘 이유로 가장 알맞은 것은?',
+      opts:['11월 반도체 수출 실적이 시장 기대에 크게 못 미치게 나왔기 때문',
+            '주가는 지금의 실적 수준보다 앞으로의 방향을 반영하는데, 메모리 가격이 곧 정점을 지날 것으로 봤기 때문',
+            '두 회사에 대한 투자의견을 매도로 낮추면서 목표가도 함께 내린 것이기 때문',
+            '환율이 내려가면 반도체를 수출할 수 없게 되기 때문'],
+      answer:1,
+      explain:'근거는 실적 부진이 아니라 <b>"가격이 곧 정점"</b>이라는 전망이야(낸드 6개월·D램 12개월 내). 투자의견은 오히려 \'시장수익률 상회\'로 유지됐어 — 방향에 대한 판단과 좋고 나쁨은 다른 칸이야.' },
+    { q:'경기민감주(시클리컬)에서 "실적이 가장 좋아 보일 때 주가가 먼저 꺾인다"는 말이 성립하는 이유는?',
+      opts:['실적이 최고치일 때는 거래가 중단돼 가격이 형성되지 않기 때문',
+            '실적이 좋아지면 회사가 주식을 더 많이 발행하도록 규정돼 있기 때문',
+            '실적 발표 뒤에는 주가가 같은 폭으로 조정되게 돼 있기 때문',
+            '시장은 숫자의 수준보다 다음에 좋아질지 나빠질지를 먼저 반영해서, 정점이 보이면 그 전에 값이 움직이기 때문'],
+      answer:3,
+      explain:'핵심은 <b>수준이 아니라 방향</b>이야. 지표가 최고치여도 "여기가 꼭대기"라는 판단이 서면 값은 그보다 앞서 움직여. 좋은 뉴스와 오르는 주가가 늘 같이 가지 않는 이유지.' },
+  ]},
+
+  { id:'balance-counterforce', variants:[
+    { q:'경상수지 흑자가 환율에 영향을 주는 이유로 가장 알맞은 것은?',
+      opts:['흑자가 나면 수입이 제한돼 달러가 빠져나갈 길이 막히기 때문',
+            '흑자 규모만큼 한국은행이 원화를 더 찍어내도록 정해져 있기 때문',
+            '흑자는 외국과 거래하고 남은 달러가 그만큼 국내로 들어왔다는 뜻이라, 달러 공급을 늘리는 쪽으로 작용하기 때문',
+            '경상수지는 집계용 통계일 뿐 실제 달러의 이동과는 상관이 없기 때문'],
+      answer:2,
+      explain:'경상수지는 <b>외국과 주고받고 남은 달러의 순액</b>이야. 흑자가 크다는 건 들어온 달러가 나간 달러보다 많다는 뜻이고, 그 차이가 외환시장의 공급으로 쌓여.' },
+    { q:'수출로 달러가 쏟아져 들어오는데도 환율이 다시 오를 수 있는 이유로 가장 알맞은 것은?',
+      opts:['해외주식 투자나 수입대금처럼 달러를 사려는 수요가 커지면, 공급을 누르고 환율을 밀어 올릴 수 있기 때문',
+            '환율은 수출 실적만으로 결정돼서, 다른 요인은 작동하지 않기 때문',
+            '수출 대금이 들어오는 즉시 같은 금액이 자동으로 국외로 빠져나가기 때문',
+            '경상수지 흑자가 이어지는 동안에는 환율이 고정되도록 돼 있기 때문'],
+      answer:0,
+      explain:'환율은 <b>파는 힘과 사는 힘의 균형</b>이야. 지금은 수출 달러(공급)가 세지만, 해외투자·수입대금 같은 달러 수요가 커지면 균형이 바뀌고 방향도 바뀔 수 있어.' },
+  ]},
+
+];
+
+const SA_BANK = [
+  { q:'12월 7일 원·달러 환율 종가는 얼마야? (숫자만, 예: 1,000.0)',
+    accept:['1314.4','1,314.4','1314'],
+    explain:'정답은 <b>1,314.4원</b>. 2년여 만에 원화가 가장 비싼 수준이야.' },
+  { q:'올해 최고였던 7월 2일 환율에서 12월 7일까지 떨어진 폭은 달러당 몇 원이야? (숫자만)',
+    accept:['241.4','241','241.4원'],
+    explain:'정답은 <b>241.4원</b>. 1,555.8원 → 1,314.4원, 다섯 달 만의 하락이고 비율로는 약 15.5%야.' },
+  { q:'한국은행이 발표한 10월 경상수지 흑자 규모는? (예: ○○○.○억 달러)',
+    accept:['503.6','503.6억','503'],
+    explain:'정답은 <b>503.6억 달러</b>. 월간 기준 역대 2위이고, 작년 10월(75.7억 달러)의 6.6배야.' },
+  { q:'월간 경상수지 흑자 역대 1위를 기록한 달은 올해 몇 월이야? (숫자만)',
+    accept:['9','9월','구월'],
+    explain:'정답은 <b>9월</b>(614.6억 달러). 분기 말에 수출이 몰리는 효과가 겹쳐 10월보다 111억 달러 많았어.' },
+  { q:'11월 반도체 수출액의 전년 동기 대비 증가율은? (숫자만, %)',
+    accept:['265','265%'],
+    explain:'정답은 <b>265%</b>. 금액으로는 629.8억 달러로 역대 최대치였고, 이게 달러 유입의 본체야.' },
+  { q:'수출기업이 받은 달러를 원화로 바꾸려고 시장에 내다 파는 물량을 뭐라고 불러? (두 글자)',
+    accept:['네고','네고물량','네고 물량'],
+    explain:'정답은 <b>네고</b>(물량). 수출 대금을 원화로 환전하는 흐름이고, 이게 쌓이면 환율을 아래로 누르는 힘이 돼.' },
+  { q:'한국은행이 제시한 올해 연간 경상수지 흑자 전망치는? (예: ○,○○○억 달러)',
+    accept:['5000억','5,000억','5000','5천억'],
+    explain:'정답은 <b>5,000억 달러</b>. 1~10월 누적이 이미 3,910.2억 달러로 작년 같은 기간의 4.3배야.' },
+  { q:'바클레이즈가 내다본 내년 말 원·달러 환율 전망치는? (숫자만)',
+    accept:['1230','1,230','1230원'],
+    explain:'정답은 <b>1,230원</b>. 수출 달러의 환전 흐름이 이어진다는 가정이 깔린 숫자야.' },
+  { q:'번스타인이 새로 제시한 삼성전자 목표주가는? (예: ○○만 원)',
+    accept:['23만','23','23만원','23만 원'],
+    explain:'정답은 <b>23만 원</b>(기존 44만 원). SK하이닉스는 270만 원에서 160만 원으로 내렸어.' },
+  { q:'번스타인이 목표주가를 내린 핵심 근거는 메모리 가격이 곧 ○○을 지난다는 전망이야. (두 글자)',
+    accept:['정점','고점','피크'],
+    explain:'정답은 <b>정점</b>. 낸드는 6개월, D램은 12개월 안에 가격이 꼭대기를 찍을 것으로 봤어.' },
+  { q:'실적이 올라갔다 내려갔다 하는 경기민감 업종을 가리키는 말은? (외래어, 예: ○○○○)',
+    accept:['시클리컬','cyclical','경기민감주'],
+    explain:'정답은 <b>시클리컬</b>(경기민감주). 실적의 수준보다 방향이 먼저 주가에 반영돼서, 최고 실적 근처에서 주가가 꺾이는 일이 생겨.' },
+  { q:'12월 8일 기준 원·엔 환율은 100엔당 약 몇 원이야? (숫자만)',
+    accept:['818.6','818','818.60'],
+    explain:'정답은 <b>약 818.6원</b>. 19년 만의 최저 수준이라, 일본 여행은 싸지고 일본 손님에겐 한국이 비싸졌어.' },
+  { q:'외국과 물건·서비스를 주고받고 남은 달러의 순액을 보여주는 지표 이름은? (네 글자)',
+    accept:['경상수지','경상 수지'],
+    explain:'정답은 <b>경상수지</b>. 흑자면 들어온 달러가 나간 달러보다 많다는 뜻이고, 그래서 환율을 아래로 미는 재료가 돼.' },
+];
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+let current = [];
+
+function buildQuiz(){
+  current = [];
+  const pickedConcepts = shuffle(MC_BANK).slice(0,4);
+  pickedConcepts.forEach(c=>{
+    const variant = c.variants[Math.floor(Math.random()*c.variants.length)];
+    const optOrder = shuffle(variant.opts.map((text,idx)=>({text,idx})));
+    current.push({
+      type:'mc',
+      q: variant.q,
+      opts: optOrder.map(o=>o.text),
+      answerIdx: optOrder.findIndex(o=>o.idx===variant.answer),
+      explain: variant.explain,
+    });
+  });
+  const sa = SA_BANK[Math.floor(Math.random()*SA_BANK.length)];
+  current.push({ type:'sa', q: sa.q, accept: sa.accept, explain: sa.explain });
+
+  render();
+}
+
+function render(){
+  const area = document.getElementById('quizArea');
+  area.innerHTML = '';
+  current.forEach((item,i)=>{
+    const card = document.createElement('div');
+    card.className = 'qcard';
+    card.dataset.idx = i;
+    let inner = `<div class="qhead"><span class="qnum">Q${i+1}</span><span class="qtype">${item.type==='mc' ? '객관식' : '주관식 · 단답형'}</span></div>`;
+    inner += `<div class="qtext">${item.q}</div>`;
+    if(item.type==='mc'){
+      item.opts.forEach((opt,oi)=>{
+        inner += `<label class="opt" data-oi="${oi}"><input type="radio" name="q${i}" value="${oi}">${opt}</label>`;
+      });
+    } else {
+      inner += `<input type="text" class="sa-input" placeholder="답을 입력해줘">`;
+    }
+    inner += `<div class="explain"></div>`;
+    card.innerHTML = inner;
+    area.appendChild(card);
+  });
+
+  area.querySelectorAll('.opt').forEach(label=>{
+    label.addEventListener('click', ()=>{
+      const card = label.closest('.qcard');
+      card.querySelectorAll('.opt').forEach(o=>o.classList.remove('picked'));
+      label.classList.add('picked');
+    });
+  });
+
+  document.getElementById('submitBtn').disabled = false;
+  document.getElementById('score').classList.remove('show');
+}
+
+function grade(){
+  let correctCount = 0;
+  const cards = document.querySelectorAll('.qcard');
+  cards.forEach((card,i)=>{
+    const item = current[i];
+    const explainEl = card.querySelector('.explain');
+    if(item.type==='mc'){
+      const picked = card.querySelector('.opt.picked');
+      const pickedIdx = picked ? parseInt(picked.dataset.oi) : -1;
+      card.querySelectorAll('.opt').forEach(o=>{
+        const oi = parseInt(o.dataset.oi);
+        if(oi === item.answerIdx) o.classList.add('correct');
+        else if(oi === pickedIdx) o.classList.add('wrong');
+      });
+      if(pickedIdx === item.answerIdx) correctCount++;
+    } else {
+      const input = card.querySelector('.sa-input');
+      const val = input.value.trim().toLowerCase().replace(/\s+/g,' ');
+      const ok = val.length>0 && item.accept.some(a=>{
+        const t = a.toLowerCase();
+        if(val === t) return true;
+        if(t.length >= 2 && val.includes(t)) return true;
+        if(val.length >= 2 && t.includes(val)) return true;
+        return false;
+      });
+      input.classList.add(ok ? 'correct' : 'wrong');
+      input.disabled = true;
+      if(ok) correctCount++;
+    }
+    explainEl.innerHTML = `<b>해설.</b> ${item.explain}`;
+    explainEl.classList.add('show');
+  });
+
+  document.querySelectorAll('.opt').forEach(o=>o.style.pointerEvents='none');
+  document.getElementById('submitBtn').disabled = true;
+
+  const scoreEl = document.getElementById('score');
+  scoreEl.innerHTML = `${correctCount} / ${current.length} 문제 정답!<span>다시 풀고 싶으면 '새 문제 출제'를 눌러봐 — 보기 순서와 문제가 바뀌어.</span>`;
+  scoreEl.classList.add('show');
+}
+
+document.getElementById('submitBtn').addEventListener('click', grade);
+document.getElementById('retryBtn').addEventListener('click', buildQuiz);
+
+buildQuiz();
+</script>
+</body>
+</html>
