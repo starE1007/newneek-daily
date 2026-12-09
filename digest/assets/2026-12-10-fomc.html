@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>연준이 또 올렸다 — 점도표가 말한 '내년 두 번 더'</title>
+<style>
+  :root{
+    --text:#2C2C2B; --text2:#7D7A75; --canvas:#FFFFFF; --soft:#F9F8F7; --surface2:#F0EFED;
+    --border:#E6E5E3; --blue:#2783DE; --blue-soft:#E5F2FC; --orange:#D5803B; --orange-soft:#FBEBDE;
+    --red:#E56458; --red-soft:#FCE9E7; --green:#46A171; --green-soft:#E8F1EC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Apple SD Gothic Neo",Roboto,sans-serif;color:var(--text);background:var(--canvas);line-height:1.5;font-size:16px}
+  .wrap{max-width:960px;margin:0 auto;padding:24px 24px 32px}
+  .eyebrow{font-size:13px;font-weight:600;color:var(--blue);letter-spacing:.04em;margin-bottom:6px}
+  h1{font-size:24px;line-height:1.3;margin-bottom:6px}
+  .sub{font-size:15px;color:var(--text2);margin-bottom:20px}
+  .section-title{font-size:17px;font-weight:700;margin:28px 0 12px}
+  .section-title:first-of-type{margin-top:0}
+  .note{font-size:13px;color:var(--text2);margin-top:8px}
+
+  /* 전→후 막대 비교 */
+  .cmp{border:1px solid var(--border);border-radius:12px;padding:18px 20px;background:var(--canvas)}
+  .brow{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .brow:last-of-type{margin-bottom:0}
+  .blab{flex:0 0 108px;font-size:13px;font-weight:700;color:var(--text2);text-align:right}
+  .btrack{flex:1 1 auto;background:var(--surface2);border-radius:6px;height:34px;position:relative;overflow:hidden}
+  .bfill{height:100%;border-radius:6px;display:flex;align-items:center;padding:0 12px;color:#fff;font-weight:700;font-size:14px;white-space:nowrap}
+  .bfill.g1{background:#BFBCB7}
+  .bfill.g2{background:var(--blue)}
+  .bfill.g3{background:var(--orange)}
+  .delta{margin-top:14px;background:var(--blue-soft);border-radius:10px;padding:12px 16px;font-size:14px;color:#1B6BB8}
+  .delta b{font-size:15px}
+
+  /* 점(dot) 분포 */
+  .dots{border:1px solid var(--border);border-radius:12px;padding:18px 20px;background:var(--canvas)}
+  .drow{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .drow:last-of-type{margin-bottom:0}
+  .dlab{flex:0 0 108px;font-size:13px;font-weight:700;text-align:right;color:var(--text2)}
+  .dwrap{flex:1 1 auto;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+  .dot{width:16px;height:16px;border-radius:50%;background:var(--blue)}
+  .dot.hi{background:var(--orange)}
+  .dot.lo{background:#BFBCB7}
+  .dcount{font-size:13px;color:var(--text2);margin-left:6px;white-space:nowrap}
+
+  /* 메커니즘 단계 */
+  .mech{border:1px solid var(--border);border-radius:12px;padding:18px 20px;background:var(--canvas)}
+  .mstep{display:flex;gap:14px;align-items:flex-start;position:relative;padding-bottom:18px}
+  .mstep:last-of-type{padding-bottom:0}
+  .mstep::before{content:"";position:absolute;left:15px;top:34px;bottom:2px;width:2px;background:var(--border)}
+  .mstep:last-of-type::before{display:none}
+  .mnum{flex:0 0 32px;width:32px;height:32px;border-radius:50%;background:var(--blue-soft);color:#1B6BB8;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+  .mstep.end .mnum{background:var(--green-soft);color:#2F7A52}
+  .mtxt{padding-top:4px;font-size:14.5px}
+  .mtxt b{font-size:15px}
+  .mtxt .mdesc{display:block;font-size:13.5px;color:var(--text2);margin-top:2px}
+  .counter{margin-top:16px;background:var(--orange-soft);border-radius:10px;padding:12px 16px;font-size:14px;color:#9A5620}
+  .counter b{font-size:14.5px;color:#7A441A}
+  .counter .ct{display:block;margin-bottom:2px;font-weight:700;font-size:14.5px}
+
+  /* 두 신호 비교 */
+  .vs-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .vs{border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--soft)}
+  .vs .badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;margin-bottom:8px}
+  .badge.now{background:var(--red-soft);color:#C6493E}
+  .badge.next{background:var(--blue-soft);color:#1B6BB8}
+  .vs h3{font-size:15.5px;margin-bottom:6px}
+  .vs p{font-size:13.5px;color:var(--text2)}
+  .vs p b{color:var(--text)}
+  .vs p + p{margin-top:8px}
+  .vs .num{font-size:13.5px;color:var(--text);background:var(--canvas);border:1px solid var(--border);border-radius:8px;padding:8px 10px;margin-top:10px;display:block}
+
+  /* 영향 흐름 */
+  .flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+  .step{flex:1 1 150px;min-width:140px;border-radius:10px;padding:12px;font-size:13.5px;font-weight:600;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:4px}
+  .step small{font-weight:500;font-size:12px;opacity:.85}
+  .step.s1{background:var(--blue-soft);color:#1B6BB8}
+  .step.good{background:var(--green-soft);color:#2F7A52}
+  .step.bad{background:var(--red-soft);color:#B23F34}
+  .arrow{align-self:center;color:#B9B6B1;font-size:16px;font-weight:700}
+
+  .foot{margin-top:20px;font-size:12.5px;color:var(--text2)}
+  @media (max-width:640px){
+    .wrap{padding:16px 16px 24px}
+    .vs-grid{grid-template-columns:1fr}
+    h1{font-size:21px}
+    .blab,.dlab{flex:0 0 76px;font-size:12px}
+    .bfill{font-size:12.5px;padding:0 8px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">2026.12.10 데일리 · 딥다이브</div>
+  <h1>연준이 또 올렸어 — 그런데 뉴스는 '내년'이야</h1>
+  <div class="sub">0.25%p 인상은 예고편, 본편은 점도표. 무엇이 바뀌었고 그게 나한테 어떻게 오는지 한눈에</div>
+
+  <div class="section-title">① 오늘 결정된 것 : 금리 한 칸 위로</div>
+  <div class="cmp">
+    <div class="brow">
+      <div class="blab">회의 전</div>
+      <div class="btrack"><div class="bfill g1" style="width:88.9%">3.75 ~ 4.00%</div></div>
+    </div>
+    <div class="brow">
+      <div class="blab">12/10 결정</div>
+      <div class="btrack"><div class="bfill g2" style="width:94.4%">4.00 ~ 4.25%</div></div>
+    </div>
+    <div class="delta">
+      <b>+0.25%p · 위원 12명 만장일치</b> — 올해 두 번째 인상이고, 반대표는 한 장도 없었어.<br>
+      시장은 이걸 <b>95% 넘게</b> 미리 반영해 뒀어. 즉 이 줄은 '새 정보'가 아니야.
+    </div>
+  </div>
+
+  <div class="section-title">② 새 정보는 여기 : 2027년 말 전망이 두 칸 올라갔어</div>
+  <div class="cmp">
+    <div class="brow">
+      <div class="blab">9월 점도표</div>
+      <div class="btrack"><div class="bfill g1" style="width:84.1%">4.1% · 내년 추가 인상 없음</div></div>
+    </div>
+    <div class="brow">
+      <div class="blab">12월 점도표</div>
+      <div class="btrack"><div class="bfill g3" style="width:94.4%">4.6% · 내년 두 번 더</div></div>
+    </div>
+    <div class="delta">
+      석 달 만에 <b>＋0.5%p</b>(＝0.25%p씩 두 칸). 목표 범위로는 <b>4.50~4.75%</b>야.<br>
+      "올해 올리고 내년엔 멈춤" → "<b>내년에도 두 번 더</b>"로 지도가 바뀐 거야.
+    </div>
+    <div class="note">※ 점도표(dot plot) = 연준 위원들이 각자 "적정 금리는 이쯤"이라고 찍은 점을 모아 그린 그림. 약속이 아니라 <b>현재 생각의 평균</b>이고, 시장은 이 중간값을 내년 금리의 기준선으로 삼아.</div>
+  </div>
+
+  <div class="section-title">③ 위원들이 찍은 점 : 2027년 말 금리</div>
+  <div class="dots">
+    <div class="drow">
+      <div class="dlab">3.625%</div>
+      <div class="dwrap">
+        <span class="dot lo"></span>
+        <span class="dcount">1명 — 오히려 두 번 <b>인하</b></span>
+      </div>
+    </div>
+    <div class="drow">
+      <div class="dlab">4.625%</div>
+      <div class="dwrap">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="dcount">9명 — 두 번 인상 (중간값)</span>
+      </div>
+    </div>
+    <div class="drow">
+      <div class="dlab">4.875%</div>
+      <div class="dwrap">
+        <span class="dot hi"></span><span class="dot hi"></span><span class="dot hi"></span><span class="dot hi"></span><span class="dot hi"></span><span class="dot hi"></span><span class="dot hi"></span><span class="dot hi"></span>
+        <span class="dcount">8명 — 세 번 인상</span>
+      </div>
+    </div>
+    <div class="delta">
+      18명 중 <b>17명이 "더 올려야 한다"</b>에 서 있어. 9 대 8로 갈렸다는 건, 한 명만 생각을 바꾸면 중간값이 <b>4.875%</b>로 또 올라간다는 뜻이야.
+    </div>
+    <div class="note">※ 워시 의장은 이번에도 자기 점을 제출하지 않았고, 내년부터 소통 방식을 바꾸겠다고 예고했어 — 점도표 자체가 사라질 수도 있어.</div>
+  </div>
+
+  <div class="section-title">④ 고용은 꺾였는데 왜 올려?</div>
+  <div class="vs-grid">
+    <div class="vs">
+      <span class="badge now">올리게 만든 쪽</span>
+      <h3>물가가 안 내려와</h3>
+      <p>연준의 목표는 <b>2%</b>인데 10월 PCE 물가는 <b>3.8%</b>. 연준 스스로 목표 도달 시점을 <b>2029년</b>으로 봤어 — 3년 더 걸린다는 자기 고백이야.</p>
+      <span class="num">올해 성장률 전망도 <b>2.3% → 2.9%</b>로 상향 — 경기가 버텨준다는 판단</span>
+    </div>
+    <div class="vs">
+      <span class="badge next">말리던 쪽</span>
+      <h3>일자리는 식었어</h3>
+      <p>11월 비농업 고용은 <b>6,000명 감소</b>(예상 ＋9만). 실업률이 4.0%로 낮은 건 좋아서가 아니라 <b>구직을 포기한 사람이 늘어서</b>야.</p>
+      <span class="num">그래도 연준은 물가를 택했어 — "고용보다 물가가 더 위험"</span>
+    </div>
+  </div>
+  <div class="note">→ 둘 다 나쁠 때 중앙은행은 <b>되돌리기 더 어려운 쪽</b>을 먼저 막아. 물가는 한 번 눌러앉으면 기대심리까지 굳어버려서, 일자리보다 먼저 손을 대는 거야.</div>
+
+  <div class="section-title">⑤ 미국 금리가 내 지갑까지 오는 경로</div>
+  <div class="mech">
+    <div class="mstep">
+      <div class="mnum">1</div>
+      <div class="mtxt"><b>미국 금리가 올라가 (4.00~4.25%)</b>
+        <span class="mdesc">달러를 미국에 넣어두면 받는 이자가 더 커져.</span></div>
+    </div>
+    <div class="mstep">
+      <div class="mnum">2</div>
+      <div class="mtxt"><b>한국은 안 올리면 금리차가 벌어져</b>
+        <span class="mdesc">돈은 이자 높은 쪽으로 흘러. 달러를 사려는 수요가 늘어.</span></div>
+    </div>
+    <div class="mstep">
+      <div class="mnum">3</div>
+      <div class="mtxt"><b>환율에 '올리는 힘'이 붙어</b>
+        <span class="mdesc">어제까지 환율을 끌어내린 건 수출 달러(네고)였어. 이제 반대편 힘이 세진 거야 — 1,314원에서 더 내려가긴 어려워져.</span></div>
+    </div>
+    <div class="mstep">
+      <div class="mnum">4</div>
+      <div class="mtxt"><b>미 장기금리(10년물 약 5%)가 기준선을 끌어올려</b>
+        <span class="mdesc">국내 은행채·주담대 고정금리는 미 장기금리를 참고해 움직여.</span></div>
+    </div>
+    <div class="mstep end">
+      <div class="mnum">5</div>
+      <div class="mtxt"><b>내 대출이자·주식·코인에 도착</b>
+        <span class="mdesc">갚을 이자는 올라가고, 미래 수익으로 값을 매기는 자산(성장주·코인)은 할인율이 커져 값이 깎여.</span></div>
+    </div>
+    <div class="counter">
+      <span class="ct">왜 '내년 두 번'이 그렇게 중요해?</span>
+      주식·환율·대출금리는 <b>지금의 금리</b>가 아니라 <b>앞으로 몇 번 더 올릴지</b>를 미리 반영해서 움직여. 그래서 오늘 바뀐 건 금리 한 칸이 아니라, 앞으로 1년의 <b>기준선 전체</b>야.
+    </div>
+  </div>
+
+  <div class="section-title">⑥ 나한테 오는 영향</div>
+  <div class="flow">
+    <div class="step s1">미 금리 4.00~4.25%<small>내년 두 번 더 예고</small></div>
+    <div class="arrow">→</div>
+    <div class="step bad">대출이자 압력 ↑<small>주담대 고정금리</small></div>
+    <div class="arrow">·</div>
+    <div class="step bad">성장주·코인 할인율 ↑<small>미래 수익 가치 ↓</small></div>
+    <div class="arrow">·</div>
+    <div class="step good">환율 하락 제동<small>수입물가엔 아쉬운 쪽</small></div>
+    <div class="arrow">·</div>
+    <div class="step good">달러 예금·채권 이자 ↑<small>달러 들고 있으면 유리</small></div>
+  </div>
+
+  <div class="foot">※ 이해를 돕기 위한 개략도 · 금리·점도표·성장률 전망은 2026.12.09(현지시간) FOMC 결정 및 경제전망요약(SEP) 발표 기준, 물가는 10월 PCE, 고용은 11월 미 노동부 발표 기준</div>
+</div>
+</body>
+</html>
