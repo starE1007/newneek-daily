@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>왜 삼성전자는 '식히는 기술'에 19조를 걸었나</title>
+<style>
+  :root{
+    --text:#2C2C2B; --text2:#7D7A75; --canvas:#FFFFFF; --soft:#F9F8F7; --surface2:#F0EFED;
+    --border:#E6E5E3; --blue:#2783DE; --blue-soft:#E5F2FC; --orange:#D5803B; --orange-soft:#FBEBDE;
+    --red:#E56458; --red-soft:#FCE9E7; --green:#46A171; --green-soft:#E8F1EC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Apple SD Gothic Neo",Roboto,sans-serif;color:var(--text);background:var(--canvas);line-height:1.5;font-size:16px}
+  .wrap{max-width:960px;margin:0 auto;padding:24px 24px 32px}
+  .eyebrow{font-size:13px;font-weight:600;color:var(--blue);letter-spacing:.04em;margin-bottom:6px}
+  h1{font-size:23px;line-height:1.3;margin-bottom:6px}
+  .sub{font-size:15px;color:var(--text2);margin-bottom:20px}
+  .section-title{font-size:17px;font-weight:700;margin:26px 0 12px}
+  .section-title:first-of-type{margin-top:0}
+
+  .deal-row{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap}
+  .deal-box{flex:1 1 180px;border:1px solid var(--border);border-radius:10px;padding:12px 14px;background:var(--soft)}
+  .deal-box b{display:block;font-size:14.5px;margin-bottom:2px}
+  .deal-box span{font-size:13px;color:var(--text2)}
+  .deal-op{align-self:center;font-size:20px;font-weight:700;color:#B9B6B1}
+  .deal-box.result{background:var(--blue-soft);border-color:#CBE3F8}
+
+  .mech{border:1px solid var(--border);border-radius:12px;padding:18px 20px;background:var(--canvas)}
+  .mstep{display:flex;gap:14px;align-items:flex-start;position:relative;padding-bottom:18px}
+  .mstep:last-of-type{padding-bottom:0}
+  .mstep::before{content:"";position:absolute;left:15px;top:34px;bottom:2px;width:2px;background:var(--border)}
+  .mstep:last-of-type::before{display:none}
+  .mnum{flex:0 0 32px;width:32px;height:32px;border-radius:50%;background:var(--blue-soft);color:#1B6BB8;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+  .mstep.hot .mnum{background:var(--red-soft);color:#C6493E}
+  .mtxt{padding-top:4px;font-size:14.5px}
+  .mtxt b{font-size:15px}
+  .mtxt .mdesc{display:block;font-size:13.5px;color:var(--text2);margin-top:2px}
+  .paradox{margin-top:16px;background:var(--orange-soft);border-radius:10px;padding:12px 16px;font-size:14px;color:#9A5620}
+  .paradox b{display:block;margin-bottom:2px;font-size:14.5px}
+
+  .vs-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .vs{border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--soft)}
+  .vs .badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;margin-bottom:8px}
+  .badge.push{background:var(--green-soft);color:#2F7A52}
+  .badge.wait{background:var(--red-soft);color:#C6493E}
+  .vs h3{font-size:15.5px;margin-bottom:6px}
+  .vs p{font-size:13.5px;color:var(--text2)}
+  .vs p b{color:var(--text)}
+
+  .timeline{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
+  .t-item{flex:1 1 200px;border:1px solid var(--border);border-radius:10px;padding:12px 14px;background:var(--soft)}
+  .t-item .when{font-size:12.5px;font-weight:700;color:var(--blue);margin-bottom:2px}
+  .t-item .what{font-size:14px}
+  .t-item.next{background:var(--blue-soft);border-color:#CBE3F8}
+  .t-arrow{align-self:center;color:#B9B6B1;font-size:16px;font-weight:700}
+
+  .foot{margin-top:20px;font-size:12.5px;color:var(--text2)}
+  @media (max-width:640px){
+    .wrap{padding:16px 16px 24px}
+    .vs-grid{grid-template-columns:1fr}
+    h1{font-size:20px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">2026.12.10 데일리 뉴스 · 시각자료</div>
+  <h1>🧊 반도체 다음 병목은 '열'이야 — 삼성이 냉각에 19조를 건 이유</h1>
+  <div class="sub">삼성전자 역대 최대 M&A, 왜 반도체 회사가 냉각 회사를 샀는지 한 장으로 보기</div>
+
+  <div class="section-title">딜 30초 정리</div>
+  <div class="deal-row">
+    <div class="deal-box"><b>삼성전자</b><span>AI 반도체·서버를 만드는 회사</span></div>
+    <div class="deal-op">+</div>
+    <div class="deal-box"><b>모덱서스</b><span>북미 데이터센터 냉각 1위, 110년 열관리 기술</span></div>
+    <div class="deal-op">=</div>
+    <div class="deal-box result"><b>144억 6,000만 달러</b><span>약 19조 200억 원 · 삼성전자 역대 최대 M&A</span></div>
+  </div>
+
+  <div class="section-title">왜 지금 '냉각'이야 — 병목이 옮겨가는 경로</div>
+  <div class="mech">
+    <div class="mstep">
+      <div class="mnum">1</div>
+      <div class="mtxt"><b>AI 데이터센터가 빠르게 늘어남</b><span class="mdesc">고성능 AI 반도체(GPU)를 방 하나에 수만 개씩 채워 넣음</span></div>
+    </div>
+    <div class="mstep">
+      <div class="mnum">2</div>
+      <div class="mtxt"><b>GPU가 돌아갈 때 막대한 열을 뿜음</b><span class="mdesc">난로 수백 개를 켜놓은 방과 비슷한 발열량</span></div>
+    </div>
+    <div class="mstep hot">
+      <div class="mnum">3</div>
+      <div class="mtxt"><b>기존 공기냉각(선풍기)이 한계에 부딪힘</b><span class="mdesc">못 식히면 반도체 성능이 떨어지거나 서버가 꺼짐</span></div>
+    </div>
+    <div class="mstep">
+      <div class="mnum">4</div>
+      <div class="mtxt"><b>물로 직접 식히는 '액체냉각' 수요 폭증</b><span class="mdesc">냉각이 데이터센터를 더 짓는 속도를 좌우하는 변수가 됨</span></div>
+    </div>
+    <div class="mstep">
+      <div class="mnum">5</div>
+      <div class="mtxt"><b>삼성전자, 냉각 1위 기업을 19조 원에 인수</b><span class="mdesc">반도체 설계·생산에 '식히는 기술'까지 묶어 패키지로 제공</span></div>
+    </div>
+    <div class="paradox"><b>⚙️ 병목의 이동</b>AI 붐의 1차 병목은 반도체 '생산력'이었는데, 데이터센터가 늘어날수록 2차 병목은 그걸 '식히는 능력'으로 넘어가고 있어 — 삼성은 그 다음 병목을 먼저 사버린 거야.</div>
+  </div>
+
+  <div class="section-title">이 베팅, 맞아떨어질까</div>
+  <div class="vs-grid">
+    <div class="vs">
+      <span class="badge push">맞아떨어지면</span>
+      <h3>반도체 다음 성장축 확보</h3>
+      <p>북미 빅테크에 <b>반도체+냉각</b>을 한 번에 패키지로 팔 수 있어. 데이터센터 전체 비용에서 냉각·전력 비중이 커지는 추세라 시장 자체가 자라는 중.</p>
+    </div>
+    <div class="vs">
+      <span class="badge wait">AI 투자 붐이 꺾이면</span>
+      <h3>19조 원짜리 과잉투자로 남을 위험</h3>
+      <p>데이터센터 증설 속도가 느려지면 냉각장비 수요도 같이 식어. <b>역대 최대 M&A</b>라는 규모 자체가 되돌리기 어려운 베팅이라는 뜻이기도 해.</p>
+    </div>
+  </div>
+
+  <div class="section-title">다음 확인 포인트</div>
+  <div class="timeline">
+    <div class="t-item"><div class="when">12/9</div><div class="what">이사회 인수 승인 발표</div></div>
+    <div class="t-arrow">→</div>
+    <div class="t-item"><div class="when">이후</div><div class="what">모덱서스 주주총회 승인 + 각국 기업결합 심사</div></div>
+    <div class="t-arrow">→</div>
+    <div class="t-item next"><div class="when">2027년 3분기</div><div class="what"><b>인수 절차 마무리</b> 목표</div></div>
+  </div>
+
+  <div class="foot">※ 이해를 돕기 위한 개략도 · 2026.12.10 오늘의 딥다이브 내용 기반</div>
+</div>
+</body>
+</html>

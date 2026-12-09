@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026.12.10 오늘의 뉴스 퀴즈</title>
+<style>
+  :root{
+    --text:#2C2C2B; --text2:#7D7A75; --canvas:#FFFFFF; --soft:#F9F8F7; --surface2:#F0EFED;
+    --border:#E6E5E3; --blue:#2783DE; --blue-soft:#E5F2FC; --orange:#D5803B; --orange-soft:#FBEBDE;
+    --red:#E56458; --red-soft:#FCE9E7; --green:#46A171; --green-soft:#E8F1EC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Apple SD Gothic Neo",Roboto,sans-serif;color:var(--text);background:var(--canvas);line-height:1.5;font-size:16px}
+  .wrap{max-width:720px;margin:0 auto;padding:22px 20px 32px}
+  .eyebrow{font-size:13px;font-weight:600;color:var(--blue);letter-spacing:.04em;margin-bottom:6px}
+  h1{font-size:21px;line-height:1.3;margin-bottom:4px}
+  .sub{font-size:14px;color:var(--text2);margin-bottom:18px}
+
+  .qcard{border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--soft);margin-bottom:14px}
+  .qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .qnum{font-size:12.5px;font-weight:700;color:var(--blue);background:var(--blue-soft);padding:2px 9px;border-radius:99px}
+  .qtype{font-size:12px;color:var(--text2)}
+  .qtext{font-size:15px;font-weight:600;margin-bottom:12px}
+
+  .opt{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:9px;padding:10px 12px;margin-bottom:8px;background:var(--canvas);cursor:pointer;font-size:14px;transition:border-color .15s,background .15s}
+  .opt:hover{border-color:var(--blue)}
+  .opt input{accent-color:var(--blue)}
+  .opt.picked{border-color:var(--blue);background:var(--blue-soft)}
+  .opt.correct{border-color:var(--green);background:var(--green-soft)}
+  .opt.wrong{border-color:var(--red);background:var(--red-soft)}
+
+  .sa-input{width:100%;border:1px solid var(--border);border-radius:9px;padding:10px 12px;font-size:14px;font-family:inherit}
+  .sa-input:focus{outline:none;border-color:var(--blue)}
+  .sa-input.correct{border-color:var(--green);background:var(--green-soft)}
+  .sa-input.wrong{border-color:var(--red);background:var(--red-soft)}
+
+  .explain{display:none;margin-top:10px;font-size:13.5px;color:var(--text2);background:var(--surface2);border-radius:8px;padding:10px 12px}
+  .explain.show{display:block}
+  .explain b{color:var(--text)}
+
+  .btnrow{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+  button{font-family:inherit;font-size:14.5px;font-weight:700;border-radius:99px;padding:11px 20px;border:none;cursor:pointer}
+  #submitBtn{background:var(--blue);color:#fff}
+  #submitBtn:disabled{background:#B9D4EC;cursor:default}
+  #retryBtn{background:var(--surface2);color:var(--text)}
+
+  .score{display:none;margin-top:16px;border-radius:12px;padding:16px 18px;background:var(--blue-soft);font-size:15px;font-weight:700;color:#1B6BB8}
+  .score.show{display:block}
+  .score span{font-weight:400;font-size:13px;color:var(--text2);display:block;margin-top:4px}
+
+  @media (max-width:640px){
+    .wrap{padding:16px 14px 24px}
+    h1{font-size:19px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">2026.12.10 데일리 뉴스 · 퀴즈</div>
+  <h1>🧠 오늘의 뉴스 퀴즈</h1>
+  <div class="sub">암기 말고 이해! 객관식 4문제 + 주관식 1문제. 제출하면 바로 채점 · 해설이 떠.</div>
+
+  <div id="quizArea"></div>
+
+  <div class="btnrow">
+    <button id="submitBtn">제출하고 채점하기</button>
+    <button id="retryBtn">🔄 새 문제 출제</button>
+  </div>
+  <div class="score" id="score"></div>
+</div>
+<script>
+
+const MC_BANK = [
+
+  { id:'cooling-bottleneck', variants:[
+    { q:'AI 데이터센터에서 "반도체 다음 병목이 냉각으로 옮겨갔다"는 말의 뜻으로 가장 알맞은 것은?',
+      opts:['반도체를 아무리 많이 만들어도, 식히는 기술이 못 따라오면 그 반도체를 실제로 못 돌리는 상황이 됐다는 것',
+            '반도체 생산이 끝나고 나서야 비로소 냉각 장비를 설계할 수 있게 됐다는 것',
+            '냉각 기술이 발전하면서 반도체 자체의 발열량이 줄어들었다는 것',
+            '데이터센터 건설 비용 중 반도체가 차지하는 비중이 사라졌다는 것'],
+      answer:0,
+      explain:'GPU를 가득 채운 데이터센터는 열을 많이 뿜는데, <b>식히는 능력이 부족하면 반도체를 다 설치해도 안정적으로 못 돌려</b>. 그래서 냉각이 증설 속도를 좌우하는 새 병목이 된 거야.' },
+    { q:'기존 공기냉각(선풍기 방식)이 AI 데이터센터에서 한계에 부딪힌 이유로 가장 알맞은 것은?',
+      opts:['공기냉각 장비 가격이 액체냉각보다 훨씬 비싸기 때문',
+            'AI 반도체가 촘촘하게 들어차며 발열량이 커져, 공기만으로는 열을 충분히 빼내기 어려워졌기 때문',
+            '정부 규제로 공기냉각 설비 신규 설치가 전면 금지됐기 때문',
+            '공기냉각 방식은 전기를 전혀 쓰지 않아 발열 데이터를 측정할 수 없기 때문'],
+      answer:1,
+      explain:'GPU 밀도가 높아질수록 좁은 공간에서 뿜는 열이 급증해 <b>공기만으로는 못 식히는 지점</b>에 도달해. 그래서 물로 직접 식히는 액체냉각 수요가 커졌어.' },
+  ]},
+
+  { id:'samsung-bet', variants:[
+    { q:'삼성전자가 반도체 회사인데도 냉각 전문기업 모덱서스를 인수한 전략적 이유로 가장 알맞은 것은?',
+      opts:['냉각장비 특허를 선점해 경쟁사의 반도체 생산 자체를 막으려는 목적',
+            '반도체 설계·생산에 냉각 기술까지 묶어, 데이터센터 고객에게 패키지로 제공하려는 목적',
+            '모덱서스가 삼성전자의 기존 반도체 공장을 대신 운영해주기로 했기 때문',
+            '냉각 기업으로 업종을 완전히 바꾸고 반도체 사업을 축소하려는 목적'],
+      answer:1,
+      explain:'반도체만 잘 만들어도 식힐 수 없으면 소용이 없어. <b>반도체+냉각을 한 번에 묶어 파는 패키지 전략</b>으로 북미 빅테크 고객을 더 강하게 붙잡으려는 거야.' },
+    { q:'이번 인수가 "역대 최대 규모"라는 사실이 의미하는 리스크로 가장 알맞은 것은?',
+      opts:['규모가 커서 계약을 아무 때나 쉽게 취소할 수 있다는 것',
+            '투자 규모가 크고 되돌리기 어려운 만큼, AI 투자 붐이 꺾이면 과잉투자로 남을 위험도 그만큼 크다는 것',
+            '역대 최대 규모이기 때문에 정부가 인수 대금을 대신 지원해준다는 것',
+            '규모가 크다는 사실 자체가 수익을 자동으로 보장한다는 것'],
+      answer:1,
+      explain:'베팅이 클수록 맞으면 성장축이 되지만, <b>데이터센터 증설이 느려지면 그만큼 되돌리기 어려운 손실</b>로 남을 수 있어. 규모는 기대와 위험을 동시에 키워.' },
+  ]},
+
+  { id:'impeachment-reason', variants:[
+    { q:'범여권이 조희대 대법원장 탄핵소추안에 담은 재판 절차 관련 사유의 핵심으로 가장 알맞은 것은?',
+      opts:['모든 재판을 공개하지 않고 비공개로 진행했다는 것',
+            '서로 다른 두 사건에서 신속성의 기준이 엇갈렸다는 것 — 한 사건은 너무 빠르게, 다른 사건은 기한을 크게 넘겨 판단했다는 것',
+            '대법원이 하급심 판결을 전부 그대로 확정해버렸다는 것',
+            '대법관 전원이 같은 의견을 내도록 강요했다는 것'],
+      answer:1,
+      explain:'이재명 대통령 선거법 사건은 심리 9일 만에 파기환송했는데, 한덕수 전 총리 내란 사건은 <b>선고 기한을 100일 넘게 넘겼다</b>는 점을 대비시켜 문제 삼았어.' },
+    { q:'탄핵소추안에 담긴 "대법관 자리 공백" 사유가 지적하는 문제로 가장 알맞은 것은?',
+      opts:['대법관 수 자체를 법으로 늘리지 않은 것',
+            '대법원장이 대법관 후보 제청을 지연시키고 대통령의 재제청 요구도 거부해, 자리가 9개월간 비게 된 것',
+            '대법관 임명에 국회 동의 절차를 추가한 것',
+            '대법관 정년을 규정보다 늘려준 것'],
+      answer:1,
+      explain:'후보 추천 후 <b>209일 뒤에야 제청</b>했고 재제청 요구도 거부하면서, 그 사이 대법관 자리가 9개월 비어 있었다는 점을 문제 삼았어.' },
+  ]},
+
+  { id:'impeachment-process', variants:[
+    { q:'이번 조희대 대법원장 탄핵소추안이 "헌정사상 처음"이라고 불리는 이유로 가장 알맞은 것은?',
+      opts:['대법원장에 대한 탄핵소추안이 발의된 것 자체가 역사상 처음이기 때문',
+            '1985년에도 대법원장 탄핵소추안이 발의됐지만, 이번처럼 국회를 통과해 실제로 사법부 수장의 직무가 정지되는 건 처음이기 때문',
+            '국회 표결 없이 대통령 결재만으로 탄핵이 확정되는 첫 사례이기 때문',
+            '사법부 수장이 아니라 행정부 수장을 겨냥한 첫 탄핵이기 때문'],
+      answer:1,
+      explain:'1985년에도 발의는 있었지만 본회의에서 <b>부결</b>됐어. 이번엔 가결 시 사상 처음으로 대법원장의 직무가 실제로 멈추게 되는 거야.' },
+    { q:'국회법상 탄핵소추안이 법사위에 회부되지 않을 경우 표결 시한을 규정하는 방식으로 가장 알맞은 것은?',
+      opts:['본회의 보고 즉시 당일 안에 반드시 표결해야 한다',
+            '본회의 보고 시점부터 24시간 이후 72시간 이내에 표결해야 한다',
+            '발의 후 1년 이내 아무 때나 표결하면 된다',
+            '다음 정기국회가 열릴 때까지 표결을 미룰 수 있다'],
+      answer:1,
+      explain:'국회법에 따라 <b>보고 후 24시간~72시간</b> 사이에 표결해야 해서, 이번 탄핵소추안도 이르면 10일, 늦어도 12일에는 결론이 나.' },
+  ]},
+
+  { id:'fomc-dotplot', variants:[
+    { q:'이번 FOMC에서 기준금리를 올렸는데도 시장이 "점도표"를 더 중요하게 보는 이유로 가장 알맞은 것은?',
+      opts:['이번 인상분은 이미 가격에 반영돼 있어서, 앞으로의 방향을 보여주는 점도표가 새로운 정보이기 때문',
+            '점도표가 발표되면 이번 금리 인상이 취소되기 때문',
+            '점도표는 금리와 무관하게 환율만을 결정하는 지표이기 때문',
+            '점도표 발표 후에는 다음 회의가 열리지 않기 때문'],
+      answer:0,
+      explain:'0.25%p 인상은 예상된 결과라 이미 값에 들어가 있어. 시장이 더 보는 건 <b>앞으로 몇 번 더 올릴지 보여주는 점도표</b>, 즉 방향에 대한 새 정보야.' },
+    { q:'2027년 말 점도표 전망치가 더 올라갔다는 사실이 뜻하는 바로 가장 알맞은 것은?',
+      opts:['내년에 금리를 추가로 올릴 수 있다는 신호로, 달러가 다시 강해질 여지가 생겼다는 것',
+            '내년부터 미국이 금리를 전혀 조정하지 않기로 확정했다는 것',
+            '물가가 이미 목표치 아래로 내려갔다는 것',
+            '점도표는 전망일 뿐 실제 금리 결정과는 무관하다는 것'],
+      answer:0,
+      explain:'전망치가 올라간 건 <b>"내년에 더 올릴 수 있다"</b>는 신호야. 금리가 오르면 달러 매력이 커져, 최근의 원화 강세 흐름이 꺾일 변수가 될 수 있어.' },
+  ]},
+
+  { id:'rail-strike', variants:[
+    { q:'철도노조 총파업이 시한 직전에 유보된 과정을 가장 잘 설명한 것은?',
+      opts:['정부가 직권으로 파업 자체를 금지 명령했다',
+            '파업 예고 시한을 앞두고 코레일 요청으로 교섭이 재개돼, 남은 쟁점까지 합의가 이뤄졌다',
+            '노조가 사전 예고 없이 파업을 자진 철회했다',
+            '법원이 파업을 불법으로 판단해 강제 중단시켰다'],
+      answer:1,
+      explain:'시한 직전 코레일 요청으로 교섭이 재개돼 <b>3시간 만에 남은 쟁점까지 합의</b>가 이뤄지면서 파업이 유보됐어.' },
+    { q:'이번 잠정합의에서 노조가 반발해온 핵심 쟁점으로 다뤄진 내용은?',
+      opts:['기관사 전원의 호봉을 일괄 인상하는 것',
+            '숙소 2인1실 지침을 철회하고 안전인력을 충원하는 것',
+            '철도 요금을 전면 동결하는 것',
+            '파업권 자체를 노조가 포기하는 것'],
+      answer:1,
+      explain:'안전인력 충원, 승진제도 개선과 함께 노조가 반발해온 <b>숙소 2인1실 지침 철회</b>가 합의에 포함됐어.' },
+  ]},
+];
+
+const SA_BANK = [
+  { q:'삼성전자가 모덱서스 인수에 쓰기로 한 금액은 약 몇 달러야? (예: ○○○억 달러)',
+    accept:['144억 6000만','144억6000만','144.6억','1446억','144억 6,000만'],
+    explain:'정답은 <b>144억 6,000만 달러</b>(약 19조 200억 원). 삼성전자 역사상 가장 큰 인수합병이야.' },
+  { q:'모덱서스가 강점을 가진 데이터센터 냉각 장비의 이름은? (두 글자, 외래어)',
+    accept:['칠러','chiller'],
+    explain:'정답은 <b>칠러</b>. 대형 냉각 장비로, 모덱서스는 110년 이상 축적된 열관리 기술을 갖고 있어.' },
+  { q:'대법원장 탄핵소추안이 국회에 발의된 건 1985년 이후 몇 년 만이야? (숫자만)',
+    accept:['41','41년'],
+    explain:'정답은 <b>41년</b> 만. 1985년 발의 때는 본회의에서 부결됐어.' },
+  { q:'범여권이 탄핵소추안에 담은 사유는 총 몇 가지야? (숫자만)',
+    accept:['6','6가지','여섯'],
+    explain:'정답은 <b>6가지</b>. 비상계엄 대응, 재판 절차 공정성, 대법관 공백 등이 포함돼.' },
+  { q:'탄핵소추안이 국회 본회의에 보고된 뒤, 늦어도 며칠 이내에 표결해야 해? (숫자만)',
+    accept:['3','72시간','3일'],
+    explain:'정답은 <b>72시간</b>(3일) 이내. 보고 후 24시간이 지나야 표결할 수 있고, 그로부터 72시간 안에 끝내야 해.' },
+  { q:'이번 FOMC에서 인상된 미국 기준금리 목표 범위의 상단은 몇 %야? (숫자만)',
+    accept:['4.25','4.25%'],
+    explain:'정답은 <b>4.25%</b>(목표 범위 4.00~4.25%). 0.25%p 인상된 결과야.' },
+  { q:'FOMC 점도표가 보여준 2027년 말 기준금리 전망치(중간값)는 몇 %야? (숫자만)',
+    accept:['4.6','4.6%'],
+    explain:'정답은 <b>4.6%</b>. 18명 위원 중 17명이 현재보다 높은 금리를 예상했어.' },
+  { q:'철도노조의 쟁의행위 찬반투표 찬성률은 몇 %였어? (숫자만)',
+    accept:['77.58','77.58%','77.6'],
+    explain:'정답은 <b>77.58%</b>. 이 찬성률을 바탕으로 10일 오전 9시 총파업이 예고됐었어.' },
+  { q:'코레일이 파업 시 대체인력으로 목표했던 열차 운행률은 몇 %야? (숫자만)',
+    accept:['75.2','75.2%'],
+    explain:'정답은 <b>75.2%</b>. 다행히 막판 합의로 파업 자체가 유보돼 10일은 정상 운행됐어.' },
+  { q:'식약처가 품목허가한 먹는 임신중지약의 제품명은? (예: ○○○○정)',
+    accept:['미프지미소정','미프지미소'],
+    explain:'정답은 <b>미프지미소정</b>. 2019년 낙태죄 헌법불합치 결정 후 7년 만에 허가됐고, 임신 9주 이내에만 쓸 수 있어.' },
+  { q:'미프지미소정 도입 후 2년간은 어디에서만 처방·투약이 가능해? (두 글자)',
+    accept:['병원'],
+    explain:'정답은 <b>병원</b>. 일반 약국에서는 살 수 없고, 내년 1분기 안에 유통될 예정이야.' },
+  { q:'모덱서스는 북미 데이터센터 냉각 시장에서 어떤 위치의 기업이야? (두 글자, 순위 표현)',
+    accept:['선두','1위','선두권'],
+    explain:'정답은 <b>선두(권)</b>. 110년 이상 쌓인 열관리 기술력이 강점이야.' },
+];
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+let current = [];
+
+function buildQuiz(){
+  current = [];
+  const pickedConcepts = shuffle(MC_BANK).slice(0,4);
+  pickedConcepts.forEach(c=>{
+    const variant = c.variants[Math.floor(Math.random()*c.variants.length)];
+    const optOrder = shuffle(variant.opts.map((text,idx)=>({text,idx})));
+    current.push({
+      type:'mc',
+      q: variant.q,
+      opts: optOrder.map(o=>o.text),
+      answerIdx: optOrder.findIndex(o=>o.idx===variant.answer),
+      explain: variant.explain,
+    });
+  });
+  const sa = SA_BANK[Math.floor(Math.random()*SA_BANK.length)];
+  current.push({ type:'sa', q: sa.q, accept: sa.accept, explain: sa.explain });
+
+  render();
+}
+
+function render(){
+  const area = document.getElementById('quizArea');
+  area.innerHTML = '';
+  current.forEach((item,i)=>{
+    const card = document.createElement('div');
+    card.className = 'qcard';
+    card.dataset.idx = i;
+    let inner = `<div class="qhead"><span class="qnum">Q${i+1}</span><span class="qtype">${item.type==='mc' ? '객관식' : '주관식 · 단답형'}</span></div>`;
+    inner += `<div class="qtext">${item.q}</div>`;
+    if(item.type==='mc'){
+      item.opts.forEach((opt,oi)=>{
+        inner += `<label class="opt" data-oi="${oi}"><input type="radio" name="q${i}" value="${oi}">${opt}</label>`;
+      });
+    } else {
+      inner += `<input type="text" class="sa-input" placeholder="답을 입력해줘">`;
+    }
+    inner += `<div class="explain"></div>`;
+    card.innerHTML = inner;
+    area.appendChild(card);
+  });
+
+  area.querySelectorAll('.opt').forEach(label=>{
+    label.addEventListener('click', ()=>{
+      const card = label.closest('.qcard');
+      card.querySelectorAll('.opt').forEach(o=>o.classList.remove('picked'));
+      label.classList.add('picked');
+    });
+  });
+
+  document.getElementById('submitBtn').disabled = false;
+  document.getElementById('score').classList.remove('show');
+}
+
+function grade(){
+  let correctCount = 0;
+  const cards = document.querySelectorAll('.qcard');
+  cards.forEach((card,i)=>{
+    const item = current[i];
+    const explainEl = card.querySelector('.explain');
+    if(item.type==='mc'){
+      const picked = card.querySelector('.opt.picked');
+      const pickedIdx = picked ? parseInt(picked.dataset.oi) : -1;
+      card.querySelectorAll('.opt').forEach(o=>{
+        const oi = parseInt(o.dataset.oi);
+        if(oi === item.answerIdx) o.classList.add('correct');
+        else if(oi === pickedIdx) o.classList.add('wrong');
+      });
+      if(pickedIdx === item.answerIdx) correctCount++;
+    } else {
+      const input = card.querySelector('.sa-input');
+      const val = input.value.trim().toLowerCase().replace(/\s+/g,' ');
+      const ok = val.length>0 && item.accept.some(a=>{
+        const t = a.toLowerCase();
+        if(val === t) return true;
+        if(t.length >= 2 && val.includes(t)) return true;
+        if(val.length >= 2 && t.includes(val)) return true;
+        return false;
+      });
+      input.classList.add(ok ? 'correct' : 'wrong');
+      input.disabled = true;
+      if(ok) correctCount++;
+    }
+    explainEl.innerHTML = `<b>해설.</b> ${item.explain}`;
+    explainEl.classList.add('show');
+  });
+
+  document.querySelectorAll('.opt').forEach(o=>o.style.pointerEvents='none');
+  document.getElementById('submitBtn').disabled = true;
+
+  const scoreEl = document.getElementById('score');
+  scoreEl.innerHTML = `${correctCount} / ${current.length} 문제 정답!<span>다시 풀고 싶으면 '새 문제 출제'를 눌러봐 — 보기 순서와 문제가 바뀌어.</span>`;
+  scoreEl.classList.add('show');
+}
+
+document.getElementById('submitBtn').addEventListener('click', grade);
+document.getElementById('retryBtn').addEventListener('click', buildQuiz);
+
+buildQuiz();
+</script>
+</body>
+</html>
