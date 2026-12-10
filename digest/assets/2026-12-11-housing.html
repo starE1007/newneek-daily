@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>매매는 내리는데 전세는 오르는 이유</title>
+<style>
+  :root{
+    --text:#2C2C2B; --text2:#7D7A75; --canvas:#FFFFFF; --soft:#F9F8F7; --surface2:#F0EFED;
+    --border:#E6E5E3; --blue:#2783DE; --blue-soft:#E5F2FC; --orange:#D5803B; --orange-soft:#FBEBDE;
+    --red:#E56458; --red-soft:#FCE9E7; --green:#46A171; --green-soft:#E8F1EC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Apple SD Gothic Neo",Roboto,sans-serif;color:var(--text);background:var(--canvas);line-height:1.5;font-size:16px}
+  .wrap{max-width:960px;margin:0 auto;padding:24px 24px 32px}
+  .eyebrow{font-size:13px;font-weight:600;color:var(--blue);letter-spacing:.04em;margin-bottom:6px}
+  h1{font-size:24px;line-height:1.3;margin-bottom:6px}
+  .sub{font-size:15px;color:var(--text2);margin-bottom:20px}
+  .section-title{font-size:17px;font-weight:700;margin:26px 0 12px}
+  .section-title:first-of-type{margin-top:0}
+
+  /* 분기 메커니즘 */
+  .mech{border:1px solid var(--border);border-radius:12px;padding:18px 20px;background:var(--canvas)}
+  .trigger{background:var(--orange-soft);border-radius:10px;padding:12px 16px;font-size:14px;color:#9A5620;text-align:center;font-weight:600}
+  .trigger b{font-size:15px}
+  .down-arrow{text-align:center;color:#B9B6B1;font-size:20px;font-weight:700;margin:8px 0}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .lane{border:1px solid var(--border);border-radius:12px;padding:0;overflow:hidden}
+  .lane .lane-head{padding:10px 14px;font-size:14px;font-weight:700;text-align:center}
+  .lane.sale .lane-head{background:var(--blue-soft);color:#1B6BB8}
+  .lane.rent .lane-head{background:var(--red-soft);color:#B23F34}
+  .lane .body{padding:14px}
+  .lstep{display:flex;gap:12px;align-items:flex-start;position:relative;padding-bottom:16px}
+  .lstep:last-child{padding-bottom:0}
+  .lstep::before{content:"";position:absolute;left:13px;top:30px;bottom:2px;width:2px;background:var(--border)}
+  .lstep:last-child::before{display:none}
+  .lnum{flex:0 0 28px;width:28px;height:28px;border-radius:50%;font-weight:700;font-size:13.5px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1;background:var(--surface2);color:var(--text2)}
+  .lane.sale .lstep.last .lnum{background:var(--blue-soft);color:#1B6BB8}
+  .lane.rent .lstep.last .lnum{background:var(--red-soft);color:#B23F34}
+  .ltxt{padding-top:3px;font-size:13.5px}
+  .ltxt b{font-size:14.5px;display:block;margin-bottom:2px}
+  .ltxt span{color:var(--text2);font-size:13px}
+  .result{margin-top:10px;border-radius:9px;padding:10px 12px;font-size:14px;font-weight:700;text-align:center}
+  .lane.sale .result{background:var(--blue-soft);color:#1B6BB8}
+  .lane.rent .result{background:var(--red-soft);color:#B23F34}
+  .pivot{margin-top:16px;background:var(--surface2);border-radius:10px;padding:12px 16px;font-size:13.5px;color:var(--text)}
+  .pivot b{display:block;margin-bottom:3px;font-size:14.5px}
+
+  /* 숫자 비교 */
+  .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .num{border:1px solid var(--border);border-radius:12px;padding:14px 14px;background:var(--soft);text-align:center}
+  .num .label{font-size:12.5px;color:var(--text2);margin-bottom:6px}
+  .num .val{font-size:21px;font-weight:700;line-height:1.2}
+  .num .val.dn{color:#1B6BB8}
+  .num .val.up{color:#B23F34}
+  .num .note{font-size:12px;color:var(--text2);margin-top:4px}
+
+  /* 지역 막대 */
+  .bars{border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--soft)}
+  .bar-row{display:flex;align-items:center;gap:10px;margin-bottom:9px;font-size:13.5px}
+  .bar-row:last-child{margin-bottom:0}
+  .bar-row .nm{flex:0 0 96px;font-weight:600}
+  .bar-track{flex:1;height:18px;background:var(--surface2);border-radius:5px;position:relative;overflow:hidden}
+  .bar-fill{position:absolute;right:50%;top:0;bottom:0;background:var(--blue);border-radius:4px 0 0 4px;opacity:.85}
+  .bar-zero{position:absolute;left:50%;top:-2px;bottom:-2px;width:1.5px;background:#C9C7C3}
+  .bar-row .vl{flex:0 0 66px;text-align:right;font-weight:700;color:#1B6BB8;font-size:13px}
+  .bars-note{margin-top:10px;font-size:12.5px;color:var(--text2)}
+
+  .foot{margin-top:20px;font-size:12.5px;color:var(--text2)}
+  @media (max-width:640px){
+    .wrap{padding:16px 16px 24px}
+    .split{grid-template-columns:1fr}
+    .nums{grid-template-columns:1fr 1fr}
+    h1{font-size:21px}
+    .bar-row .nm{flex:0 0 72px;font-size:12.5px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">2026.12.11 데일리 뉴스 · 시각자료</div>
+  <h1>🏚️ 매매는 내리는데, 전세는 왜 올라?</h1>
+  <div class="sub">보유세 한 번 올리면 매매와 전세가 반대로 갈라지는 길 — 그 갈림길을 한 장으로 보기</div>
+
+  <div class="section-title">① 같은 방아쇠, 갈라지는 두 갈래</div>
+  <div class="mech">
+    <div class="trigger">방아쇠 — <b>보유세를 올린 세제개편안 국회 통과</b><br>"갖고만 있어도 매년 나가는 돈"이 커졌어</div>
+    <div class="down-arrow">↓</div>
+    <div class="split">
+      <div class="lane sale">
+        <div class="lane-head">🔵 매매 시장 — 내려가는 길</div>
+        <div class="body">
+          <div class="lstep">
+            <div class="lnum">1</div>
+            <div class="ltxt"><b>버티는 비용이 커져</b><span>특히 비싼 집·여러 채일수록 세 부담이 크게 늘어</span></div>
+          </div>
+          <div class="lstep">
+            <div class="lnum">2</div>
+            <div class="ltxt"><b>매물이 쏟아져</b><span>서울 매물 증가분 6,973건 중 51%가 강남3구</span></div>
+          </div>
+          <div class="lstep last">
+            <div class="lnum">3</div>
+            <div class="ltxt"><b>매수자는 더 기다려</b><span>"물건이 늘었으니 더 빠지겠지" → 거래는 오히려 말라</span></div>
+          </div>
+          <div class="result">매매가 ↓ 서울 −0.05%</div>
+        </div>
+      </div>
+      <div class="lane rent">
+        <div class="lane-head">🔴 전세 시장 — 올라가는 길</div>
+        <div class="body">
+          <div class="lstep">
+            <div class="lnum">1</div>
+            <div class="ltxt"><b>"지금은 안 산다"로 돌아서</b><span>매수를 뒤로 미루는 사람이 늘어</span></div>
+          </div>
+          <div class="lstep">
+            <div class="lnum">2</div>
+            <div class="ltxt"><b>그래도 살 집은 필요해</b><span>집을 안 사도 어디선가는 살아야 해 → 전세에 더 머물러</span></div>
+          </div>
+          <div class="lstep last">
+            <div class="lnum">3</div>
+            <div class="ltxt"><b>전세 수요가 쌓여</b><span>기다리는 사람이 많아질수록 전세 물건 경쟁이 세져</span></div>
+          </div>
+          <div class="result">전셋값 ↑ 서울 +0.10%</div>
+        </div>
+      </div>
+    </div>
+    <div class="pivot"><b>🔑 갈림길의 정체</b>매매 수요가 사라진 게 아니라 <b>'대기 상태'로 자리를 옮긴 것</b>이야. 그 대기실이 전세 시장이라서, 매매를 누르는 힘이 그대로 전세를 미는 힘이 돼. 그래서 두 값이 같은 날 반대로 움직여.</div>
+  </div>
+
+  <div class="section-title">② 숫자로 확인 — 12월 첫째 주(7일 기준)</div>
+  <div class="nums">
+    <div class="num"><div class="label">서울 아파트 매매</div><div class="val dn">−0.05%</div><div class="note">전주 −0.01% → 낙폭 확대</div></div>
+    <div class="num"><div class="label">서울 아파트 전세</div><div class="val up">+0.10%</div><div class="note">전주 +0.09% → 상승폭 확대</div></div>
+    <div class="num"><div class="label">매물 수</div><div class="val up">+161.3%</div><div class="note">파는 사람은 늘었는데</div></div>
+    <div class="num"><div class="label">거래량</div><div class="val dn">−69.1%</div><div class="note">사는 사람은 줄었어</div></div>
+  </div>
+
+  <div class="section-title">③ 어디가 먼저 꺾였어 — 비싼 동네부터</div>
+  <div class="bars">
+    <div class="bar-row"><span class="nm">송파구</span><span class="bar-track"><span class="bar-fill" style="width:29%"></span><span class="bar-zero"></span></span><span class="vl">−0.58%</span></div>
+    <div class="bar-row"><span class="nm">강남구</span><span class="bar-track"><span class="bar-fill" style="width:19%"></span><span class="bar-zero"></span></span><span class="vl">−0.38%</span></div>
+    <div class="bar-row"><span class="nm">서초구</span><span class="bar-track"><span class="bar-fill" style="width:11.5%"></span><span class="bar-zero"></span></span><span class="vl">−0.23%</span></div>
+    <div class="bar-row"><span class="nm">서울 평균</span><span class="bar-track"><span class="bar-fill" style="width:2.5%"></span><span class="bar-zero"></span></span><span class="vl">−0.05%</span></div>
+    <div class="bar-row"><span class="nm">과천시</span><span class="bar-track"><span class="bar-fill" style="width:1%"></span><span class="bar-zero"></span></span><span class="vl">−0.02%</span></div>
+    <div class="bar-row"><span class="nm">성남 분당구</span><span class="bar-track"><span class="bar-fill" style="width:1%"></span><span class="bar-zero"></span></span><span class="vl">−0.02%</span></div>
+    <div class="bars-note">※ 가운데 세로선이 0%, 왼쪽으로 갈수록 하락. 서울 25개 구 중 8곳이 내렸고, <b>비싼 동네가 평균보다 훨씬 많이</b> 빠졌어 — 보유세는 비싼 집에 더 세게 붙으니까. 과천·분당은 이번에 하락 전환했고, 분당은 2025년 3월 이후 처음이야.</div>
+  </div>
+
+  <div class="foot">※ 한국부동산원 주간 아파트가격동향(12월 첫째 주, 7일 기준) 기반 개략도 · 2026.12.11 딥다이브 내용 기반</div>
+</div>
+</body>
+</html>

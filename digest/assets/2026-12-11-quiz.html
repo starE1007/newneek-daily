@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026.12.11 오늘의 뉴스 퀴즈</title>
+<style>
+  :root{
+    --text:#2C2C2B; --text2:#7D7A75; --canvas:#FFFFFF; --soft:#F9F8F7; --surface2:#F0EFED;
+    --border:#E6E5E3; --blue:#2783DE; --blue-soft:#E5F2FC; --orange:#D5803B; --orange-soft:#FBEBDE;
+    --red:#E56458; --red-soft:#FCE9E7; --green:#46A171; --green-soft:#E8F1EC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Apple SD Gothic Neo",Roboto,sans-serif;color:var(--text);background:var(--canvas);line-height:1.5;font-size:16px}
+  .wrap{max-width:720px;margin:0 auto;padding:22px 20px 32px}
+  .eyebrow{font-size:13px;font-weight:600;color:var(--blue);letter-spacing:.04em;margin-bottom:6px}
+  h1{font-size:21px;line-height:1.3;margin-bottom:4px}
+  .sub{font-size:14px;color:var(--text2);margin-bottom:18px}
+
+  .qcard{border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--soft);margin-bottom:14px}
+  .qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .qnum{font-size:12.5px;font-weight:700;color:var(--blue);background:var(--blue-soft);padding:2px 9px;border-radius:99px}
+  .qtype{font-size:12px;color:var(--text2)}
+  .qtext{font-size:15px;font-weight:600;margin-bottom:12px}
+
+  .opt{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:9px;padding:10px 12px;margin-bottom:8px;background:var(--canvas);cursor:pointer;font-size:14px;transition:border-color .15s,background .15s}
+  .opt:hover{border-color:var(--blue)}
+  .opt input{accent-color:var(--blue)}
+  .opt.picked{border-color:var(--blue);background:var(--blue-soft)}
+  .opt.correct{border-color:var(--green);background:var(--green-soft)}
+  .opt.wrong{border-color:var(--red);background:var(--red-soft)}
+
+  .sa-input{width:100%;border:1px solid var(--border);border-radius:9px;padding:10px 12px;font-size:14px;font-family:inherit}
+  .sa-input:focus{outline:none;border-color:var(--blue)}
+  .sa-input.correct{border-color:var(--green);background:var(--green-soft)}
+  .sa-input.wrong{border-color:var(--red);background:var(--red-soft)}
+
+  .explain{display:none;margin-top:10px;font-size:13.5px;color:var(--text2);background:var(--surface2);border-radius:8px;padding:10px 12px}
+  .explain.show{display:block}
+  .explain b{color:var(--text)}
+
+  .btnrow{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+  button{font-family:inherit;font-size:14.5px;font-weight:700;border-radius:99px;padding:11px 20px;border:none;cursor:pointer}
+  #submitBtn{background:var(--blue);color:#fff}
+  #submitBtn:disabled{background:#B9D4EC;cursor:default}
+  #retryBtn{background:var(--surface2);color:var(--text)}
+
+  .score{display:none;margin-top:16px;border-radius:12px;padding:16px 18px;background:var(--blue-soft);font-size:15px;font-weight:700;color:#1B6BB8}
+  .score.show{display:block}
+  .score span{font-weight:400;font-size:13px;color:var(--text2);display:block;margin-top:4px}
+
+  @media (max-width:640px){
+    .wrap{padding:16px 14px 24px}
+    h1{font-size:19px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">2026.12.11 데일리 뉴스 · 퀴즈</div>
+  <h1>🧠 오늘의 뉴스 퀴즈</h1>
+  <div class="sub">암기 말고 이해! 객관식 4문제 + 주관식 1문제. 제출하면 바로 채점 · 해설이 떠.</div>
+
+  <div id="quizArea"></div>
+
+  <div class="btnrow">
+    <button id="submitBtn">제출하고 채점하기</button>
+    <button id="retryBtn">🔄 새 문제 출제</button>
+  </div>
+  <div class="score" id="score"></div>
+</div>
+<script>
+
+const MC_BANK = [
+
+  { id:'impeach-is-pause', variants:[
+    { q:'국회가 대법원장 탄핵소추안을 가결한 것의 법적 의미를 가장 정확하게 설명한 것은?',
+      opts:['국회 의결로 파면이 확정되고, 헌재 심판은 사후 형식 절차로 진행된다',
+            '직무를 정지시키고 헌재의 판단을 받게 하는 단계로, 파면 여부는 아직 정해지지 않았다',
+            '직무는 그대로 유지되고, 헌재가 인용 결정을 내린 날부터 정지된다',
+            '대법원장 본인이 수용 의사를 밝혀야 비로소 직무정지 효력이 생긴다'],
+      answer:1,
+      explain:'국회의 탄핵소추는 검사의 <b>기소</b>에 가까워. "일 멈추고 재판받아"까지가 국회 몫이고, 파면이냐 복귀냐는 <b>헌재</b>가 정해.' },
+    { q:'"탄핵소추는 해임이 아니다"라는 설명이 가리키는 핵심은?',
+      opts:['소추는 권한 행사를 멈추는 단계일 뿐이고, 자리에서 물러나게 하는 결정은 별도의 심판으로 내려진다',
+            '소추가 되면 급여와 신분은 유지되지만 재판은 그대로 계속 맡는다',
+            '소추는 권고적 효력만 있어서 당사자가 거부하면 아무 효과가 없다',
+            '소추된 사람은 다음 국회에서 다시 표결해야 직무가 정지된다'],
+      answer:0,
+      explain:'멈추는 건 국회, 끝내는 건 헌재야. <b>소추=일시정지</b>, <b>파면=헌재 결정</b>으로 두 단계를 나눠서 기억하면 돼.' },
+  ]},
+
+  { id:'cc-threshold', variants:[
+    { q:'헌법재판소의 탄핵심판에서 파면 결정이 내려지는 조건으로 알맞은 것은?',
+      opts:['재판관 9명 중 5명 이상이 인용하면 파면된다',
+            '재판관 9명 중 6명 이상이 인용하면 파면되고, 기각·각하되면 바로 직무에 복귀한다',
+            '재판관 전원이 일치해야 파면되고, 한 명이라도 반대하면 재심리한다',
+            '국회 표결에서 받은 찬성 비율을 헌재가 그대로 적용해 결정한다'],
+      answer:1,
+      explain:'정족수는 <b>9명 중 6명 이상</b>이야. 단순 과반(5명)이 아니라 가중된 기준이고, 못 넘기면 기각으로 <b>즉시 복귀</b>해.' },
+    { q:'탄핵심판 기한이 "180일이지만 넘길 수도 있다"고 보도되는 이유로 가장 알맞은 것은?',
+      opts:['심판 기한이 당사자 동의로만 연장되는 구조이기 때문',
+            '180일은 심리를 서둘러 끝내라는 기준이지 넘기면 자동으로 기각되는 시한이 아니기 때문',
+            '180일을 넘기면 국회가 다시 소추 의결을 해야 하기 때문',
+            '헌재가 180일 안에 결론을 못 내면 대법원이 대신 판단하기 때문'],
+      answer:1,
+      explain:'180일은 <b>훈시적 성격</b>의 기간이야. 넘겨도 사건이 자동으로 끝나지 않아서, 그동안 직무정지 상태가 길어질 수 있다는 게 실제 쟁점이 돼.' },
+  ]},
+
+  { id:'acting-chief', variants:[
+    { q:'대법원장 직무정지 이후 "권한대행 체제가 길어지면 혼란이 커진다"고 보는 이유로 가장 알맞은 것은?',
+      opts:['권한대행은 재판에 전혀 참여할 수 없어서 대법원 심리가 모두 멈추기 때문',
+            '대행이 대법관 임명제청까지 할 수 있는지 법에 명확한 답이 없어, 이미 빈 대법관 자리와 법관 인사가 함께 밀릴 수 있기 때문',
+            '권한대행은 국회 동의를 매달 새로 받아야 자리를 유지할 수 있기 때문',
+            '대행 기간에는 모든 판결의 효력이 조건부로만 인정되기 때문'],
+      answer:1,
+      explain:'멈춘 권한 중 하나가 <b>대법관 임명제청권</b>이야. 대행이 그걸 쓸 수 있는지 불분명한데, 하필 \'재제청 거부\'가 탄핵 사유에 들어 있어 손대기 더 까다로워졌어.' },
+    { q:'대법원장 직무정지로 함께 멈춘 권한을 묶은 것으로 가장 알맞은 것은?',
+      opts:['대법관 임명제청권 · 사법행정 총괄권 · 전원합의체 재판장 권한',
+            '법률안 거부권 · 예산 편성권 · 검사 임명권',
+            '헌법재판관 지명권만 멈추고 나머지 사법행정은 그대로 유지된다',
+            '재판 권한만 멈추고 인사·행정 권한은 정상적으로 유지된다'],
+      answer:0,
+      explain:'이 셋이 한꺼번에 멈춰. 그래서 재판(전합)·인사(제청)·살림(행정)이 동시에 영향을 받고, <b>내년 2월 법관 정기인사</b>가 첫 시험대가 돼.' },
+  ]},
+
+  { id:'housing-decouple', variants:[
+    { q:'보유세 인상 이후 서울 아파트 매매가는 내리는데 전셋값은 오르는 현상을 가장 잘 설명한 것은?',
+      opts:['매매와 전세는 서로 다른 통계기관이 조사해서 방향이 어긋나 보이는 것일 뿐이다',
+            '집을 사려던 수요가 사라진 게 아니라 매수를 미루고 전세에 머물러, 매매를 누르는 힘이 그대로 전세를 밀어 올린다',
+            '보유세가 올라가면 전세보증금에 세금이 직접 부과돼 전셋값이 함께 오른다',
+            '매매가가 내려가면 전세보증금을 그만큼 올려야 한다는 규정이 있기 때문이다'],
+      answer:1,
+      explain:'핵심은 수요가 <b>\'대기 상태\'로 자리를 옮긴다</b>는 거야. 그 대기실이 전세 시장이라 매매를 누르는 힘이 전세를 미는 힘으로 바뀌어.' },
+    { q:'"매물은 161.3% 늘었는데 거래량은 69.1% 줄었다"는 수치가 보여주는 것으로 가장 알맞은 것은?',
+      opts:['매물이 늘면 거래가 늘어난다는 관계가 다시 확인된 것',
+            '팔려는 사람은 늘었지만 사려는 사람은 더 기다리기로 해서, 가격이 먼저 내려가는 구간에 들어선 것',
+            '거래가 줄어든 만큼 전세 공급도 함께 줄어든 것',
+            '집값이 이미 바닥을 지나 반등 직전 단계에 들어선 것'],
+      answer:1,
+      explain:'매물 증가가 곧 거래 활성화는 아니야. <b>파는 쪽만 늘고 사는 쪽은 관망</b>하면, 거래는 마르면서 호가가 먼저 내려가.' },
+  ]},
+
+  { id:'tax-progressive', variants:[
+    { q:'서울 평균이 −0.05%인데 송파(−0.58%)·강남(−0.38%) 같은 비싼 동네가 훨씬 많이 빠진 이유로 가장 알맞은 것은?',
+      opts:['보유세는 비싼 집에 더 무겁게 붙어서, 버티는 비용이 커진 쪽에서 매물이 먼저 나오기 때문',
+            '고가 아파트는 거래가 많아 통계 변동폭이 원래 크게 나오기 때문',
+            '강남권은 전세 비중이 낮아 매매가가 통계에 두 번 반영되기 때문',
+            '정부가 특정 자치구의 거래만 한시적으로 제한했기 때문'],
+      answer:0,
+      explain:'세 부담이 <b>가격에 비례해(누진적으로) 커지는 구조</b>라, 비싼 집일수록 "갖고 있는 값"이 더 크게 올라. 그래서 상급지부터 매물이 나오고 먼저 꺾여.' },
+    { q:'기사에서 "서울 매물 증가분 6,973건 중 51%가 강남3구"라는 수치가 뒷받침하는 설명은?',
+      opts:['강남3구의 아파트 총량이 서울 전체의 절반을 넘는다는 것',
+            '세 부담 강화의 영향이 고가 주택이 몰린 지역에 집중적으로 나타났다는 것',
+            '강남3구에서만 거래 신고 방식이 바뀌어 매물 집계가 늘었다는 것',
+            '강남3구 매물은 대부분 전세 매물이어서 매매 시장과 무관하다는 것'],
+      answer:1,
+      explain:'전체 증가분의 절반이 한 지역에서 나왔다는 건, 정책의 <b>타격 지점이 어디였는지</b>를 보여주는 숫자야.' },
+  ]},
+
+  { id:'cpi-core', variants:[
+    { q:'미 11월 물가가 "예상치에 부합"했는데도 뉴욕증시가 눌린 이유로 가장 알맞은 것은?',
+      opts:['예상치에 부합한 지표는 발표 자체가 시장에 전달되지 않기 때문',
+            '예상대로였다는 것과 \'충분히 낮아졌다\'는 건 다른 얘기라서, 3.7%가 목표 2%보다 한참 높다는 사실이 추가 인상 우려로 남았기 때문',
+            '물가가 전월 대비 0.1% 내렸다는 점이 경기 침체 신호로 해석됐기 때문',
+            '근원 물가가 헤드라인보다 높게 나와 긴축 기대가 커졌기 때문'],
+      answer:1,
+      explain:'시장이 보는 건 두 가지야 — <b>예상과 얼마나 달랐나</b>, 그리고 <b>목표에서 얼마나 먼가</b>. 이번엔 전자는 조용했지만 후자가 여전히 멀어서 "내년 초 또 올릴 수도"가 남았어.' },
+    { q:'헤드라인 물가(3.7%)보다 근원 물가(2.9%)가 낮게 나온 것의 의미로 가장 알맞은 것은?',
+      opts:['근원 물가는 식품·에너지를 빼고 보는 지표라, 최근 물가를 밀어 올린 힘이 그 둘에 몰려 있었다는 뜻',
+            '근원 물가는 헤드라인의 과거 3개월 평균이라 항상 더 낮게 나온다는 뜻',
+            '근원 물가가 더 낮으면 중앙은행이 금리를 즉시 내린다는 뜻',
+            '근원 물가는 수입 물가만 반영해 국내 물가와 무관하다는 뜻'],
+      answer:0,
+      explain:'근원 물가는 출렁임이 큰 <b>식품·에너지를 제외</b>한 기조적 흐름이야. 둘의 격차가 벌어져 있으면 "물가의 원인이 어디인가"를 가려 보는 단서가 돼.' },
+  ]},
+
+  { id:'cr-not-solution', variants:[
+    { q:'미 하원이 통과시킨 임시예산안(2027년 3월 19일까지)의 성격을 가장 잘 설명한 것은?',
+      opts:['예산 쟁점을 합의로 끝내고 내년 예산을 확정한 법안',
+            '기존 예산 수준을 기한까지 그대로 이어가며 중단을 미루는 법안으로, 쟁점은 그대로 남는다',
+            '정부 지출을 전년보다 일정 비율 자동 삭감하는 법안',
+            '상원 동의 없이도 그 자체로 효력이 발생하는 특별법안'],
+      answer:1,
+      explain:'임시예산(CR)은 <b>\'지금 수준으로 더 가자\'</b>는 연장 장치야. 셧다운은 미루지만 다툼의 원인(이란전 예산 등)은 해결되지 않아, 시한마다 같은 장면이 반복돼.' },
+    { q:'하원에서 임시예산안이 가결됐는데도 "셧다운 위험이 남아 있다"고 보도되는 이유는?',
+      opts:['하원 통과만으로는 법이 되지 않아, 시한 안에 상원 통과와 대통령 서명까지 끝나야 하기 때문',
+            '하원 표결에서 찬성이 3분의 2를 넘지 못했기 때문',
+            '임시예산안은 효력이 발생하기까지 30일이 걸리기 때문',
+            '하원과 상원이 각각 다른 회계연도를 기준으로 심의하기 때문'],
+      answer:0,
+      explain:'미국 입법은 <b>하원 → 상원 → 대통령 서명</b>의 세 관문이야. 하원 344 대 74로 넘겼어도 남은 두 관문이 시한을 넘기면 자금은 끊겨.' },
+  ]},
+
+];
+
+const SA_BANK = [
+  { q:'국회의 탄핵소추 의결로 당사자에게 곧바로 생기는 효과를 네 글자로 말하면? (예: ○○○○)',
+    accept:['직무정지','직무 정지','정지'],
+    explain:'정답은 <b>직무정지</b>. 파면이 아니라 \'일시정지\'야 — 12/10 저녁 7시 9분 의결서가 송달된 순간 효력이 생겼어.' },
+  { q:'탄핵심판에서 파면이 되려면 헌재 재판관 몇 명 이상이 인용해야 해? (숫자만)',
+    accept:['6','6명','여섯'],
+    explain:'정답은 <b>6명</b> 이상(9명 중). 단순 과반이 아니라 가중 정족수라서, 못 넘기면 기각으로 즉시 복귀해.' },
+  { q:'국회 본회의에서 조희대 대법원장 탄핵소추안에 찬성한 표는 몇 표야? (숫자만)',
+    accept:['169','169표'],
+    explain:'정답은 <b>169표</b>. 재적 299명의 과반(150명)을 넘겼고, 대법원장 탄핵안이 국회를 통과한 건 헌정사상 처음이야.' },
+  { q:'직무정지된 대법원장의 권한을 대신 맡게 되는 사람을 법원조직법은 뭐라고 정해 두고 있어? (다섯 글자)',
+    accept:['선임대법관','선임 대법관','천대엽'],
+    explain:'정답은 <b>선임대법관</b> — 이번엔 천대엽 대법관이야. 임기가 내년 5월 7일까지라, 그 뒤엔 오경미 대법관이 이어받아.' },
+  { q:'헌재가 이번 사건에 붙인 사건번호는? (예: 2026헌나○)',
+    accept:['2026헌나1','헌나1','2026헌나 1'],
+    explain:'정답은 <b>2026헌나1</b>. \'헌나\'가 탄핵심판 사건을 뜻하는 기호야.' },
+  { q:'새 대법관을 대통령에게 추천하는, 이번에 함께 멈춘 대법원장의 권한 이름은? (예: ○○○○○)',
+    accept:['임명제청권','제청권','대법관 임명제청권'],
+    explain:'정답은 <b>임명제청권</b>. 이게 멈춰서 이미 9개월 빈 대법관 자리가 더 길어질 수 있다는 게 가장 큰 쟁점이야.' },
+  { q:'12월 첫째 주 서울 아파트 매매가격 변동률은 몇 %야? (부호 포함, 예: -0.0○)',
+    accept:['-0.05','−0.05','0.05','-0.05%'],
+    explain:'정답은 <b>−0.05%</b>. 전주 −0.01%로 95주 만에 하락 전환한 뒤 낙폭이 커진 2주 연속 하락이야.' },
+  { q:'같은 주 서울 아파트 전셋값은 매매와 반대로 몇 % 올랐어? (숫자만)',
+    accept:['0.10','0.1','0.10%'],
+    explain:'정답은 <b>+0.10%</b>(전주 0.09%). 매수를 미룬 사람들이 전세에 머물러 수요가 쌓인 결과야.' },
+  { q:'이번 매매가 하락의 방아쇠로 꼽히는, 보유세를 올린 법안을 뭐라고 불러? (다섯 글자)',
+    accept:['세제개편안','세제 개편안','세제개편'],
+    explain:'정답은 <b>세제개편안</b>. 국회 통과로 \'갖고만 있어도 매년 나가는 돈\'이 커지면서 매물이 늘었어.' },
+  { q:'2025년 3월 이후 처음으로 하락 전환한 성남시의 지역 이름은? (세 글자)',
+    accept:['분당구','분당','성남 분당'],
+    explain:'정답은 <b>분당(구)</b>. 과천시와 함께 −0.02%로 돌아섰고, 조정이 서울 밖 상급지로 번진 신호로 읽혀.' },
+  { q:'식품과 에너지를 뺀 미국 물가지표를 뭐라고 불러? (두 글자 + 물가)',
+    accept:['근원','근원물가','근원 CPI','core'],
+    explain:'정답은 <b>근원</b> 물가(근원 CPI). 11월엔 2.9%로, 헤드라인 3.7%보다 낮아 물가를 밀어 올린 힘이 식품·에너지에 몰려 있었다는 뜻이야.' },
+  { q:'미 11월 소비자물가지수(CPI)의 전년 동월 대비 상승률은 몇 %야? (숫자만)',
+    accept:['3.7','3.7%','37'],
+    explain:'정답은 <b>3.7%</b>. 예상치에는 부합했지만 목표 2%의 두 배에 가까워 추가 인상 우려가 남았어.' },
+  { q:'하원이 통과시킨 임시예산안은 연방정부 예산을 몇 년 몇 월까지 현 수준으로 연장해? (예: 2027년 ○월)',
+    accept:['2027년 3월','3월','2027년 3월 19일','2027.3'],
+    explain:'정답은 <b>2027년 3월</b>(19일)까지. 찬성 344 대 반대 74로 가결됐지만, 상원 통과와 서명이 남아 있어.' },
+  { q:'12월 10일 코스피 종가는 몇 포인트야? (소수점 제외 네 자리, 예: 5,○○○)',
+    accept:['5351','5,351','5351.09','5,351.09'],
+    explain:'정답은 <b>5,351.09</b>(＋1.71%). 미 반도체주 강세가 끌어올렸고, 환율은 1,321.2원이었어.' },
+  { q:'매물은 161.3% 늘었는데 거래량은 몇 % 줄었어? (숫자만)',
+    accept:['69.1','69','69.1%'],
+    explain:'정답은 <b>69.1%</b> 감소. 파는 쪽만 늘고 사는 쪽은 관망하면 거래가 마르면서 호가가 먼저 내려가.' },
+];
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+let current = [];
+
+function buildQuiz(){
+  current = [];
+  const pickedConcepts = shuffle(MC_BANK).slice(0,4);
+  pickedConcepts.forEach(c=>{
+    const variant = c.variants[Math.floor(Math.random()*c.variants.length)];
+    const optOrder = shuffle(variant.opts.map((text,idx)=>({text,idx})));
+    current.push({
+      type:'mc',
+      q: variant.q,
+      opts: optOrder.map(o=>o.text),
+      answerIdx: optOrder.findIndex(o=>o.idx===variant.answer),
+      explain: variant.explain,
+    });
+  });
+  const sa = SA_BANK[Math.floor(Math.random()*SA_BANK.length)];
+  current.push({ type:'sa', q: sa.q, accept: sa.accept, explain: sa.explain });
+
+  render();
+}
+
+function render(){
+  const area = document.getElementById('quizArea');
+  area.innerHTML = '';
+  current.forEach((item,i)=>{
+    const card = document.createElement('div');
+    card.className = 'qcard';
+    card.dataset.idx = i;
+    let inner = `<div class="qhead"><span class="qnum">Q${i+1}</span><span class="qtype">${item.type==='mc' ? '객관식' : '주관식 · 단답형'}</span></div>`;
+    inner += `<div class="qtext">${item.q}</div>`;
+    if(item.type==='mc'){
+      item.opts.forEach((opt,oi)=>{
+        inner += `<label class="opt" data-oi="${oi}"><input type="radio" name="q${i}" value="${oi}">${opt}</label>`;
+      });
+    } else {
+      inner += `<input type="text" class="sa-input" placeholder="답을 입력해줘">`;
+    }
+    inner += `<div class="explain"></div>`;
+    card.innerHTML = inner;
+    area.appendChild(card);
+  });
+
+  area.querySelectorAll('.opt').forEach(label=>{
+    label.addEventListener('click', ()=>{
+      const card = label.closest('.qcard');
+      card.querySelectorAll('.opt').forEach(o=>o.classList.remove('picked'));
+      label.classList.add('picked');
+    });
+  });
+
+  document.getElementById('submitBtn').disabled = false;
+  document.getElementById('score').classList.remove('show');
+}
+
+function grade(){
+  let correctCount = 0;
+  const cards = document.querySelectorAll('.qcard');
+  cards.forEach((card,i)=>{
+    const item = current[i];
+    const explainEl = card.querySelector('.explain');
+    if(item.type==='mc'){
+      const picked = card.querySelector('.opt.picked');
+      const pickedIdx = picked ? parseInt(picked.dataset.oi) : -1;
+      card.querySelectorAll('.opt').forEach(o=>{
+        const oi = parseInt(o.dataset.oi);
+        if(oi === item.answerIdx) o.classList.add('correct');
+        else if(oi === pickedIdx) o.classList.add('wrong');
+      });
+      if(pickedIdx === item.answerIdx) correctCount++;
+    } else {
+      const input = card.querySelector('.sa-input');
+      const val = input.value.trim().toLowerCase().replace(/\s+/g,' ');
+      const ok = val.length>0 && item.accept.some(a=>{
+        const t = a.toLowerCase();
+        if(val === t) return true;
+        if(t.length >= 2 && val.includes(t)) return true;
+        if(val.length >= 2 && t.includes(val)) return true;
+        return false;
+      });
+      input.classList.add(ok ? 'correct' : 'wrong');
+      input.disabled = true;
+      if(ok) correctCount++;
+    }
+    explainEl.innerHTML = `<b>해설.</b> ${item.explain}`;
+    explainEl.classList.add('show');
+  });
+
+  document.querySelectorAll('.opt').forEach(o=>o.style.pointerEvents='none');
+  document.getElementById('submitBtn').disabled = true;
+
+  const scoreEl = document.getElementById('score');
+  scoreEl.innerHTML = `${correctCount} / ${current.length} 문제 정답!<span>다시 풀고 싶으면 '새 문제 출제'를 눌러봐 — 보기 순서와 문제가 바뀌어.</span>`;
+  scoreEl.classList.add('show');
+}
+
+document.getElementById('submitBtn').addEventListener('click', grade);
+document.getElementById('retryBtn').addEventListener('click', buildQuiz);
+
+buildQuiz();
+</script>
+</body>
+</html>
