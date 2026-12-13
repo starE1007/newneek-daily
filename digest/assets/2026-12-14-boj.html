@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>일본이 금리를 올리면 왜 한국 증시가 흔들릴까</title>
+<style>
+  :root{
+    --text:#2C2C2B; --text2:#7D7A75; --canvas:#FFFFFF; --soft:#F9F8F7; --surface2:#F0EFED;
+    --border:#E6E5E3; --blue:#2783DE; --blue-soft:#E5F2FC; --orange:#D5803B; --orange-soft:#FBEBDE;
+    --red:#E56458; --red-soft:#FCE9E7; --green:#46A171; --green-soft:#E8F1EC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Apple SD Gothic Neo",Roboto,sans-serif;color:var(--text);background:var(--canvas);line-height:1.5;font-size:16px}
+  .wrap{max-width:960px;margin:0 auto;padding:24px 24px 32px}
+  .eyebrow{font-size:13px;font-weight:600;color:var(--blue);letter-spacing:.04em;margin-bottom:6px}
+  h1{font-size:23px;line-height:1.3;margin-bottom:6px}
+  .sub{font-size:15px;color:var(--text2);margin-bottom:20px}
+  .section-title{font-size:17px;font-weight:700;margin:26px 0 12px}
+  .section-title:first-of-type{margin-top:0}
+
+  /* 숫자 30초 */
+  .num-row{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap}
+  .num-box{flex:1 1 150px;border:1px solid var(--border);border-radius:10px;padding:12px 14px;background:var(--soft)}
+  .num-box b{display:block;font-size:17px;margin-bottom:2px;color:var(--red)}
+  .num-box span{font-size:12.5px;color:var(--text2)}
+
+  /* 메커니즘 */
+  .mech{border:1px solid var(--border);border-radius:12px;padding:18px 20px;background:var(--canvas)}
+  .mstep{display:flex;gap:14px;align-items:flex-start;position:relative;padding-bottom:18px}
+  .mstep:last-of-type{padding-bottom:0}
+  .mstep::before{content:"";position:absolute;left:15px;top:34px;bottom:2px;width:2px;background:var(--border)}
+  .mstep:last-of-type::before{display:none}
+  .mnum{flex:0 0 32px;width:32px;height:32px;border-radius:50%;background:var(--blue-soft);color:#1B6BB8;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+  .mstep.hot .mnum{background:var(--red-soft);color:#C6493E}
+  .mtxt{padding-top:4px;font-size:14.5px}
+  .mtxt b{font-size:15px}
+  .mtxt .mdesc{display:block;font-size:13.5px;color:var(--text2);margin-top:2px}
+  .paradox{margin-top:16px;background:var(--red-soft);border-radius:10px;padding:12px 16px;font-size:14px;color:#B23F34}
+  .paradox b{display:block;margin-bottom:2px;font-size:14.5px}
+
+  /* 쟁점 */
+  .vs-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .vs{border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--soft)}
+  .vs .badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;margin-bottom:8px}
+  .badge.worry{background:var(--red-soft);color:#C6493E}
+  .badge.calm{background:var(--green-soft);color:#2F7A52}
+  .vs h3{font-size:15.5px;margin-bottom:6px}
+  .vs p{font-size:13.5px;color:var(--text2)}
+  .vs p b{color:var(--text)}
+
+  /* 일정 */
+  .timeline{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
+  .t-item{flex:1 1 180px;border:1px solid var(--border);border-radius:10px;padding:12px 14px;background:var(--soft)}
+  .t-item .when{font-size:12.5px;font-weight:700;color:var(--blue);margin-bottom:2px}
+  .t-item .what{font-size:13.5px}
+  .t-item.next{background:var(--blue-soft);border-color:#CBE3F8}
+  .t-arrow{align-self:center;color:#B9B6B1;font-size:16px;font-weight:700}
+
+  .foot{margin-top:20px;font-size:12.5px;color:var(--text2)}
+  @media (max-width:640px){
+    .wrap{padding:16px 16px 24px}
+    .vs-grid{grid-template-columns:1fr}
+    h1{font-size:20px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">2026.12.14 데일리 뉴스 · 시각자료</div>
+  <h1>💴 일본이 금리를 올리면 왜 한국 증시가 흔들릴까</h1>
+  <div class="sub">'엔캐리 트레이드'가 뭐고, 12/18 일본은행 결정이 코스피까지 오는 경로를 한 장으로 보기</div>
+
+  <div class="section-title">30초 숫자</div>
+  <div class="num-row">
+    <div class="num-box"><b>1.25 → 1.5%</b><span>12/17~18 일본은행 인상 전망 (31년 만 최고)</span></div>
+    <div class="num-box"><b>161.72엔</b><span>12/11 엔·달러 장중 고점 (엔화 4개월 만 최저)</span></div>
+    <div class="num-box"><b>2.75%p</b><span>미·일 금리 격차 — 엔캐리의 연료</span></div>
+    <div class="num-box"><b>−8.77%</b><span>2024.8.5 코스피 (직전 엔캐리 청산 충격)</span></div>
+  </div>
+
+  <div class="section-title">엔캐리 트레이드가 쌓이고 풀리는 경로</div>
+  <div class="mech">
+    <div class="mstep">
+      <div class="mnum">1</div>
+      <div class="mtxt"><b>일본 금리가 20년 넘게 거의 0</b><span class="mdesc">엔화로 빌리면 이자가 사실상 안 붙는 상태가 오래 이어짐</span></div>
+    </div>
+    <div class="mstep">
+      <div class="mnum">2</div>
+      <div class="mtxt"><b>싼 엔화를 빌려 금리 높은 나라 자산에 넣음 = 엔캐리 트레이드</b><span class="mdesc">미국 채권·신흥국 주식 등. 이자 차이(2.75%p)만큼 먹는 구조</span></div>
+    </div>
+    <div class="mstep">
+      <div class="mnum">3</div>
+      <div class="mtxt"><b>일본은행이 금리를 올림</b><span class="mdesc">빌린 돈에 붙는 이자가 비싸져 → 이자 차이로 먹던 마진이 줄어듦</span></div>
+    </div>
+    <div class="mstep hot">
+      <div class="mnum">4</div>
+      <div class="mtxt"><b>동시에 엔화가 강해지면 갚아야 할 원금도 커짐</b><span class="mdesc">엔으로 빌렸으니 엔이 비싸질수록 상환 부담이 불어남 — 손익이 양쪽에서 깎임</span></div>
+    </div>
+    <div class="mstep hot">
+      <div class="mnum">5</div>
+      <div class="mtxt"><b>해외 자산을 팔아 엔화로 되돌림 = '엔캐리 청산'</b><span class="mdesc">팔리는 목록에 한국 주식이 끼면 외국인 순매도 → 코스피 하락</span></div>
+    </div>
+    <div class="paradox"><b>⚠️ 2024년 8월에 실제로 겪은 일</b>일본은행이 7/31 금리를 0~0.1%에서 0.25%로 올리자 닷새 뒤인 8/5 코스피가 8.77%, 코스닥이 11.30% 빠졌어 — 이게 '블랙먼데이'야. 일본 금리 인상이 한국 증시에 악재로 읽히는 건 이 경로 때문이야.</div>
+  </div>
+
+  <div class="section-title">그래서 2024년이 또 올까 — 갈리는 두 시각</div>
+  <div class="vs-grid">
+    <div class="vs">
+      <span class="badge worry">타이밍이 나쁘다</span>
+      <h3>이미 빠지고 있는 데 얹힌다</h3>
+      <p>코스피는 12/3~12/11에 벌써 <b>8.23%</b> 내렸고, 올해 외국인 순매도는 <b>237조 원</b>으로 역대 최대야. 매도 압력이 하나 더 더해지는 자리라는 우려.</p>
+    </div>
+    <div class="vs">
+      <span class="badge calm">재연 가능성은 낮다</span>
+      <h3>풀릴 만큼은 이미 풀렸다</h3>
+      <p>한국은행은 2024년에 청산 가능한 엔캐리 자금을 <b>32조 엔</b>(전체의 6.5%)으로 봤고, 그중 상당 부분은 그때 이미 빠져나갔다는 평가가 우세해. 이번 인상도 <b>0.25%p</b>로 폭이 작아.</p>
+    </div>
+  </div>
+
+  <div class="section-title">다음 확인 포인트</div>
+  <div class="timeline">
+    <div class="t-item"><div class="when">12/15~16</div><div class="what">엔·달러 흐름 — 당국이 우려하는 선은 <b>170엔</b></div></div>
+    <div class="t-arrow">→</div>
+    <div class="t-item next"><div class="when">12/18 정오 전후</div><div class="what"><b>일본은행 금리 결정 발표</b>(한국시간) — 1.5% 인상 여부</div></div>
+    <div class="t-arrow">→</div>
+    <div class="t-item"><div class="when">발표 직후</div><div class="what">엔화가 강해지는 폭 = 청산 압력의 크기</div></div>
+  </div>
+
+  <div class="foot">※ 이해를 돕기 위한 개략도 · 2026.12.14 오늘의 딥다이브 내용 기반 · 12/17~18 금리 결정은 아직 전망이고 확정이 아님</div>
+</div>
+</body>
+</html>
