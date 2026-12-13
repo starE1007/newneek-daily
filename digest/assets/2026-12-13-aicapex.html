@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>엔스케일 하나가 코스피를 흔든 경로</title>
+<style>
+  :root{
+    --text:#2C2C2B; --text2:#7D7A75; --canvas:#FFFFFF; --soft:#F9F8F7; --surface2:#F0EFED;
+    --border:#E6E5E3; --blue:#2783DE; --blue-soft:#E5F2FC; --orange:#D5803B; --orange-soft:#FBEBDE;
+    --red:#E56458; --red-soft:#FCE9E7; --green:#46A171; --green-soft:#E8F1EC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Apple SD Gothic Neo",Roboto,sans-serif;color:var(--text);background:var(--canvas);line-height:1.5;font-size:16px}
+  .wrap{max-width:960px;margin:0 auto;padding:24px 24px 32px}
+  .eyebrow{font-size:13px;font-weight:600;color:var(--blue);letter-spacing:.04em;margin-bottom:6px}
+  h1{font-size:23px;line-height:1.3;margin-bottom:6px}
+  .sub{font-size:15px;color:var(--text2);margin-bottom:20px}
+  .section-title{font-size:17px;font-weight:700;margin:26px 0 12px}
+  .section-title:first-of-type{margin-top:0}
+
+  /* 숫자 30초 */
+  .num-row{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap}
+  .num-box{flex:1 1 150px;border:1px solid var(--border);border-radius:10px;padding:12px 14px;background:var(--soft)}
+  .num-box b{display:block;font-size:17px;margin-bottom:2px;color:var(--red)}
+  .num-box span{font-size:12.5px;color:var(--text2)}
+
+  /* 메커니즘 */
+  .mech{border:1px solid var(--border);border-radius:12px;padding:18px 20px;background:var(--canvas)}
+  .mstep{display:flex;gap:14px;align-items:flex-start;position:relative;padding-bottom:18px}
+  .mstep:last-of-type{padding-bottom:0}
+  .mstep::before{content:"";position:absolute;left:15px;top:34px;bottom:2px;width:2px;background:var(--border)}
+  .mstep:last-of-type::before{display:none}
+  .mnum{flex:0 0 32px;width:32px;height:32px;border-radius:50%;background:var(--blue-soft);color:#1B6BB8;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+  .mstep.hot .mnum{background:var(--red-soft);color:#C6493E}
+  .mtxt{padding-top:4px;font-size:14.5px}
+  .mtxt b{font-size:15px}
+  .mtxt .mdesc{display:block;font-size:13.5px;color:var(--text2);margin-top:2px}
+  .paradox{margin-top:16px;background:var(--red-soft);border-radius:10px;padding:12px 16px;font-size:14px;color:#B23F34}
+  .paradox b{display:block;margin-bottom:2px;font-size:14.5px}
+
+  /* 일정 */
+  .timeline{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
+  .t-item{flex:1 1 180px;border:1px solid var(--border);border-radius:10px;padding:12px 14px;background:var(--soft)}
+  .t-item .when{font-size:12.5px;font-weight:700;color:var(--blue);margin-bottom:2px}
+  .t-item .what{font-size:13.5px}
+  .t-item.next{background:var(--blue-soft);border-color:#CBE3F8}
+  .t-arrow{align-self:center;color:#B9B6B1;font-size:16px;font-weight:700}
+
+  .foot{margin-top:20px;font-size:12.5px;color:var(--text2)}
+  @media (max-width:640px){
+    .wrap{padding:16px 16px 24px}
+    h1{font-size:20px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">2026.12.13 데일리 뉴스 · 시각자료</div>
+  <h1>📉 '엔스케일' 하나가 코스피를 8% 흔든 경로</h1>
+  <div class="sub">이름도 낯선 영국 클라우드 업체의 공사 중단이 어떻게 삼성전자·SK하이닉스까지 끌고 내렸는지 한 장으로 보기</div>
+
+  <div class="section-title">30초 숫자</div>
+  <div class="num-row">
+    <div class="num-box"><b>5,064.32</b><span>12/11 코스피 종가 (−5.36%)</span></div>
+    <div class="num-box"><b>−8.23%</b><span>12/3(5,518) → 12/11, 6거래일 누적</span></div>
+    <div class="num-box"><b>−8.12%</b><span>SK하이닉스 하루 하락률</span></div>
+    <div class="num-box"><b>450억$</b><span>엔스케일·앤트로픽 컴퓨팅 계약 규모</span></div>
+  </div>
+
+  <div class="section-title">공사 중단이 반도체까지 가는 경로</div>
+  <div class="mech">
+    <div class="mstep">
+      <div class="mnum">1</div>
+      <div class="mtxt"><b>엔스케일(英 클라우드), 美 데이터센터 공사 중단</b><span class="mdesc">엔비디아와의 신용보강 협상 지연 + 기업공개(IPO) 일정 연기로 자금 압박</span></div>
+    </div>
+    <div class="mstep">
+      <div class="mnum">2</div>
+      <div class="mtxt"><b>데이터센터가 안 지어지면 엔비디아 가속기 수요도 줄어</b><span class="mdesc">짓다 만 건물엔 GPU를 넣을 수 없음</span></div>
+    </div>
+    <div class="mstep hot">
+      <div class="mnum">3</div>
+      <div class="mtxt"><b>엔비디아 가속기에 붙는 삼성·SK 고대역폭메모리(HBM) 발주 심리 위축</b><span class="mdesc">신흥 클라우드 업체발 수요가 꺾일 수 있다는 우려</span></div>
+    </div>
+    <div class="mstep hot">
+      <div class="mnum">4</div>
+      <div class="mtxt"><b>메모리 비중 절반에 가까운 한국 증시, 외국인 매도로 급락</b><span class="mdesc">12/11 외국인 2조 6,900억 원 순매도</span></div>
+    </div>
+    <div class="paradox"><b>⚠️ 왜 이 작은 회사 하나에 이렇게 흔들렸나</b>AI 데이터센터는 '앞으로 벌 돈'을 담보로 미리 짓는 구조라서, 자금조달 한 곳이 막히면 공사 전체가 그 자리에서 멈춰 — 그 파급이 공급망 끝에 있는 한국 메모리 반도체까지 온 거야.</div>
+  </div>
+
+  <div class="section-title">다음 확인 포인트</div>
+  <div class="timeline">
+    <div class="t-item"><div class="when">12/14</div><div class="what">오라클 실적 발표</div></div>
+    <div class="t-arrow">→</div>
+    <div class="t-item"><div class="when">12/17</div><div class="what">마이크론 실적 발표</div></div>
+    <div class="t-arrow">→</div>
+    <div class="t-item next"><div class="when">2027 1분기</div><div class="what"><b>엔스케일 프로젝트 금융 마감 여부</b> — 성사되면 공사 재개, 불발되면 우려 재점화</div></div>
+  </div>
+
+  <div class="foot">※ 이해를 돕기 위한 개략도 · 2026.12.13 오늘의 딥다이브 내용 기반</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026.12.13 오늘의 뉴스 퀴즈</title>
+<style>
+  :root{
+    --text:#2C2C2B; --text2:#7D7A75; --canvas:#FFFFFF; --soft:#F9F8F7; --surface2:#F0EFED;
+    --border:#E6E5E3; --blue:#2783DE; --blue-soft:#E5F2FC; --orange:#D5803B; --orange-soft:#FBEBDE;
+    --red:#E56458; --red-soft:#FCE9E7; --green:#46A171; --green-soft:#E8F1EC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Apple SD Gothic Neo",Roboto,sans-serif;color:var(--text);background:var(--canvas);line-height:1.5;font-size:16px}
+  .wrap{max-width:720px;margin:0 auto;padding:22px 20px 32px}
+  .eyebrow{font-size:13px;font-weight:600;color:var(--blue);letter-spacing:.04em;margin-bottom:6px}
+  h1{font-size:21px;line-height:1.3;margin-bottom:4px}
+  .sub{font-size:14px;color:var(--text2);margin-bottom:18px}
+
+  .qcard{border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--soft);margin-bottom:14px}
+  .qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .qnum{font-size:12.5px;font-weight:700;color:var(--blue);background:var(--blue-soft);padding:2px 9px;border-radius:99px}
+  .qtype{font-size:12px;color:var(--text2)}
+  .qtext{font-size:15px;font-weight:600;margin-bottom:12px}
+
+  .opt{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:9px;padding:10px 12px;margin-bottom:8px;background:var(--canvas);cursor:pointer;font-size:14px;transition:border-color .15s,background .15s}
+  .opt:hover{border-color:var(--blue)}
+  .opt input{accent-color:var(--blue)}
+  .opt.picked{border-color:var(--blue);background:var(--blue-soft)}
+  .opt.correct{border-color:var(--green);background:var(--green-soft)}
+  .opt.wrong{border-color:var(--red);background:var(--red-soft)}
+
+  .sa-input{width:100%;border:1px solid var(--border);border-radius:9px;padding:10px 12px;font-size:14px;font-family:inherit}
+  .sa-input:focus{outline:none;border-color:var(--blue)}
+  .sa-input.correct{border-color:var(--green);background:var(--green-soft)}
+  .sa-input.wrong{border-color:var(--red);background:var(--red-soft)}
+
+  .explain{display:none;margin-top:10px;font-size:13.5px;color:var(--text2);background:var(--surface2);border-radius:8px;padding:10px 12px}
+  .explain.show{display:block}
+  .explain b{color:var(--text)}
+
+  .btnrow{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+  button{font-family:inherit;font-size:14.5px;font-weight:700;border-radius:99px;padding:11px 20px;border:none;cursor:pointer}
+  #submitBtn{background:var(--blue);color:#fff}
+  #submitBtn:disabled{background:#B9D4EC;cursor:default}
+  #retryBtn{background:var(--surface2);color:var(--text)}
+
+  .score{display:none;margin-top:16px;border-radius:12px;padding:16px 18px;background:var(--blue-soft);font-size:15px;font-weight:700;color:#1B6BB8}
+  .score.show{display:block}
+  .score span{font-weight:400;font-size:13px;color:var(--text2);display:block;margin-top:4px}
+
+  @media (max-width:640px){
+    .wrap{padding:16px 14px 24px}
+    h1{font-size:19px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">2026.12.13 데일리 뉴스 · 퀴즈</div>
+  <h1>🧠 오늘의 뉴스 퀴즈</h1>
+  <div class="sub">암기 말고 이해! 객관식 4문제 + 주관식 1문제. 제출하면 바로 채점 · 해설이 떠.</div>
+
+  <div id="quizArea"></div>
+
+  <div class="btnrow">
+    <button id="submitBtn">제출하고 채점하기</button>
+    <button id="retryBtn">🔄 새 문제 출제</button>
+  </div>
+  <div class="score" id="score"></div>
+</div>
+<script>
+
+const MC_BANK = [
+
+  { id:'nscale-chain', variants:[
+    { q:'영국 클라우드 업체 엔스케일의 공사 중단이 한국 반도체주까지 끌고 내린 경로를 가장 정확히 설명한 것은?',
+      opts:['엔스케일이 삼성전자·SK하이닉스 지분을 보유하고 있어 직접 타격을 입혔다',
+            '데이터센터 공사가 멈추면 거기 들어갈 엔비디아 가속기 수요가 줄고, 그 가속기에 붙는 한국산 HBM 발주 심리도 같이 위축된다',
+            '엔스케일이 한국 정부로부터 받은 보조금이 취소되면서 환율에 영향을 줬다',
+            '엔스케일 주가 하락이 코스피 지수 산정에 그대로 반영되는 구조이기 때문이다'],
+      answer:1,
+      explain:'공급망 끝까지 가는 경로야 — <b>공사 중단 → 가속기 수요 감소 → HBM 발주 위축 → 메모리 비중 큰 한국 증시 타격</b>. 엔스케일이 한국 기업 지분을 쥔 게 아니라, 수요의 연쇄가 이어진 거야.' },
+    { q:'엔스케일이 애초에 데이터센터 공사를 멈춘 직접적인 이유로 가장 알맞은 것은?',
+      opts:['앤트로픽과의 컴퓨팅 계약이 해지됐기 때문',
+            '엔비디아와의 신용보강 협상이 늘어지고 기업공개(IPO) 일정도 밀려 공사·장비 대금을 감당하기 어려워졌기 때문',
+            '미국 정부가 외국 기업의 데이터센터 건설을 전면 금지했기 때문',
+            '웨스트버지니아 주정부가 부지 허가를 취소했기 때문'],
+      answer:1,
+      explain:'계약은 그대로 살아있어. 문제는 <b>자금조달</b>이야 — 신용보강(빚 보증)과 IPO가 둘 다 늦어지면서 당장 치러야 할 돈을 못 맞춘 거야.' },
+  ]},
+
+  { id:'ai-capex-structure', variants:[
+    { q:'"AI 데이터센터는 앞으로 벌 돈을 담보로 미리 짓는 구조"라는 설명이 가리키는 위험으로 가장 알맞은 것은?',
+      opts:['지어진 뒤에도 전력 공급이 부족해 가동을 못 할 위험',
+            '미래 매출 전망에 기대어 지금 돈을 빌리고 쓰는 구조라, 자금조달 한 곳만 막혀도 공사 전체가 멈출 수 있는 위험',
+            '데이터센터가 완공되면 바로 구식 기술이 되는 위험',
+            '정부 인허가가 매번 새로 필요해 공사가 지연되는 위험'],
+      answer:1,
+      explain:'핵심은 <b>돈의 순서</b>야 — "벌어들일 돈"을 먼저 빌려 쓰는 구조라서, 그 전제(미래 매출·신용·IPO)가 흔들리면 지금의 공사가 바로 멈춰.' },
+    { q:'12/4 오픈AI 매출 정체 이슈와 12/11 엔스케일 공사 중단 이슈가 "같은 질문"으로 묶이는 이유는?',
+      opts:['둘 다 같은 회사에서 벌어진 일이기 때문',
+            '회사 이름은 다르지만 둘 다 "AI 투자가 실제로 수익이 되긴 하나"라는 같은 의구심을 가격에 반영한 사건이기 때문',
+            '둘 다 한국 기업의 실적 발표였기 때문',
+            '둘 다 미국 정부의 직접 개입으로 벌어진 사건이기 때문'],
+      answer:1,
+      explain:'주인공은 다르지만(오픈AI·엔스케일) 시장이 묻는 질문은 같아 — <b>"쏟아붓는 AI 투자가 진짜 돈이 되나?"</b>라는 전제가 흔들릴 때마다 반도체주가 먼저 반응해.' },
+  ]},
+
+  { id:'cr-postpones', variants:[
+    { q:'트럼프 대통령이 서명한 임시예산안(CR)의 성격을 가장 정확히 설명한 것은?',
+      opts:['예산을 둘러싼 쟁점을 여야가 합의로 해결하고 내년 예산을 확정한 법안',
+            '쟁점은 그대로 둔 채 기존 예산 수준을 2027년 3월까지 연장해 셧다운 시점을 뒤로 미루는 법안',
+            '연방정부 지출을 자동으로 전년 대비 축소시키는 법안',
+            '상원 비준 없이 즉시 발효되는 행정명령 성격의 조치'],
+      answer:1,
+      explain:'CR은 <b>"지금 수준으로 더 가자"</b>는 연장 장치야. 이번에도 이란전 자금·국방 예산 같은 진짜 쟁점은 안 풀고 내년 심의로 넘겼어.' },
+    { q:'이번 임시예산안에서 가장 큰 걸림돌이었던 이란전 자금 지원 문제는 어떻게 처리됐어?',
+      opts:['양측이 절충해 지원 규모를 절반으로 줄이는 데 합의했다',
+            '이번 합의안에서 완전히 빠진 채 내년 국방예산 심의로 넘어갔다',
+            '국방부 추가 예산과 함께 즉시 전액 승인됐다',
+            '대통령이 서명을 거부하며 해당 조항만 거부권을 행사했다'],
+      answer:1,
+      explain:'이번 안에는 <b>이란전 자금 지원 제한과 국방부 추가 예산 모두 빠졌어</b>. 싸움을 끝낸 게 아니라 다음 시한(3월)으로 미룬 거야.' },
+  ]},
+
+  { id:'cc-trial-starts', variants:[
+    { q:'헌재가 조희대 대법원장 탄핵심판의 "진짜 시계"를 돌리기 시작했다고 보는 근거로 가장 알맞은 것은?',
+      opts:['조 대법원장 본인이 심판을 수용하겠다는 의사를 밝혔기 때문',
+            '사건번호가 배정되고 주심 재판관이 무작위 전자배당으로 정해지면서 공식 절차가 시작됐기 때문',
+            '국회가 탄핵소추안을 한 번 더 의결했기 때문',
+            '대법원이 자체적으로 심판 절차를 요청했기 때문'],
+      answer:1,
+      explain:'사건번호(2026헌나1) 부여와 <b>주심 배당</b>이 절차 개시의 신호야. 12/14 첫 정식 재판관회의에서 전담 연구팀 구성까지 논의되면 심리가 본격화돼.' },
+    { q:'헌재가 탄핵심판의 주심 재판관을 공개하지 않는 이유로 가장 알맞은 것은?',
+      opts:['주심을 공개하면 판결 자체가 무효가 되기 때문',
+            '헌법재판 주심은 비공개가 원칙이라, 특정 재판관에게 외부 압력이나 로비가 쏠리는 걸 막기 위해서',
+            '아직 재판관 임명이 완료되지 않아 공개할 대상이 없기 때문',
+            '주심은 매주 교체되기 때문에 공개할 의미가 없기 때문'],
+      answer:1,
+      explain:'비공개는 <b>내부 방침이자 원칙</b>이야. 사건을 특정 재판관 개인기처럼 다루지 않고, 외부 영향에서 떨어뜨려 두려는 장치로 읽으면 돼.' },
+  ]},
+
+];
+
+const SA_BANK = [
+  { q:'12/11 코스피 종가는 몇 포인트야? (소수점 제외 네 자리, 예: 5,○○○)',
+    accept:['5064','5,064','5064.32','5,064.32'],
+    explain:'정답은 <b>5,064.32</b>(−5.36%). 12/3 5,518.27에서 6거래일 만에 8.23% 빠졌어.' },
+  { q:'엔스케일이 공사를 멈춘 미국 데이터센터가 어느 주에 있어? (세 글자 이상, 예: ○○○○○○)',
+    accept:['웨스트버지니아','west virginia','웨스트 버지니아'],
+    explain:'정답은 <b>웨스트버지니아</b>. 앤트로픽과 450억 달러 컴퓨팅 계약을 연계한 공사였어.' },
+  { q:'엔스케일이 돈을 못 맞춘 두 축을 한 단어로 고르면? 엔비디아와의 ______ 협상과 IPO 지연. (다섯 글자)',
+    accept:['신용보강','신용 보강'],
+    explain:'정답은 <b>신용보강</b>(빚 보증 장치). 이게 늦어지고 기업공개(IPO)도 밀려 공사·장비 대금을 못 맞췄어.' },
+  { q:'미 임시예산안은 연방정부 예산을 몇 년 몇 월까지 현 수준으로 묶어? (예: 2027년 ○월)',
+    accept:['2027년 3월','3월','2027년 3월 19일','2027.3'],
+    explain:'정답은 <b>2027년 3월</b>(19일)까지. 군사시설·보훈 예산만 내년 9월까지로 더 길게 연장됐어.' },
+  { q:'미 상원이 임시예산안을 가결한 표결 결과는 찬성 82 대 반대 몇 표였어? (숫자만)',
+    accept:['14'],
+    explain:'정답은 <b>14표</b>(찬성 82 · 반대 14). 자정 시한을 몇 시간 앞두고 통과시켰어.' },
+  { q:'헌재가 조희대 탄핵심판에 부여한 사건번호는? (예: 2026헌나○)',
+    accept:['2026헌나1','헌나1','2026헌나 1'],
+    explain:'정답은 <b>2026헌나1</b>. 12/10 저녁 7시 30분쯁 의결서 정본이 접수되며 부여됐어.' },
+  { q:'헌재의 다음 정식 재판관회의는 12월 며칠이야? (숫자만)',
+    accept:['14','12월 14일','14일'],
+    explain:'정답은 <b>12/14</b>. 전담 연구팀 구성과 절차 진행 상황을 논의할 예정이야.' },
+  { q:'비트코인이 12/5 저점(약 4만 810달러)에서 반등해 도달한 가격대는 얼마야? (만 단위, 숫자만)',
+    accept:['47000','4만7000','4만 7000','47'],
+    explain:'정답은 <b>4만 7,000달러대</b>. 아직 11월 수준을 회복한 건 아니라 공포가 완전히 걷힌 신호는 아니야.' },
+  { q:'통합 대한항공은 12월 며칠부터 출범해? (숫자만)',
+    accept:['17','12월 17일','17일'],
+    explain:'정답은 <b>12/17</b>. 14~16일에 아시아나 전 노선 좌석번호를 먼저 대한항공 기준으로 바꿔.' },
+  { q:'다음 반도체 투자심리의 체크포인트로 꼽히는, 12/14 실적을 발표하는 회사는? (다섯 글자 이하)',
+    accept:['오라클','Oracle'],
+    explain:'정답은 <b>오라클</b>. 12/17 마이크론 실적과 함께 AI 투자 심리의 다음 분기점으로 꼽혀.' },
+  { q:'12/11 외국인이 코스피에서 순매도한 금액은 약 얼마야? (숫자만, 조 단위)',
+    accept:['2.69','2조 6900','2조6900','2.7','26900'],
+    explain:'정답은 <b>약 2조 6,900억 원</b>. 개인이 2조 3,500억 원을 순매수했지만 하락을 막지 못했어.' },
+  { q:'SK하이닉스의 12/11 하루 하락률은 몇 %야? (숫자만)',
+    accept:['8.12','8.1','-8.12'],
+    explain:'정답은 <b>−8.12%</b>(116만 5,000원). 삼성전자(−5.89%)보다 더 크게 빠졌어.' },
+];
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+let current = [];
+
+function buildQuiz(){
+  current = [];
+  const pickedConcepts = shuffle(MC_BANK).slice(0,4);
+  pickedConcepts.forEach(c=>{
+    const variant = c.variants[Math.floor(Math.random()*c.variants.length)];
+    const optOrder = shuffle(variant.opts.map((text,idx)=>({text,idx})));
+    current.push({
+      type:'mc',
+      q: variant.q,
+      opts: optOrder.map(o=>o.text),
+      answerIdx: optOrder.findIndex(o=>o.idx===variant.answer),
+      explain: variant.explain,
+    });
+  });
+  const sa = SA_BANK[Math.floor(Math.random()*SA_BANK.length)];
+  current.push({ type:'sa', q: sa.q, accept: sa.accept, explain: sa.explain });
+
+  render();
+}
+
+function render(){
+  const area = document.getElementById('quizArea');
+  area.innerHTML = '';
+  current.forEach((item,i)=>{
+    const card = document.createElement('div');
+    card.className = 'qcard';
+    card.dataset.idx = i;
+    let inner = `<div class="qhead"><span class="qnum">Q${i+1}</span><span class="qtype">${item.type==='mc' ? '객관식' : '주관식 · 단답형'}</span></div>`;
+    inner += `<div class="qtext">${item.q}</div>`;
+    if(item.type==='mc'){
+      item.opts.forEach((opt,oi)=>{
+        inner += `<label class="opt" data-oi="${oi}"><input type="radio" name="q${i}" value="${oi}">${opt}</label>`;
+      });
+    } else {
+      inner += `<input type="text" class="sa-input" placeholder="답을 입력해줘">`;
+    }
+    inner += `<div class="explain"></div>`;
+    card.innerHTML = inner;
+    area.appendChild(card);
+  });
+
+  area.querySelectorAll('.opt').forEach(label=>{
+    label.addEventListener('click', ()=>{
+      const card = label.closest('.qcard');
+      card.querySelectorAll('.opt').forEach(o=>o.classList.remove('picked'));
+      label.classList.add('picked');
+    });
+  });
+
+  document.getElementById('submitBtn').disabled = false;
+  document.getElementById('score').classList.remove('show');
+}
+
+function grade(){
+  let correctCount = 0;
+  const cards = document.querySelectorAll('.qcard');
+  cards.forEach((card,i)=>{
+    const item = current[i];
+    const explainEl = card.querySelector('.explain');
+    if(item.type==='mc'){
+      const picked = card.querySelector('.opt.picked');
+      const pickedIdx = picked ? parseInt(picked.dataset.oi) : -1;
+      card.querySelectorAll('.opt').forEach(o=>{
+        const oi = parseInt(o.dataset.oi);
+        if(oi === item.answerIdx) o.classList.add('correct');
+        else if(oi === pickedIdx) o.classList.add('wrong');
+      });
+      if(pickedIdx === item.answerIdx) correctCount++;
+    } else {
+      const input = card.querySelector('.sa-input');
+      const val = input.value.trim().toLowerCase().replace(/\s+/g,' ');
+      const ok = val.length>0 && item.accept.some(a=>{
+        const t = a.toLowerCase();
+        if(val === t) return true;
+        if(t.length >= 2 && val.includes(t)) return true;
+        if(val.length >= 2 && t.includes(val)) return true;
+        return false;
+      });
+      input.classList.add(ok ? 'correct' : 'wrong');
+      input.disabled = true;
+      if(ok) correctCount++;
+    }
+    explainEl.innerHTML = `<b>해설.</b> ${item.explain}`;
+    explainEl.classList.add('show');
+  });
+
+  document.querySelectorAll('.opt').forEach(o=>o.style.pointerEvents='none');
+  document.getElementById('submitBtn').disabled = true;
+
+  const scoreEl = document.getElementById('score');
+  scoreEl.innerHTML = `${correctCount} / ${current.length} 문제 정답!<span>다시 풀고 싶으면 '새 문제 출제'를 눌러봐 — 보기 순서와 문제가 바뀌어.</span>`;
+  scoreEl.classList.add('show');
+}
+
+document.getElementById('submitBtn').addEventListener('click', grade);
+document.getElementById('retryBtn').addEventListener('click', buildQuiz);
+
+buildQuiz();
+</script>
+</body>
+</html>
