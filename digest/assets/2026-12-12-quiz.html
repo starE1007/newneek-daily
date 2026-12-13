@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026.12.12 오늘의 뉴스 퀴즈</title>
+<style>
+  :root{
+    --text:#2C2C2B; --text2:#7D7A75; --canvas:#FFFFFF; --soft:#F9F8F7; --surface2:#F0EFED;
+    --border:#E6E5E3; --blue:#2783DE; --blue-soft:#E5F2FC; --orange:#D5803B; --orange-soft:#FBEBDE;
+    --red:#E56458; --red-soft:#FCE9E7; --green:#46A171; --green-soft:#E8F1EC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Apple SD Gothic Neo",Roboto,sans-serif;color:var(--text);background:var(--canvas);line-height:1.5;font-size:16px}
+  .wrap{max-width:720px;margin:0 auto;padding:22px 20px 32px}
+  .eyebrow{font-size:13px;font-weight:600;color:var(--blue);letter-spacing:.04em;margin-bottom:6px}
+  h1{font-size:21px;line-height:1.3;margin-bottom:4px}
+  .sub{font-size:14px;color:var(--text2);margin-bottom:18px}
+
+  .qcard{border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--soft);margin-bottom:14px}
+  .qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .qnum{font-size:12.5px;font-weight:700;color:var(--blue);background:var(--blue-soft);padding:2px 9px;border-radius:99px}
+  .qtype{font-size:12px;color:var(--text2)}
+  .qtext{font-size:15px;font-weight:600;margin-bottom:12px}
+
+  .opt{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:9px;padding:10px 12px;margin-bottom:8px;background:var(--canvas);cursor:pointer;font-size:14px;transition:border-color .15s,background .15s}
+  .opt:hover{border-color:var(--blue)}
+  .opt input{accent-color:var(--blue)}
+  .opt.picked{border-color:var(--blue);background:var(--blue-soft)}
+  .opt.correct{border-color:var(--green);background:var(--green-soft)}
+  .opt.wrong{border-color:var(--red);background:var(--red-soft)}
+
+  .sa-input{width:100%;border:1px solid var(--border);border-radius:9px;padding:10px 12px;font-size:14px;font-family:inherit}
+  .sa-input:focus{outline:none;border-color:var(--blue)}
+  .sa-input.correct{border-color:var(--green);background:var(--green-soft)}
+  .sa-input.wrong{border-color:var(--red);background:var(--red-soft)}
+
+  .explain{display:none;margin-top:10px;font-size:13.5px;color:var(--text2);background:var(--surface2);border-radius:8px;padding:10px 12px}
+  .explain.show{display:block}
+  .explain b{color:var(--text)}
+
+  .btnrow{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+  button{font-family:inherit;font-size:14.5px;font-weight:700;border-radius:99px;padding:11px 20px;border:none;cursor:pointer}
+  #submitBtn{background:var(--blue);color:#fff}
+  #submitBtn:disabled{background:#B9D4EC;cursor:default}
+  #retryBtn{background:var(--surface2);color:var(--text)}
+
+  .score{display:none;margin-top:16px;border-radius:12px;padding:16px 18px;background:var(--blue-soft);font-size:15px;font-weight:700;color:#1B6BB8}
+  .score.show{display:block}
+  .score span{font-weight:400;font-size:13px;color:var(--text2);display:block;margin-top:4px}
+
+  @media (max-width:640px){
+    .wrap{padding:16px 14px 24px}
+    h1{font-size:19px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">2026.12.12 데일리 뉴스 · 퀴즈</div>
+  <h1>🧠 오늘의 뉴스 퀴즈</h1>
+  <div class="sub">암기 말고 이해! 객관식 4문제 + 주관식 1문제. 제출하면 바로 채점 · 해설이 떠.</div>
+
+  <div id="quizArea"></div>
+
+  <div class="btnrow">
+    <button id="submitBtn">제출하고 채점하기</button>
+    <button id="retryBtn">🔄 새 문제 출제</button>
+  </div>
+  <div class="score" id="score"></div>
+</div>
+<script>
+
+const MC_BANK = [
+
+  { id:'truce-not-peace', variants:[
+    { q:'러시아·우크라이나가 합의한 "연말연시 두 차례 휴전"의 성격을 가장 정확히 설명한 것은?',
+      opts:['전쟁을 공식적으로 종결하는 평화협정',
+            '특정 날짜 구간에만 싸움을 멈추기로 한 일시적 합의로, 기간이 끝나면 전투가 재개될 수 있다',
+            '유엔 안전보장이사회 결의에 따른 강제 정전',
+            '포로 교환이 끝나야만 발효되는 조건부 평화협정'],
+      answer:1,
+      explain:'이번 합의는 <b>종전이 아니라 일시휴전</b>이야. 명절 구간에만 멈추는 거라 기간이 끝나면 다시 전투가 벌어질 수 있어.' },
+    { q:'이번 포로 교환(3,404명)이 "역대 최대"로 보도되는 기준은?',
+      opts:['양측 전체 포로 수를 기준으로 역대 최대',
+            '2022년 2월 전쟁 발발 이후 단일 교환으로는 최대 규모',
+            '제2차 세계대전 이후 전체 교환 역사에서 최대 규모',
+            '트럼프 대통령 중재로 이뤄진 협상 중 최초의 포로 교환'],
+      answer:1,
+      explain:'기준은 <b>전쟁 발발(2022.2) 이후</b>야. 양측 각 1,702명씩, 총 3,404명 규모로 이 기간 중 가장 커.' },
+  ]},
+
+  { id:'oil-expectation', variants:[
+    { q:'네타냐후 퇴진 소식만으로 국제유가가 6% 급락한 이유를 가장 정확히 설명한 것은?',
+      opts:['이스라엘이 즉시 원유 수출을 재개했기 때문',
+            '신임 총리의 신중한 스타일이 미국·이란과의 충돌 격화 가능성을 낮출 거라는 "기대"가 가격에 먼저 반영됐기 때문',
+            '이란이 공식적으로 호르무즈 해협 봉쇄를 해제했기 때문',
+            'OPEC이 증산을 공식 발표했기 때문'],
+      answer:1,
+      explain:'아직 아무것도 <b>확정된 건 없어</b>. "충돌이 더 커지진 않을 수도 있다"는 기대만으로 가격이 먼저 움직인 거라, 긴장이 다시 오르면 되돌아갈 수 있어.' },
+    { q:'미 하원이 통과시킨 결의안의 내용으로 가장 알맞은 것은?',
+      opts:['이란에 대한 전면적인 경제 제재 해제',
+            '의회 승인 없이는 대통령이 대이란 군사행동을 하지 못하도록 제한',
+            '이스라엘에 대한 군사 지원을 전면 중단',
+            '이란산 원유 수입을 전면 허용'],
+      answer:1,
+      explain:'핵심은 <b>"대통령 혼자 결정 못 하게" 제한</b>한 거야. 이게 네타냐후 퇴진과 겹치면서 "충돌이 더 커지기 어렵겠다"는 기대를 만들었어.' },
+  ]},
+
+  { id:'foreign-outflow', variants:[
+    { q:'올해 외국인이 한국 주식에서 뺀 돈이 "역대 최대"로 평가되는 비교 기준은?',
+      opts:['작년 한 해 전체 외국인 순매수 금액',
+            '한국은행이 관련 통계를 집계한 이래 연간 기준 역대 최대 순유출',
+            '코스피 상장 이후 전체 외국인 보유 비중',
+            '올해 개인투자자 순매수 금액과 비교한 상대적 규모'],
+      answer:1,
+      explain:'기준은 <b>한국은행 통계 집계 이래</b>야. 2008년 금융위기 때(약 350억 달러)의 5배가 넘는 1,792억 달러(약 237조 원)가 빠졌어.' },
+    { q:'이번 외국인 자금 이탈의 원인으로 보도된 것과 가장 거리가 먼 것은?',
+      opts:['AI 산업 수익성 둔화에 대한 의구심',
+            '한국 반도체 실적의 지속 가능성에 대한 의구심',
+            '한국 정부의 외국인 투자세 신설',
+            '올해 1~11월 중 거의 매달 이어진 순유출 흐름'],
+      answer:2,
+      explain:'보도에서 꼽힌 원인은 <b>AI 수익성 의구심</b>과 <b>반도체 실적 불확실성</b>이야. "외국인 투자세 신설"은 기사에 나오지 않은 내용이야.' },
+  ]},
+
+];
+
+const SA_BANK = [
+  { q:'러시아·우크라이나가 교환하기로 합의한 포로는 총 몇 명이야? (숫자만)',
+    accept:['3404','3,404'],
+    explain:'정답은 <b>3,404명</b>(양측 각 1,702명). 2022년 전쟁 발발 이후 최대 규모 교환이야.' },
+  { q:'네타냐후 전 총리 뒤를 이은 이스라엘 신임 총리의 이름은? (네 글자, 예: ○○○○)',
+    accept:['아이젠코트','가디 아이젠코트'],
+    explain:'정답은 <b>아이젠코트</b>(가디 아이젠코트). 신중한 스타일이 미국·이란과의 충돌 완화 기대로 이어졌어.' },
+  { q:'12/12 WTI 원유는 배럴당 몇 달러로 마감했어? (숫자만)',
+    accept:['77.20','77.2','77'],
+    explain:'정답은 <b>77.20달러</b>(−5.75%). 브렌트유는 84.77달러(−6.00%)로, 둘 다 4개월 만에 최저야.' },
+  { q:'올해 외국인이 한국 주식에서 뺀 돈은 약 몇 조 원이야? (숫자만)',
+    accept:['237','237조'],
+    explain:'정답은 <b>약 237조 원</b>(1,792억 달러). 한국은행 집계 이래 역대 최대 순유출이야.' },
+  { q:'논의 중인 러시아·우크라이나 휴전 구간 중 가장 먼저 오는 날짜는 12월 며칠부터야? (숫자만)',
+    accept:['24','12월 24일','24일'],
+    explain:'정답은 <b>12/24</b>(~26일). 이어서 12/31~1/2, 1/6~8 구간도 논의 중이야.' },
+  { q:'2008년 금융위기 때 외국인 순유출 규모는 약 몇 억 달러였어? (숫자만)',
+    accept:['350','약350','350억'],
+    explain:'정답은 <b>약 350억 달러</b>. 올해(1,792억 달러)는 이 기록의 5배가 넘어.' },
+];
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+let current = [];
+
+function buildQuiz(){
+  current = [];
+  const pickedConcepts = shuffle(MC_BANK).slice(0,4);
+  pickedConcepts.forEach(c=>{
+    const variant = c.variants[Math.floor(Math.random()*c.variants.length)];
+    const optOrder = shuffle(variant.opts.map((text,idx)=>({text,idx})));
+    current.push({
+      type:'mc',
+      q: variant.q,
+      opts: optOrder.map(o=>o.text),
+      answerIdx: optOrder.findIndex(o=>o.idx===variant.answer),
+      explain: variant.explain,
+    });
+  });
+  const sa = SA_BANK[Math.floor(Math.random()*SA_BANK.length)];
+  current.push({ type:'sa', q: sa.q, accept: sa.accept, explain: sa.explain });
+
+  render();
+}
+
+function render(){
+  const area = document.getElementById('quizArea');
+  area.innerHTML = '';
+  current.forEach((item,i)=>{
+    const card = document.createElement('div');
+    card.className = 'qcard';
+    card.dataset.idx = i;
+    let inner = `<div class="qhead"><span class="qnum">Q${i+1}</span><span class="qtype">${item.type==='mc' ? '객관식' : '주관식 · 단답형'}</span></div>`;
+    inner += `<div class="qtext">${item.q}</div>`;
+    if(item.type==='mc'){
+      item.opts.forEach((opt,oi)=>{
+        inner += `<label class="opt" data-oi="${oi}"><input type="radio" name="q${i}" value="${oi}">${opt}</label>`;
+      });
+    } else {
+      inner += `<input type="text" class="sa-input" placeholder="답을 입력해줘">`;
+    }
+    inner += `<div class="explain"></div>`;
+    card.innerHTML = inner;
+    area.appendChild(card);
+  });
+
+  area.querySelectorAll('.opt').forEach(label=>{
+    label.addEventListener('click', ()=>{
+      const card = label.closest('.qcard');
+      card.querySelectorAll('.opt').forEach(o=>o.classList.remove('picked'));
+      label.classList.add('picked');
+    });
+  });
+
+  document.getElementById('submitBtn').disabled = false;
+  document.getElementById('score').classList.remove('show');
+}
+
+function grade(){
+  let correctCount = 0;
+  const cards = document.querySelectorAll('.qcard');
+  cards.forEach((card,i)=>{
+    const item = current[i];
+    const explainEl = card.querySelector('.explain');
+    if(item.type==='mc'){
+      const picked = card.querySelector('.opt.picked');
+      const pickedIdx = picked ? parseInt(picked.dataset.oi) : -1;
+      card.querySelectorAll('.opt').forEach(o=>{
+        const oi = parseInt(o.dataset.oi);
+        if(oi === item.answerIdx) o.classList.add('correct');
+        else if(oi === pickedIdx) o.classList.add('wrong');
+      });
+      if(pickedIdx === item.answerIdx) correctCount++;
+    } else {
+      const input = card.querySelector('.sa-input');
+      const val = input.value.trim().toLowerCase().replace(/\s+/g,' ');
+      const ok = val.length>0 && item.accept.some(a=>{
+        const t = a.toLowerCase();
+        if(val === t) return true;
+        if(t.length >= 2 && val.includes(t)) return true;
+        if(val.length >= 2 && t.includes(val)) return true;
+        return false;
+      });
+      input.classList.add(ok ? 'correct' : 'wrong');
+      input.disabled = true;
+      if(ok) correctCount++;
+    }
+    explainEl.innerHTML = `<b>해설.</b> ${item.explain}`;
+    explainEl.classList.add('show');
+  });
+
+  document.querySelectorAll('.opt').forEach(o=>o.style.pointerEvents='none');
+  document.getElementById('submitBtn').disabled = true;
+
+  const scoreEl = document.getElementById('score');
+  scoreEl.innerHTML = `${correctCount} / ${current.length} 문제 정답!<span>다시 풀고 싶으면 '새 문제 출제'를 눌러봐 — 보기 순서와 문제가 바뀌어.</span>`;
+  scoreEl.classList.add('show');
+}
+
+document.getElementById('submitBtn').addEventListener('click', grade);
+document.getElementById('retryBtn').addEventListener('click', buildQuiz);
+
+buildQuiz();
+</script>
+</body>
+</html>
