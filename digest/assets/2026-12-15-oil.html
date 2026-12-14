@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>기름값이 내려가는 길 — 누가 웃고 누가 우나</title>
+<style>
+  :root{
+    --text:#2C2C2B; --text2:#7D7A75; --canvas:#FFFFFF; --soft:#F9F8F7; --surface2:#F0EFED;
+    --border:#E6E5E3; --blue:#2783DE; --blue-soft:#E5F2FC; --orange:#D5803B; --orange-soft:#FBEBDE;
+    --red:#E56458; --red-soft:#FCE9E7; --green:#46A171; --green-soft:#E8F1EC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Apple SD Gothic Neo",Roboto,sans-serif;color:var(--text);background:var(--canvas);line-height:1.5;font-size:16px}
+  .wrap{max-width:960px;margin:0 auto;padding:24px 24px 32px}
+  .eyebrow{font-size:13px;font-weight:600;color:var(--blue);letter-spacing:.04em;margin-bottom:6px}
+  h1{font-size:23px;line-height:1.3;margin-bottom:6px}
+  .sub{font-size:15px;color:var(--text2);margin-bottom:20px}
+  .section-title{font-size:17px;font-weight:700;margin:26px 0 12px}
+  .section-title:first-of-type{margin-top:0}
+
+  .num-row{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap}
+  .num-box{flex:1 1 150px;border:1px solid var(--border);border-radius:10px;padding:12px 14px;background:var(--soft)}
+  .num-box b{display:block;font-size:17px;margin-bottom:2px;color:var(--blue)}
+  .num-box.down b{color:var(--green)}
+  .num-box span{font-size:12.5px;color:var(--text2)}
+
+  /* 갈리는 두 방향 */
+  .vs-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .vs{border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--soft)}
+  .vs .badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;margin-bottom:8px}
+  .badge.win{background:var(--green-soft);color:#2F7A52}
+  .badge.lose{background:var(--red-soft);color:#C6493E}
+  .vs h3{font-size:15.5px;margin-bottom:6px}
+  .vs p{font-size:13.5px;color:var(--text2)}
+  .vs p b{color:var(--text)}
+  .vs .price{margin-top:10px;font-size:13px;font-weight:700;color:var(--text)}
+
+  /* 메커니즘 */
+  .mech{border:1px solid var(--border);border-radius:12px;padding:18px 20px;background:var(--canvas)}
+  .mstep{display:flex;gap:14px;align-items:flex-start;position:relative;padding-bottom:18px}
+  .mstep:last-of-type{padding-bottom:0}
+  .mstep::before{content:"";position:absolute;left:15px;top:34px;bottom:2px;width:2px;background:var(--border)}
+  .mstep:last-of-type::before{display:none}
+  .mnum{flex:0 0 32px;width:32px;height:32px;border-radius:50%;background:var(--blue-soft);color:#1B6BB8;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+  .mstep.me .mnum{background:var(--green-soft);color:#2F7A52}
+  .mtxt{padding-top:4px;font-size:14.5px}
+  .mtxt b{font-size:15px}
+  .mtxt .mdesc{display:block;font-size:13.5px;color:var(--text2);margin-top:2px}
+  .paradox{margin-top:16px;background:var(--blue-soft);border-radius:10px;padding:12px 16px;font-size:14px;color:#1B6BB8}
+  .paradox b{font-size:inherit}
+  .paradox > b:first-child{display:block;margin-bottom:2px;font-size:14.5px}
+
+  .timeline{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
+  .t-item{flex:1 1 180px;border:1px solid var(--border);border-radius:10px;padding:12px 14px;background:var(--soft)}
+  .t-item .when{font-size:12.5px;font-weight:700;color:var(--blue);margin-bottom:2px}
+  .t-item .what{font-size:13.5px}
+  .t-item.next{background:var(--blue-soft);border-color:#CBE3F8}
+  .t-arrow{align-self:center;color:#B9B6B1;font-size:16px;font-weight:700}
+
+  .foot{margin-top:20px;font-size:12.5px;color:var(--text2)}
+  @media (max-width:640px){
+    .wrap{padding:16px 16px 24px}
+    .vs-grid{grid-template-columns:1fr}
+    h1{font-size:20px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">2026.12.15 데일리 뉴스 · 시각자료</div>
+  <h1>🛢️ 기름값이 내려가는 길 — 누가 웃고 누가 우나</h1>
+  <div class="sub">같은 '유가 하락' 뉴스가 업종마다 반대로 꽂히는 이유와, 그게 내 지갑까지 오는 경로를 한 장으로</div>
+
+  <div class="section-title">30초 숫자</div>
+  <div class="num-row">
+    <div class="num-box down"><b>77.20달러</b><span>WTI 유가 (12/11, 4개월 만 최저 · −5.75%)</span></div>
+    <div class="num-box"><b>+5.11%</b><span>12/14 대한항공 종가 32,900원 — 52주 신고가</span></div>
+    <div class="num-box down"><b>−60원</b><span>12/12부터 석유 최고가격 인하 (리터당)</span></div>
+    <div class="num-box"><b>+1.32%</b><span>12/14 코스피 5,131.24 — 급락 뒤 반등</span></div>
+  </div>
+
+  <div class="section-title">① 같은 뉴스, 반대 방향 — 왜?</div>
+  <div class="vs-grid">
+    <div class="vs">
+      <span class="badge win">웃는 쪽 · 항공사</span>
+      <h3>기름이 '사서 쓰는 비용'이라서</h3>
+      <p>연료비는 항공사 영업비용의 큰 덩어리야. 유가가 내리면 그만큼 <b>비용이 줄어 이익이 늘어</b>. 겨울방학·연말 수요까지 겹쳐 기대가 커졌어.</p>
+      <p class="price">12/14 대한항공 +5.11% · 제주항공 장중 +15%<br>진에어·에어부산도 52주 신고가</p>
+    </div>
+    <div class="vs">
+      <span class="badge lose">우는 쪽 · 정유사</span>
+      <h3>기름이 '사서 파는 재고'라서</h3>
+      <p>원유를 비쌀 때 사뒀는데 팔 때 값이 내려가 있으면 그 차이가 손실로 잡혀 — 이게 <b>재고평가손실</b>이야. 정제마진까지 같이 눌리면 이중고.</p>
+      <p class="price">12/14 장 초반 정유주 일제히 하락</p>
+    </div>
+  </div>
+
+  <div class="section-title">② 그 가격이 내 지갑까지 오는 경로</div>
+  <div class="mech">
+    <div class="mstep">
+      <div class="mnum">1</div>
+      <div class="mtxt"><b>국제유가가 내려감</b><span class="mdesc">중동 긴장 완화 기대 + 내년 공급과잉 전망 → WTI 77.20달러, 4개월 만 최저</span></div>
+    </div>
+    <div class="mstep">
+      <div class="mnum">2</div>
+      <div class="mtxt"><b>정부가 '석유 최고가격'을 리터당 60원 내림</b><span class="mdesc">정유사가 주유소에 넘기는 <b>도매가 상한</b>이야. 12/12부터 휘발유 1,724원·경유 1,713원·등유 1,320원</span></div>
+    </div>
+    <div class="mstep me">
+      <div class="mnum">3</div>
+      <div class="mtxt"><b>주유소 가격이 1,800원대 → 1,700원대로</b><span class="mdesc">단, 도매가가 주유소 판매가에 반영되는 데 보통 <b>1주일</b>쯤 걸려 — 오늘 당장은 체감이 덜해</span></div>
+    </div>
+    <div class="mstep me">
+      <div class="mnum">4</div>
+      <div class="mtxt"><b>항공권 유류할증료도 내려갈 여지</b><span class="mdesc">1월 발권분 할증료는 싱가포르 현물가(MOPS) 평균으로 정하는데, 그 <b>산정기간이 바로 오늘(12/15) 끝나</b></span></div>
+    </div>
+    <div class="mstep me">
+      <div class="mnum">5</div>
+      <div class="mtxt"><b>몇 달 뒤 물가에 반영</b><span class="mdesc">기름은 운송비를 통해 거의 모든 물건값에 얹혀 있어. 유가 하락은 시차를 두고 물가를 눌러 → 금리 인하 여지도 넓어져</span></div>
+    </div>
+    <div class="paradox"><b>💡 한 줄로</b>"유가 하락 = 증시 호재"는 틀린 한 줄이야. 기름을 <b>쓰는</b> 업종엔 비용 절감, 기름을 <b>쟁여놓고 파는</b> 업종엔 재고 손실로 들어가. 내 지갑 쪽에선 ①주유소 ②항공권 ③물가 순서로, 시차를 두고 와.</div>
+  </div>
+
+  <div class="section-title">③ 다음 확인 포인트</div>
+  <div class="timeline">
+    <div class="t-item next"><div class="when">오늘 12/15</div><div class="what"><b>1월 국제선 유류할증료 산정기간 종료</b> — 확정 공지는 그 뒤</div></div>
+    <div class="t-arrow">→</div>
+    <div class="t-item"><div class="when">12/17</div><div class="what">통합 대한항공 출범 — 이날 발권분부터 할증료 기준 일원화</div></div>
+    <div class="t-arrow">→</div>
+    <div class="t-item"><div class="when">12/24 밤</div><div class="what">14차 석유 최고가격 발표 (적용기간이 4주→<b>2주</b>로 짧아졌어)</div></div>
+  </div>
+
+  <div class="foot">※ 이해를 돕기 위한 개략도 · 2026.12.15 오늘의 딥다이브 내용 기반 · 제주항공 +15%는 장중 수치이고 종가 기준은 보도마다 달라. 1월 유류할증료 단계는 아직 확정 전이야.</div>
+</div>
+</body>
+</html>

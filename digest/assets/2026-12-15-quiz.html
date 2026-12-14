@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026.12.15 오늘의 뉴스 퀴즈</title>
+<style>
+  :root{
+    --text:#2C2C2B; --text2:#7D7A75; --canvas:#FFFFFF; --soft:#F9F8F7; --surface2:#F0EFED;
+    --border:#E6E5E3; --blue:#2783DE; --blue-soft:#E5F2FC; --orange:#D5803B; --orange-soft:#FBEBDE;
+    --red:#E56458; --red-soft:#FCE9E7; --green:#46A171; --green-soft:#E8F1EC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Apple SD Gothic Neo",Roboto,sans-serif;color:var(--text);background:var(--canvas);line-height:1.5;font-size:16px}
+  .wrap{max-width:720px;margin:0 auto;padding:22px 20px 32px}
+  .eyebrow{font-size:13px;font-weight:600;color:var(--blue);letter-spacing:.04em;margin-bottom:6px}
+  h1{font-size:21px;line-height:1.3;margin-bottom:4px}
+  .sub{font-size:14px;color:var(--text2);margin-bottom:18px}
+
+  .qcard{border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--soft);margin-bottom:14px}
+  .qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .qnum{font-size:12.5px;font-weight:700;color:var(--blue);background:var(--blue-soft);padding:2px 9px;border-radius:99px}
+  .qtype{font-size:12px;color:var(--text2)}
+  .qtext{font-size:15px;font-weight:600;margin-bottom:12px}
+
+  .opt{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:9px;padding:10px 12px;margin-bottom:8px;background:var(--canvas);cursor:pointer;font-size:14px;transition:border-color .15s,background .15s}
+  .opt:hover{border-color:var(--blue)}
+  .opt input{accent-color:var(--blue)}
+  .opt.picked{border-color:var(--blue);background:var(--blue-soft)}
+  .opt.correct{border-color:var(--green);background:var(--green-soft)}
+  .opt.wrong{border-color:var(--red);background:var(--red-soft)}
+
+  .sa-input{width:100%;border:1px solid var(--border);border-radius:9px;padding:10px 12px;font-size:14px;font-family:inherit}
+  .sa-input:focus{outline:none;border-color:var(--blue)}
+  .sa-input.correct{border-color:var(--green);background:var(--green-soft)}
+  .sa-input.wrong{border-color:var(--red);background:var(--red-soft)}
+
+  .explain{display:none;margin-top:10px;font-size:13.5px;color:var(--text2);background:var(--surface2);border-radius:8px;padding:10px 12px}
+  .explain.show{display:block}
+  .explain b{color:var(--text)}
+
+  .btnrow{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+  button{font-family:inherit;font-size:14.5px;font-weight:700;border-radius:99px;padding:11px 20px;border:none;cursor:pointer}
+  #submitBtn{background:var(--blue);color:#fff}
+  #submitBtn:disabled{background:#B9D4EC;cursor:default}
+  #retryBtn{background:var(--surface2);color:var(--text)}
+
+  .score{display:none;margin-top:16px;border-radius:12px;padding:16px 18px;background:var(--blue-soft);font-size:15px;font-weight:700;color:#1B6BB8}
+  .score.show{display:block}
+  .score span{font-weight:400;font-size:13px;color:var(--text2);display:block;margin-top:4px}
+
+  @media (max-width:640px){
+    .wrap{padding:16px 14px 24px}
+    h1{font-size:19px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">2026.12.15 데일리 뉴스 · 퀴즈</div>
+  <h1>🧠 오늘의 뉴스 퀴즈</h1>
+  <div class="sub">암기 말고 이해! 객관식 4문제 + 주관식 1문제. 제출하면 바로 채점 · 해설이 떠.</div>
+
+  <div id="quizArea"></div>
+
+  <div class="btnrow">
+    <button id="submitBtn">제출하고 채점하기</button>
+    <button id="retryBtn">🔄 새 문제 출제</button>
+  </div>
+  <div class="score" id="score"></div>
+</div>
+<script>
+
+
+const MC_BANK = [
+
+  { id:'inventory-loss', variants:[
+    { q:'국제유가가 급락한 날 항공주는 오르고 정유주는 내렸어. 정유사 쪽이 불리하게 읽히는 이유로 가장 알맞은 것은?',
+      opts:['정유사는 원유를 미리 사서 쌓아두고 파는 구조라, 팔 때 값이 더 내려가 있으면 그 차이가 재고평가손실로 잡히기 때문',
+            '정유사는 유가가 내리면 원유를 수입할 수 없게 되기 때문',
+            '정유사는 항공사와 달리 기름을 쓰지 않아 유가 변동과 무관하기 때문',
+            '정유사의 가격이 법으로 유가에 연동돼 자동으로 매출이 깎이기 때문'],
+      answer:0,
+      explain:'정답은 <b>재고평가손실</b> 때문이야. 같은 기름이라도 항공사에겐 <b>사서 쓰는 비용</b>, 정유사에겐 <b>사서 파는 재고</b>라 가격 하락이 정반대로 꽂혀.' },
+    { q:'"유가가 내리면 주식시장에 호재다"라는 한 줄을 비판적으로 읽을 때 가장 타당한 지적은?',
+      opts:['유가는 주가와 아무 관계가 없어 어떤 업종에도 영향을 주지 않는다',
+            '유가가 내리면 모든 업종의 비용이 줄어 호재가 맞다',
+            '기름을 쓰는 업종엔 비용 절감이지만 기름을 쟁여놓고 파는 업종엔 재고 손실이라, 업종별로 방향이 갈린다',
+            '유가 하락은 언제나 경기 침체 신호라서 전 업종에 악재다'],
+      answer:2,
+      explain:'정답은 세 번째. 12/14 장이 그 예야 — 대한항공은 <b>52주 신고가</b>, 같은 시간 정유주는 하락. "전 업종 호재"도 "전 업종 악재"도 아니고 <b>방향이 갈리는</b> 게 핵심이야.' },
+  ]},
+
+  { id:'max-price', variants:[
+    { q:"정부가 12/12부터 내린 '석유 최고가격'이 주유소 가격에 즉시 반영되지 않는 이유로 가장 알맞은 것은?",
+      opts:['최고가격은 주유소 판매가가 아니라 정유사가 주유소에 넘기는 도매가의 상한이라, 유통 단계를 거쳐 판매가에 반영되는 데 시차가 있기 때문',
+            '최고가격은 권고 사항일 뿐이라 주유소가 따를 의무가 전혀 없기 때문',
+            '최고가격은 발표 한 달 뒤부터 효력이 생기도록 정해져 있기 때문',
+            '주유소는 최고가격 적용 대상에서 법적으로 제외돼 있기 때문'],
+      answer:0,
+      explain:'정답은 첫 번째. 최고가격은 <b>도매가 상한</b>이야. 그래서 리터당 60원 인하가 전국 평균 판매가(1,800원대→1,700원대)로 내려오는 데 보통 <b>1주일</b>쯤 걸려.' },
+    { q:'이번 13차 석유 최고가격에서 적용 기간이 4주에서 2주로 짧아진 것은 어떤 의도로 읽는 게 가장 타당해?',
+      opts:['최고가격제를 곧 폐지하기 위한 사전 절차로 봐야 한다',
+            '국제유가가 빠르게 움직이는 구간이라, 가격을 더 자주 다시 맞춰 시장가와의 괴리를 줄이려는 것',
+            '주유소의 행정 부담을 줄이기 위해 신고 주기를 늘린 것',
+            '정유사 수출 물량을 제한하기 위한 조치'],
+      answer:1,
+      explain:'정답은 두 번째. 조정 주기를 짧게 가져가면 <b>국제가격과 상한선의 간격</b>을 더 자주 손볼 수 있어. 산업부는 시장 안정이 확인돼야 제도를 풀 수 있다며 <b>폐지 단계는 아니라고</b> 선을 그었어.' },
+  ]},
+
+  { id:'fabless-foundry', variants:[
+    { q:"삼성전자의 리벨리온 투자 검토를 두고 '삼성에게 일석삼조'라는 평가가 나와. 그 구조를 가장 잘 설명한 것은?",
+      opts:['삼성이 리벨리온을 인수해 팹리스 사업에서 완전히 철수하려는 것이다',
+            '리벨리온이 파운드리를, 삼성이 설계를 맡아 역할을 맞바꾸는 구조다',
+            '리벨리온의 칩을 삼성 공정에서 찍어 파운드리 일감이 생기고, 그 칩에 쓰일 HBM 판매처도 늘며, 엔비디아를 거치지 않는 국산 사슬이 생긴다',
+            '삼성이 투자금을 회수해 단기 시세차익만 노리는 재무적 투자다'],
+      answer:2,
+      explain:'정답은 세 번째. 차세대 칩 <b>리벨100</b>이 삼성 4나노 공정과 첨단 패키징을 쓸 예정이라, 지분 투자가 <b>파운드리 수주·HBM 공급·국산 공급망</b>으로 한꺼번에 이어질 수 있다는 분석이야.' },
+    { q:"'팹리스'와 '파운드리'의 관계를 가장 정확히 설명한 것은?",
+      opts:['팹리스는 반도체를 설계만 하고 공장이 없으며, 파운드리는 그 설계도를 받아 실제로 칩을 찍어내는 제조 전문 회사다',
+            '팹리스는 완성된 칩을 유통하는 도매상이고, 파운드리는 소매점이다',
+            '팹리스는 메모리 반도체를, 파운드리는 비메모리 반도체를 가리키는 말이다',
+            '팹리스와 파운드리는 같은 뜻이며 지역에 따라 다르게 부른다'],
+      answer:0,
+      explain:'정답은 첫 번째. 리벨리온·엔비디아가 <b>팹리스</b>(설계), 삼성·TSMC가 <b>파운드리</b>(제조)야. 한 회사가 둘 다 하기도 하지만 역할은 이렇게 나뉘어.' },
+  ]},
+
+  { id:'inference', variants:[
+    { q:"AI 반도체에서 '추론(inference)'용 수요가 '학습(training)'용 투자와 성격이 다르다고 보는 근거로 가장 알맞은 것은?",
+      opts:['추론은 학습보다 기술적으로 쉬워 반도체가 필요 없기 때문',
+            '추론은 이미 서비스 중인 제품에서 사용자가 쓸 때마다 발생하는 수요라, 미래 수익을 담보로 미리 짓는 학습용 설비투자와 발생 구조가 다르기 때문',
+            '추론은 정부 보조금으로만 운영되는 영역이기 때문',
+            '학습은 한 번 하면 끝이라 이후 어떤 연산도 필요하지 않기 때문'],
+      answer:1,
+      explain:'정답은 두 번째. 이번 주 시장이 의심한 건 "미래 수익을 <b>당겨써서</b> 짓는 학습용 데이터센터"였어(엔스케일·오픈AI). 반면 추론은 <b>이미 쓰는 서비스</b>에서 매일 나오는 수요라 성격이 달라.' },
+    { q:'리벨리온이 만드는 NPU가 겨냥하는 영역을 가장 잘 설명한 것은?',
+      opts:['AI 모델을 새로 학습시키는 대규모 훈련 전용 칩이다',
+            '스마트폰 화면을 구동하는 디스플레이 구동칩이다',
+            '데이터를 장기 보관하는 저장장치용 칩이다',
+            '이미 학습된 모델을 꺼내 쓰는 추론 연산에 특화된 칩이다'],
+      answer:3,
+      explain:'정답은 네 번째. <b>NPU</b>는 추론에 특화된 칩이야. 챗봇에 질문을 던질 때마다 도는 게 추론이고, 횟수로 보면 학습보다 훨씬 많아.' },
+  ]},
+
+  { id:'surcharge', variants:[
+    { q:"1월 발권분 항공권 유류할증료가 '오늘(12/15) 사실상 정해진다'고 말하는 이유로 가장 알맞은 것은?",
+      opts:['유류할증료는 산정기간 동안의 싱가포르 현물 유가 평균으로 정해지는데, 1월분 산정기간이 오늘 마감되기 때문',
+            '항공사들이 매달 15일에 모여 다음 달 가격을 협의해 정하기 때문',
+            '유류할증료는 발권 당일 유가를 그대로 적용하기 때문',
+            '정부가 매달 15일에 유류할증료 상한을 직접 고시하기 때문'],
+      answer:0,
+      explain:'정답은 첫 번째. 기준은 <b>싱가포르 현물가(MOPS)의 산정기간 평균</b>이야. 그 창이 오늘 닫히고, 실제 단계는 그 뒤 공지로 확정돼 — 그 전 숫자는 전망치일 뿐이야.' },
+    { q:'유류할증료가 내려갈 가능성이 거론되는데도 "확정 공지 전까지는 전망치"라고 조심해야 하는 이유로 가장 타당한 것은?',
+      opts:['유류할증료는 항공사가 공지 없이 임의로 바꿀 수 있는 요금이기 때문',
+            '유류할증료는 유가와 무관하게 결정되기 때문',
+            '산정기간 평균과 환율이 모두 반영돼 단계가 정해지고, 그 결과는 공지로 확정되기 전까지는 계산 전제에 따라 달라질 수 있기 때문',
+            '유류할증료는 분기에 한 번만 바뀌기 때문'],
+      answer:2,
+      explain:'정답은 세 번째. 평균값·환율·단계 구간이 함께 걸려 있어서, 공지 전 숫자는 <b>추정</b>이야. 가격표를 고칠 땐 확정 공지를 기다리는 게 안전해.' },
+  ]},
+
+  { id:'yen-carry', variants:[
+    { q:"어제 배운 '엔캐리 청산'이 한국 증시에 악재로 읽히는 경로를 가장 잘 설명한 것은?",
+      opts:['일본은행이 한국 주식을 직접 사고팔아 지수를 움직이기 때문',
+            '엔화가 싸지면 한국 수출 기업의 가격 경쟁력이 즉시 사라지기 때문',
+            '일본 금리가 오르면 한국은행도 같은 날 금리를 따라 올려야 하기 때문',
+            '싼 엔화로 빌려 해외 자산에 넣어둔 돈이, 이자 부담과 엔화 강세로 손익이 깎이면 자산을 팔아 엔화로 되돌리는데 그 매물에 한국 주식이 끼기 때문'],
+      answer:3,
+      explain:'정답은 네 번째. 2024년 7월 말 일본은행 인상 뒤 8/5 코스피가 <b>8.77%</b> 빠진 게 이 경로였어. 다음 확인 지점은 <b>12/17~18 일본은행 회의</b>야.' },
+  ]},
+
+];
+
+const SA_BANK = [
+  { q:'원유를 비쌀 때 사뒀는데 팔 때 값이 내려가 있어 그 차이가 손실로 잡히는 걸 뭐라고 해? (○○○○손실, 여섯 글자)',
+    accept:['재고평가손실','재고평가 손실','재고평가'],
+    explain:'정답은 <b>재고평가손실</b>. 유가 하락이 항공사엔 비용 절감, 정유사엔 손실로 꽂히는 이유야.' },
+  { q:'반도체를 설계만 하고 생산 공장은 두지 않는 회사를 뭐라고 불러? (네 글자)',
+    accept:['팹리스','fabless','팹 리스'],
+    explain:'정답은 <b>팹리스</b>. 리벨리온·엔비디아가 여기 해당하고, 그 설계를 찍어내는 삼성·TSMC가 <b>파운드리</b>야.' },
+  { q:'이미 학습된 AI 모델을 꺼내 쓰는 연산에 특화된 칩을 뭐라고 해? (영문 세 글자)',
+    accept:['npu','NPU','엔피유'],
+    explain:'정답은 <b>NPU</b>. 리벨리온이 만드는 칩이고, 겨냥하는 건 학습이 아니라 <b>추론</b> 수요야.' },
+  { q:'정부가 정유사의 주유소 공급 도매가에 상한을 씌우는 제도 이름은? (○○○○○제, 여섯 글자)',
+    accept:['석유최고가격제','석유 최고가격제','최고가격제','석유최고가격'],
+    explain:'정답은 <b>석유최고가격제</b>. 12/12부터 13차 가격이 리터당 60원 내려 휘발유 1,724원이 됐어.' },
+  { q:'1월 발권분 항공권 유류할증료의 산정기간이 끝나는 날은 12월 며칠이야? (숫자만)',
+    accept:['15','15일','12월 15일','12/15'],
+    explain:'정답은 <b>12월 15일</b>, 바로 오늘이야. 실제 단계는 그 뒤 공지로 확정돼.' },
+  { q:'싼 엔화로 빌려 해외 자산에 넣어둔 돈이 되돌아가는 현상을 뭐라고 해? (엔캐리 ○○, 두 글자)',
+    accept:['청산','엔캐리청산','엔캐리 청산'],
+    explain:'정답은 <b>청산</b>(엔캐리 청산). 12/17~18 일본은행 회의가 다음 확인 지점이야.' },
+];
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+let current = [];
+
+function buildQuiz(){
+  current = [];
+  const pickedConcepts = shuffle(MC_BANK).slice(0,4);
+  pickedConcepts.forEach(c=>{
+    const variant = c.variants[Math.floor(Math.random()*c.variants.length)];
+    const optOrder = shuffle(variant.opts.map((text,idx)=>({text,idx})));
+    current.push({
+      type:'mc',
+      q: variant.q,
+      opts: optOrder.map(o=>o.text),
+      answerIdx: optOrder.findIndex(o=>o.idx===variant.answer),
+      explain: variant.explain,
+    });
+  });
+  const sa = SA_BANK[Math.floor(Math.random()*SA_BANK.length)];
+  current.push({ type:'sa', q: sa.q, accept: sa.accept, explain: sa.explain });
+
+  render();
+}
+
+function render(){
+  const area = document.getElementById('quizArea');
+  area.innerHTML = '';
+  current.forEach((item,i)=>{
+    const card = document.createElement('div');
+    card.className = 'qcard';
+    card.dataset.idx = i;
+    let inner = `<div class="qhead"><span class="qnum">Q${i+1}</span><span class="qtype">${item.type==='mc' ? '객관식' : '주관식 · 단답형'}</span></div>`;
+    inner += `<div class="qtext">${item.q}</div>`;
+    if(item.type==='mc'){
+      item.opts.forEach((opt,oi)=>{
+        inner += `<label class="opt" data-oi="${oi}"><input type="radio" name="q${i}" value="${oi}">${opt}</label>`;
+      });
+    } else {
+      inner += `<input type="text" class="sa-input" placeholder="답을 입력해줘">`;
+    }
+    inner += `<div class="explain"></div>`;
+    card.innerHTML = inner;
+    area.appendChild(card);
+  });
+
+  area.querySelectorAll('.opt').forEach(label=>{
+    label.addEventListener('click', ()=>{
+      const card = label.closest('.qcard');
+      card.querySelectorAll('.opt').forEach(o=>o.classList.remove('picked'));
+      label.classList.add('picked');
+    });
+  });
+
+  document.getElementById('submitBtn').disabled = false;
+  document.getElementById('score').classList.remove('show');
+}
+
+function grade(){
+  let correctCount = 0;
+  const cards = document.querySelectorAll('.qcard');
+  cards.forEach((card,i)=>{
+    const item = current[i];
+    const explainEl = card.querySelector('.explain');
+    if(item.type==='mc'){
+      const picked = card.querySelector('.opt.picked');
+      const pickedIdx = picked ? parseInt(picked.dataset.oi) : -1;
+      card.querySelectorAll('.opt').forEach(o=>{
+        const oi = parseInt(o.dataset.oi);
+        if(oi === item.answerIdx) o.classList.add('correct');
+        else if(oi === pickedIdx) o.classList.add('wrong');
+      });
+      if(pickedIdx === item.answerIdx) correctCount++;
+    } else {
+      const input = card.querySelector('.sa-input');
+      const val = input.value.trim().toLowerCase().replace(/\s+/g,' ');
+      const ok = val.length>0 && item.accept.some(a=>{
+        const t = a.toLowerCase();
+        if(val === t) return true;
+        if(t.length >= 2 && val.includes(t)) return true;
+        if(val.length >= 2 && t.includes(val)) return true;
+        return false;
+      });
+      input.classList.add(ok ? 'correct' : 'wrong');
+      input.disabled = true;
+      if(ok) correctCount++;
+    }
+    explainEl.innerHTML = `<b>해설.</b> ${item.explain}`;
+    explainEl.classList.add('show');
+  });
+
+  document.querySelectorAll('.opt').forEach(o=>o.style.pointerEvents='none');
+  document.getElementById('submitBtn').disabled = true;
+
+  const scoreEl = document.getElementById('score');
+  scoreEl.innerHTML = `${correctCount} / ${current.length} 문제 정답!<span>다시 풀고 싶으면 '새 문제 출제'를 눌러봐 — 보기 순서와 문제가 바뀌어.</span>`;
+  scoreEl.classList.add('show');
+}
+
+document.getElementById('submitBtn').addEventListener('click', grade);
+document.getElementById('retryBtn').addEventListener('click', buildQuiz);
+
+buildQuiz();
+</script>
+</body>
+</html>
