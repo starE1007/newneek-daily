@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>금값은 왜 반 토막 났을까 — 한눈에 보기</title>
+<style>
+  :root{
+    --text:#2C2C2B; --text2:#7D7A75; --canvas:#FFFFFF; --soft:#F9F8F7; --surface2:#F0EFED;
+    --border:#E6E5E3; --blue:#2783DE; --blue-soft:#E5F2FC; --orange:#D5803B; --orange-soft:#FBEBDE;
+    --red:#E56458; --red-soft:#FCE9E7; --green:#46A171; --green-soft:#E8F1EC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Apple SD Gothic Neo",Roboto,sans-serif;color:var(--text);background:var(--canvas);line-height:1.5;font-size:16px}
+  .wrap{max-width:960px;margin:0 auto;padding:24px 24px 32px}
+  .eyebrow{font-size:13px;font-weight:600;color:var(--blue);letter-spacing:.04em;margin-bottom:6px}
+  h1{font-size:24px;line-height:1.3;margin-bottom:6px}
+  .sub{font-size:15px;color:var(--text2);margin-bottom:20px}
+  .section-title{font-size:17px;font-weight:700;margin:26px 0 12px}
+  .section-title:first-of-type{margin-top:0}
+
+  /* 가격 추이 */
+  .card{border:1px solid var(--border);border-radius:12px;background:var(--canvas);overflow:hidden}
+  .chart-scroll{overflow-x:auto}
+  .chart-scroll svg{display:block;min-width:640px;width:100%;height:auto}
+
+  /* 두 국면 */
+  .vs-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .vs{border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--soft)}
+  .vs .badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;margin-bottom:8px}
+  .badge.up{background:var(--green-soft);color:#2F7A52}
+  .badge.down{background:var(--red-soft);color:#C6493E}
+  .vs h3{font-size:15.5px;margin-bottom:6px}
+  .vs p{font-size:13.5px;color:var(--text2)}
+  .vs p b{color:var(--text)}
+
+  /* 메커니즘 흐름 */
+  .flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+  .step{flex:1 1 150px;min-width:140px;border-radius:10px;padding:12px 12px;font-size:13.5px;font-weight:600;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:4px}
+  .step small{font-weight:500;font-size:12px;opacity:.85}
+  .step.s1{background:var(--orange-soft);color:#9A5620}
+  .step.s2{background:var(--orange-soft);color:#9A5620}
+  .step.s3{background:var(--blue-soft);color:#1B6BB8}
+  .step.s4{background:var(--red-soft);color:#B23F34}
+  .arrow{align-self:center;color:#B9B6B1;font-size:16px;font-weight:700}
+  .note{margin-top:14px;background:var(--blue-soft);border-radius:10px;padding:12px 16px;font-size:14px;color:#1B6BB8}
+  .note b{display:block;margin-bottom:2px;font-size:14.5px}
+
+  .foot{margin-top:20px;font-size:12.5px;color:var(--text2)}
+  @media (max-width:640px){
+    .wrap{padding:16px 16px 24px}
+    .vs-grid{grid-template-columns:1fr}
+    h1{font-size:21px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">2026.12.15 데일리 뉴스 · 시각자료</div>
+  <h1>🥇 '안전자산' 금값은 왜 반 토막 났을까</h1>
+  <div class="sub">2년 내리 오르던 금이 올해 고점 대비 44% 하락 — 가격 흐름과 그 이유를 한 장으로</div>
+
+  <div class="section-title">국내 금 1g 가격 흐름 (KRX 금시장)</div>
+  <div class="card">
+    <div class="chart-scroll">
+    <svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="국내 금값 추이: 2024년부터 2026년 1월 고점까지 상승 후 급락">
+      <!-- grid -->
+      <g stroke="#F0EFED" stroke-width="1">
+        <line x1="60" y1="50" x2="720" y2="50"/>
+        <line x1="60" y1="110" x2="720" y2="110"/>
+        <line x1="60" y1="170" x2="720" y2="170"/>
+        <line x1="60" y1="230" x2="720" y2="230"/>
+      </g>
+      <g font-size="12" fill="#7D7A75" text-anchor="end" font-family="inherit">
+        <text x="54" y="54">27만</text>
+        <text x="54" y="114">22만</text>
+        <text x="54" y="174">17만</text>
+        <text x="54" y="234">12만</text>
+      </g>
+      <!-- price line: 2024초(~9만 수준 가정 밖) → 상승 → 2026.1 고점 27만 → 급락 → 12월 15.7만 -->
+      <path d="M80,262 C180,240 260,200 330,150 C380,112 420,74 450,52 C480,58 520,110 570,160 C610,198 650,216 690,208"
+            fill="none" stroke="#D5803B" stroke-width="3.5" stroke-linecap="round"/>
+      <!-- peak marker -->
+      <circle cx="450" cy="52" r="6" fill="#D5803B" stroke="#fff" stroke-width="2"/>
+      <g font-family="inherit" text-anchor="middle">
+        <text x="450" y="34" font-size="13" font-weight="700" fill="#9A5620">2026.1 고점 약 27만 원</text>
+      </g>
+      <!-- trough marker -->
+      <circle cx="690" cy="208" r="6" fill="#E56458" stroke="#fff" stroke-width="2"/>
+      <g font-family="inherit" text-anchor="end">
+        <text x="700" y="248" font-size="13" font-weight="700" fill="#C6493E">12/11 15만 6,960원</text>
+        <text x="700" y="265" font-size="12" fill="#C6493E">고점 대비 −44% · 올해 −24%</text>
+      </g>
+      <!-- x labels -->
+      <g font-size="12" fill="#7D7A75" text-anchor="middle" font-family="inherit">
+        <text x="110" y="290">2024 (+48%)</text>
+        <text x="300" y="290">2025 (+61%)</text>
+        <text x="450" y="290">2026.1</text>
+        <text x="650" y="290">2026.12</text>
+      </g>
+      <!-- axis -->
+      <line x1="60" y1="270" x2="720" y2="270" stroke="#E6E5E3" stroke-width="1.5"/>
+    </svg>
+    </div>
+  </div>
+
+  <div class="section-title">올려놓은 힘 vs 끌어내린 힘</div>
+  <div class="vs-grid">
+    <div class="vs">
+      <span class="badge up">📈 2022~2025 올린 힘</span>
+      <h3>"달러는 동결당해도 금은 못 뺏는다"</h3>
+      <p>2022년 서방이 러시아 해외 자산 <b>약 3,000억 달러</b>를 동결하자, 비서방 중앙은행·자산가들이 남이 못 묶는 <b>실물 금</b>을 사들이기 시작 → 2년 연속 급등.</p>
+    </div>
+    <div class="vs">
+      <span class="badge down">📉 2026년 끌어내린 힘</span>
+      <h3>"금은 이자를 안 준다"</h3>
+      <p>올 2월 미국·이란 전쟁 → 유가 급등 → 물가 잡으려 주요국이 <b>금리 인상</b>. 이자·배당이 없는 금은 금리가 오를수록 <b>들고 있는 기회비용</b>이 커져 매력이 떨어짐.</p>
+    </div>
+  </div>
+
+  <div class="section-title">국내 금값이 국제 금값보다 더 떨어진 이유</div>
+  <div class="flow">
+    <div class="step s1">반도체 호황 +<br>한미 금리 차 축소</div>
+    <div class="arrow">→</div>
+    <div class="step s2">원·달러 환율 하락<small>1,300원대 초반</small></div>
+    <div class="arrow">→</div>
+    <div class="step s3">달러로 정해지는 금값을<br>원화로 바꾸면 더 싸짐</div>
+    <div class="arrow">→</div>
+    <div class="step s4">국내 금값<br>국제보다 더 큰 낙폭<small>국제 −30% vs 국내 고점 대비 −44%</small></div>
+  </div>
+
+  <div class="note"><b>💡 핵심 한 줄</b>'안전자산'은 가격이 안 떨어진다는 뜻이 아니라, 전쟁·동결 같은 상황에서도 휴지가 되지 않는 자산이라는 뜻 — 값 자체는 금리·달러에 따라 크게 출렁여.</div>
+
+  <div class="foot">※ 이해를 돕기 위한 개략도(가격선은 단순화) · 출처: 한국거래소·세계금협회 · 2026.12.15 오늘의 딥다이브 기반</div>
+</div>
+</body>
+</html>
