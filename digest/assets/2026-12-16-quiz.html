@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026.12.16 오늘의 뉴스 퀴즈</title>
+<style>
+  :root{
+    --text:#2C2C2B; --text2:#7D7A75; --canvas:#FFFFFF; --soft:#F9F8F7; --surface2:#F0EFED;
+    --border:#E6E5E3; --blue:#2783DE; --blue-soft:#E5F2FC; --orange:#D5803B; --orange-soft:#FBEBDE;
+    --red:#E56458; --red-soft:#FCE9E7; --green:#46A171; --green-soft:#E8F1EC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Apple SD Gothic Neo",Roboto,sans-serif;color:var(--text);background:var(--canvas);line-height:1.5;font-size:16px}
+  .wrap{max-width:720px;margin:0 auto;padding:22px 20px 32px}
+  .eyebrow{font-size:13px;font-weight:600;color:var(--blue);letter-spacing:.04em;margin-bottom:6px}
+  h1{font-size:21px;line-height:1.3;margin-bottom:4px}
+  .sub{font-size:14px;color:var(--text2);margin-bottom:18px}
+
+  .qcard{border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--soft);margin-bottom:14px}
+  .qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .qnum{font-size:12.5px;font-weight:700;color:var(--blue);background:var(--blue-soft);padding:2px 9px;border-radius:99px}
+  .qtype{font-size:12px;color:var(--text2)}
+  .qtext{font-size:15px;font-weight:600;margin-bottom:12px}
+
+  .opt{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:9px;padding:10px 12px;margin-bottom:8px;background:var(--canvas);cursor:pointer;font-size:14px;transition:border-color .15s,background .15s}
+  .opt:hover{border-color:var(--blue)}
+  .opt input{accent-color:var(--blue)}
+  .opt.picked{border-color:var(--blue);background:var(--blue-soft)}
+  .opt.correct{border-color:var(--green);background:var(--green-soft)}
+  .opt.wrong{border-color:var(--red);background:var(--red-soft)}
+
+  .sa-input{width:100%;border:1px solid var(--border);border-radius:9px;padding:10px 12px;font-size:14px;font-family:inherit}
+  .sa-input:focus{outline:none;border-color:var(--blue)}
+  .sa-input.correct{border-color:var(--green);background:var(--green-soft)}
+  .sa-input.wrong{border-color:var(--red);background:var(--red-soft)}
+
+  .explain{display:none;margin-top:10px;font-size:13.5px;color:var(--text2);background:var(--surface2);border-radius:8px;padding:10px 12px}
+  .explain.show{display:block}
+  .explain b{color:var(--text)}
+
+  .btnrow{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+  button{font-family:inherit;font-size:14.5px;font-weight:700;border-radius:99px;padding:11px 20px;border:none;cursor:pointer}
+  #submitBtn{background:var(--blue);color:#fff}
+  #submitBtn:disabled{background:#B9D4EC;cursor:default}
+  #retryBtn{background:var(--surface2);color:var(--text)}
+
+  .score{display:none;margin-top:16px;border-radius:12px;padding:16px 18px;background:var(--blue-soft);font-size:15px;font-weight:700;color:#1B6BB8}
+  .score.show{display:block}
+  .score span{font-weight:400;font-size:13px;color:var(--text2);display:block;margin-top:4px}
+
+  @media (max-width:640px){
+    .wrap{padding:16px 14px 24px}
+    h1{font-size:19px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">2026.12.16 데일리 뉴스 · 퀴즈</div>
+  <h1>🧠 오늘의 뉴스 퀴즈</h1>
+  <div class="sub">암기 말고 이해! 객관식 4문제 + 주관식 1문제. 제출하면 바로 채점 · 해설이 떠.</div>
+
+  <div id="quizArea"></div>
+
+  <div class="btnrow">
+    <button id="submitBtn">제출하고 채점하기</button>
+    <button id="retryBtn">🔄 새 문제 출제</button>
+  </div>
+  <div class="score" id="score"></div>
+</div>
+<script>
+
+
+const MC_BANK = [
+
+  { id:'fx-mechanism', variants:[
+    { q:'12/15엔 코스피가 2.36% 떨어지는 동안 원·달러 환율도 22.1원 올랐어. 외국인 주식 매도가 환율을 끌어올리는 경로로 가장 알맞은 것은?',
+      opts:['외국인이 주식을 팔면 받은 원화를 본국으로 보내려고 달러로 환전하는데, 그 과정에서 달러 수요가 몰려 달러값(환율)이 올라가기 때문',
+            '외국인이 주식을 팔면 한국은행이 의무적으로 달러를 사들여야 하기 때문',
+            '주가가 내려가면 수출기업의 달러 수입이 자동으로 줄어들어 당일 환율이 바뀌기 때문',
+            '증권사가 주식 매도 대금을 달러로만 지급하도록 규정돼 있기 때문'],
+      answer:0,
+      explain:'정답은 첫 번째. 한국 주식을 팔면 받는 건 <b>원화</b>야. 그 원화를 들고 나가려면 달러로 바꿔야 하니 \'원화 팔자·달러 사자\'가 쌓이지. 여기에 연말 배당 환전 수요와 글로벌 강달러까지 겹쳐서 하루 22.1원이 뛴 거야.' },
+    { q:'"주가가 떨어지면 환율도 같이 떨어진다"는 생각을 비판적으로 점검할 때 가장 타당한 지적은?',
+      opts:['주가와 환율은 항상 같은 방향으로 움직이므로 둘을 따로 볼 필요가 없다',
+            '환율은 정부가 매일 고시하는 값이라 주가와 무관하다',
+            '외국인 자금이 빠져나가는 국면에서는 주가 하락과 환율 상승이 함께 오기 쉬워, 오히려 반대 방향으로 움직인다',
+            '환율은 수출입 실적으로만 정해져 주식 수급과는 연결되지 않는다'],
+      answer:2,
+      explain:'정답은 세 번째. 환율은 \'원화의 가격\'이라 <b>원화를 파는 힘</b>이 세지면 올라가. 외국인이 한국 자산을 줄이는 날은 주가(↓)와 환율(↑)이 함께 움직이는 <b>쌍둥이 하락</b>이 되는 거야.' },
+  ]},
+
+  { id:'buyback-end', variants:[
+    { q:'SK하이닉스의 20조원 자사주 매입이 계획 물량의 99.2%까지 차서 끝나가. 이게 증시 수급에 부담으로 읽히는 이유로 가장 알맞은 것은?',
+      opts:['자사주를 다 사면 그 주식을 시장에 즉시 되팔아야 하는 의무가 생기기 때문',
+            '회사가 하루 8,000억~9,000억원씩 자기 주식을 사주던 \'큰 매수자\'가 사라져, 외국인 매도를 받아줄 손이 없어지기 때문',
+            '자사주 매입이 끝나면 기업의 실적 전망치가 하향 조정되기 때문',
+            '자사주 매입 기간에는 외국인이 주식을 팔 수 없도록 제한되기 때문'],
+      answer:1,
+      explain:'정답은 두 번째. 자사주 매입은 회사가 자기 주식을 사는 거라 <b>그 기간엔 매일 큰 매수 주문이 깔려 있는</b> 셈이야. 그게 끝나면 같은 매도 물량이 나와도 받아줄 사람이 줄어 \'수급 공백\'이 생겨.' },
+    { q:'자사주 매입 종료를 두고 증권가 의견이 갈렸어. 두 해석을 가장 정확하게 요약한 것은?',
+      opts:['모든 증권사가 주가 급락을 확신하며 매도를 권고했다',
+            '모든 증권사가 영향이 전혀 없다고 봤다',
+            '한쪽은 일시적 수급 변동성에 그친다고 보고, 다른 쪽은 외국인 매도를 흡수할 대체 수요가 생기는지가 관건이라고 봤다',
+            '증권가는 자사주 매입 종료 사실 자체를 아직 확인하지 못했다'],
+      answer:2,
+      explain:'정답은 세 번째. 같은 사실도 \'일시적 노이즈냐, 구조적 공백이냐\'로 갈려. 핵심 질문은 하나야 — <b>떠난 매수자를 누가 대신하느냐.</b>' },
+  ]},
+
+  { id:'ai-fear', variants:[
+    { q:'바로 전날 호재로 읽혔던 오라클 실적이 하루 만에 \'AI 공포\'의 근거로 뒤집혔어. 시장이 다시 본 지점으로 가장 알맞은 것은?',
+      opts:['매출 증가율이 마이너스로 돌아선 점',
+            '수주잔고(RPO) 자체가 발표되지 않은 점',
+            '잉여현금흐름이 적자로 돌아서고 수주잔고가 줄어든 점 — 즉 \'버는 돈보다 쓰는 돈이 많다\'는 신호',
+            '클라우드 사업에서 완전히 철수하기로 한 점'],
+      answer:2,
+      explain:'정답은 세 번째. 매출은 잘 늘었지만(+38%) <b>잉여현금흐름(들어온 현금 − 투자에 쓴 현금)이 적자</b>로 돌아섰어. AI 데이터센터에 돈을 먼저 쏟아붓는 구조라, \'언제 회수되냐\'는 질문이 다시 커진 거야.' },
+    { q:'AI 관련주를 볼 때 \'매출이 늘었다\'는 숫자만으로 판단하기 어려운 이유로 가장 타당한 것은?',
+      opts:['매출은 회계상 조작이 자유로워 신뢰할 수 없기 때문',
+            '데이터센터처럼 설비에 큰돈을 먼저 넣는 사업은 매출이 늘어도 현금은 빠져나가고 있을 수 있어, 현금흐름과 회수 속도를 같이 봐야 하기 때문',
+            '매출은 1년에 한 번만 공개되기 때문',
+            'AI 기업은 매출 대신 이용자 수만 공시하기 때문'],
+      answer:1,
+      explain:'정답은 두 번째. <b>매출 ≠ 현금</b>이야. 투자비를 먼저 쓰고 수익은 나중에 들어오는 구조라, 잉여현금흐름·수주잔고·빚 이자까지 묶어서 봐야 거품 논쟁의 실체가 보여.' },
+  ]},
+
+  { id:'fx-rate-loop', variants:[
+    { q:'환율이 오르면 한국은행이 금리를 내리기 더 어려워진다고들 해. 그 이유로 가장 알맞은 것은?',
+      opts:['환율이 오르면 수입 물건값이 비싸져 물가를 밀어 올리는데, 금리를 내리면 원화가 더 약해져 그 압력이 커지기 때문',
+            '환율이 오르면 한국은행의 금리 결정 권한이 정부로 넘어가기 때문',
+            '환율이 오르면 은행이 대출을 법적으로 늘릴 수 없게 되기 때문',
+            '환율과 기준금리는 같은 수치로 연동되도록 정해져 있기 때문'],
+      answer:0,
+      explain:'정답은 첫 번째. 금리를 내리면 원화 매력이 떨어져 <b>환율이 더 오르고 → 수입물가가 더 오르는</b> 고리가 생겨. 물가를 잡아야 하는 한국은행 입장에선 환율이 높을 때 인하 카드를 쓰기 부담스러운 거야.' },
+    { q:'환율 상승이 내 생활에 닿는 경로로 가장 거리가 먼 것은?',
+      opts:['해외 직구·여행 경비가 비싸진다',
+            '수입 원재료 가격이 올라 국내 물가를 밀어 올린다',
+            '금리 인하가 늦어져 대출이자 부담이 길어진다',
+            '국내 예금의 원금이 환율에 비례해 줄어든다'],
+      answer:3,
+      explain:'정답은 네 번째가 <b>틀린</b> 설명이야. 원화 예금 원금은 환율로 깎이지 않아. 다만 그 돈으로 살 수 있는 <b>수입품·해외 서비스의 양</b>은 줄어들지 — 체감 구매력이 떨어지는 거야.' },
+  ]},
+
+  { id:'nvidia-china', variants:[
+    { q:'엔비디아가 중국용 저사양 AI칩 출하를 중단했다는 보도가 한국 메모리 업체에 미치는 경로로 가장 알맞은 것은?',
+      opts:['한국 업체가 엔비디아에 완제품 그래픽카드를 납품하지 못하게 되는 경로',
+            '중국 정부가 한국산 반도체 수입을 금지하게 되는 경로',
+            '그 칩에 함께 들어가는 그래픽 D램(GDDR7) 수요가 줄어드는 경로 — HBM보다는 이쪽 성장성 문제로 읽혀',
+            '한국 업체가 엔비디아 지분을 보유해 평가손실을 입는 경로'],
+      answer:2,
+      explain:'정답은 세 번째. AI 가속기엔 메모리가 같이 실리는데, 이번 건은 고부가 <b>HBM</b>보다 <b>GDDR7</b> 쪽 성장성에 걸리는 이슈로 분석돼. 업계는 단기 영향은 제한적이라면서도 중국 수요 위축을 중장기 리스크로 봐.' },
+    { q:'"미국의 대중 수출통제는 한국 반도체에 반사이익만 준다"는 주장을 비판적으로 볼 때 가장 타당한 지적은?',
+      opts:['한국 업체는 중국에 아무것도 팔지 않아 영향을 받을 일이 없다',
+            '수출통제는 경쟁사만 겨냥하므로 한국엔 항상 유리하다',
+            '한국 업체는 규제 대상 칩에 메모리를 공급하고 중국계 고객의 위탁생산도 받고 있어, 중국 수요가 막히면 주문 자체가 줄어들 수 있다',
+            '수출통제는 발표만 될 뿐 실제로 집행된 적이 없다'],
+      answer:2,
+      explain:'정답은 세 번째. 경쟁사가 막히면 점유율은 유리해질 수 있지만, 한국 업체는 그 칩에 <b>부품을 대는 쪽</b>이기도 해. 시장 자체가 줄면 반사이익보다 주문 감소가 클 수 있어.' },
+  ]},
+
+  { id:'kosdaq-gap', variants:[
+    { q:'같은 날 코스피는 2.36% 급락했는데 코스닥은 0.86% 올랐어. 이 엇갈림을 설명하는 것으로 가장 알맞은 것은?',
+      opts:['코스닥은 외국인이 거래할 수 없는 시장이기 때문',
+            '이날 하락이 외국인의 반도체 대형주 집중 매도에서 나와, 그 비중이 큰 코스피가 직격탄을 맞은 반면 구성이 다른 코스닥은 영향을 덜 받았기 때문',
+            '코스닥 종목은 주가가 법으로 하락이 제한돼 있기 때문',
+            '코스닥은 환율 변동의 영향을 받지 않도록 설계됐기 때문'],
+      answer:1,
+      explain:'정답은 두 번째. 지수 하락의 원인이 \'시장 전체\'가 아니라 <b>특정 업종·특정 수급</b>일 때 이런 엇갈림이 나와. 지수 하나만 보지 말고 \'무엇이 팔렸나\'를 봐야 하는 이유야.' },
+    { q:'지수가 떨어진 날 "한국 경제 전체가 나빠졌다"고 바로 결론 내리기 어려운 이유로 가장 타당한 것은?',
+      opts:['지수는 경제와 아무 관련이 없는 숫자이기 때문',
+            '지수는 1년에 한 번만 갱신되기 때문',
+            '시가총액 비중이 큰 몇몇 종목의 수급만으로도 지수가 크게 흔들릴 수 있어, 지수 변동과 경제 상황이 같은 말은 아니기 때문',
+            '지수 하락은 언제나 다음 날 회복되기 때문'],
+      answer:2,
+      explain:'정답은 세 번째. 코스피는 <b>시가총액 가중</b>이라 삼성전자·SK하이닉스가 움직이면 지수가 따라 흔들려. 이날도 외국인이 이 둘을 집중적으로 팔았지.' },
+  ]},
+
+  { id:'doral-ai', variants:[
+    { q:'마이애미 G20이 \'도럴 선언\'과 함께 폐막했어. AI를 둘러싼 입장 차이를 가장 정확하게 요약한 것은?',
+      opts:['모든 정상이 국제 규제기구 설립에 합의했다',
+            '트럼프 대통령은 국제적 규제 체제를 거부하며 과도한 규제 철폐를 강조했고, 차기 의장국 영국은 국제 협약이 시급하다고 맞섰다',
+            '모든 정상이 AI 규제를 전면 철폐하기로 합의했다',
+            'AI는 의제에서 아예 빠졌다'],
+      answer:1,
+      explain:'정답은 두 번째. 트럼프 대통령은 AI 대신 <b>\'슈퍼지능\'</b>이라는 표현을 쓰며 민간 역할·규제 철폐를 앞세웠고, 영국은 인간 중심 접근과 국제 협약을 강조했어. 이 규제 이견이 당일 AI 반도체주 약세 재료로도 꼽혔어.' },
+    { q:'정상회의 \'선언문\'을 읽을 때 유의할 점으로 가장 타당한 것은?',
+      opts:['선언문은 법적 구속력을 가진 국제 조약이라 즉시 각국 법률이 된다',
+            '선언문에 담긴 문구는 참가국이 모두 동일하게 해석한다',
+            '선언문은 합의된 문구만 담기므로, 쟁점이 큰 사안일수록 추상적으로 적히고 실제 이행은 따로 봐야 한다',
+            '선언문이 나오면 후속 협상은 필요하지 않다'],
+      answer:2,
+      explain:'정답은 세 번째. 이번에도 공동선언 무산 전망이 돌 만큼 조율이 빡빡했어. <b>\'무엇이 적혔나\'보다 \'무엇이 빠졌나\'</b>를 보는 게 선언문 독해법이야.' },
+  ]},
+
+  { id:'boj-carry', variants:[
+    { q:'12/17~18 일본은행이 금리를 1.25%에서 1.5%로 올릴 거란 전망이 우세해. 이게 한국 증시에 부담으로 거론되는 이유로 가장 알맞은 것은?',
+      opts:['일본은행이 한국 주식을 직접 대량 보유하고 있어 매각하기 때문',
+            '싼 엔화를 빌려 해외 자산에 넣어둔 돈이 일본으로 되돌아가는 \'엔캐리 청산\'이 일어날 수 있기 때문',
+            '일본 금리가 오르면 한국 기준금리도 같은 폭으로 자동 인상되기 때문',
+            '일본이 금리를 올리면 한국의 대일 수출이 즉시 중단되기 때문'],
+      answer:1,
+      explain:'정답은 두 번째. 엔화 조달 비용이 오르면 \'싸게 빌려 밖에 굴리던\' 자금이 회수돼. 그 자금이 빠지는 자리에 한국 증시도 포함될 수 있어서 이번 주 후반이 고비로 꼽히는 거야.' },
+    { q:'일본은행이 금리 인상에 신중한 태도를 보이는 배경으로 가장 알맞은 것은?',
+      opts:['일본은 물가가 전혀 오르지 않아 인상할 이유가 없기 때문',
+            '금리 인상이 법으로 10년에 한 번만 허용되기 때문',
+            '엔저발 물가 상승은 눌러야 하지만, 주가 급락 등 금융시장이 급변하면 인상 충격이 커질 수 있어 시장 상황을 함께 보기 때문',
+            '일본은행 총재가 금리 결정 권한을 갖고 있지 않기 때문'],
+      answer:2,
+      explain:'정답은 세 번째. 우에다 총재는 매 회의마다 경제·물가·금융 상황을 보고 판단하겠다는 입장이야. 12/15처럼 아시아 증시가 흔들린 직후라 <b>시장 반응까지 보고</b> 결정하는 구조지.' },
+  ]},
+
+];
+
+const SA_BANK = [
+
+  { q:'외국인이 한국 주식을 판 돈을 달러로 바꿔 나가면서 주가와 원화 가치가 함께 떨어지는 걸 \'○○○ 하락\'이라고 부를 수 있어. (세 글자, 쌍으로 온다는 뜻)',
+    accept:['쌍둥이'],
+    explain:'정답은 <b>쌍둥이</b>. 12/15가 딱 그 모습이었어 — 코스피 −2.36%, 환율 +22.1원.' },
+  { q:'12/15 원·달러 환율 종가는 얼마야? (숫자만, 소수점 첫째 자리까지)',
+    accept:['1344.4','1,344.4','1344'],
+    explain:'정답은 <b>1,344.4원</b>. 하루 22.1원 올라 지난달 23일 이후 가장 높은 주간 종가였어.' },
+  { q:'회사가 자기 주식을 사들여 주가를 받치는 걸 뭐라고 해? (○○○ 매입, 세 글자)',
+    accept:['자사주','자기주식','자기 주식'],
+    explain:'정답은 <b>자사주</b>. SK하이닉스의 20조원 자사주 매입이 99.2%까지 차면서 \'하루 8천억 사주던 손\'이 사라지는 게 이날 수급 부담이었어.' },
+  { q:'들어온 현금에서 투자로 쓴 현금을 뺀, \'진짜 손에 남는 현금\'을 뜻하는 지표의 영어 약자 세 글자는?',
+    accept:['fcf','FCF','잉여현금흐름'],
+    explain:'정답은 <b>FCF</b>(잉여현금흐름). 오라클이 이게 적자로 돌아선 게 \'AI 공포\' 재점화의 핵심 근거였어.' },
+  { q:'12/15 외국인이 코스피에서 순매도한 금액은 약 몇 조원이야? (숫자만)',
+    accept:['2.8','2조8000억','2조 8000억','2.8조'],
+    explain:'정답은 약 <b>2.8조원</b>. 8거래일 연속 순매도였고, 이달 삼성전자·SK하이닉스에서만 6조원 넘게 팔았어.' },
+  { q:'AI 가속기에 함께 실리는 고성능 그래픽용 D램 규격 이름은? (영문+숫자, 여섯 글자)',
+    accept:['gddr7','GDDR7','지디디알7'],
+    explain:'정답은 <b>GDDR7</b>. 엔비디아의 중국용 저사양 AI칩 출하 중단은 HBM보다 이 시장의 성장성에 걸리는 이슈로 분석돼.' },
+  { q:'마이애미 G20이 채택한 선언의 이름은 \'○○ 선언\'이야. (두 글자, 개최지 리조트 이름)',
+    accept:['도럴','도랄','doral'],
+    explain:'정답은 <b>도럴</b> 선언. 트럼프 대통령은 여기서 AI를 \'슈퍼지능\'이라 부르며 국제 규제 체제를 거부했어.' },
+  { q:'일본은행이 12/17~18 회의에서 올릴 것으로 유력한 기준금리 수준은 몇 %야? (숫자만)',
+    accept:['1.5','1.50','1.5%'],
+    explain:'정답은 <b>1.5%</b>(현행 1.25%에서 0.25%p 인상). 로이터 설문에서 86%가 이걸 예상했어.' },
+  { q:'연준이 12/9 올린 미국 기준금리 상단은 몇 %야? (숫자만, 소수점 둘째 자리까지)',
+    accept:['4.25','4.25%','4.00~4.25'],
+    explain:'정답은 <b>4.25%</b>(4.00~4.25%). 점도표상 내년 말 중간값은 4.6%로, 2~3회 추가 인상을 가리켜.' },
+  { q:'1월 국제선 유류할증료는 25단계에서 몇 단계로 내릴 것으로 전망돼? (숫자만)',
+    accept:['19','19단계'],
+    explain:'정답은 <b>19단계</b>. 오늘(12/16) 발표 전망이고, 인천~뉴욕 왕복 기준 약 18만원 싸질 거란 추정이 나왔어.' },
+  { q:'방한 외국인 관광객이 올해 사상 처음 넘어선 숫자는 연간 몇 명이야? (숫자만, 단위는 만)',
+    accept:['2000','2000만','2천만'],
+    explain:'정답은 <b>2,000만 명</b>. 정부는 연말까지 2,300만 명을 보고, 3,000만 목표 시점을 2030년에서 2028년으로 앞당겼어.' },
+
+];
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+let current = [];
+
+function buildQuiz(){
+  current = [];
+  const pickedConcepts = shuffle(MC_BANK).slice(0,4);
+  pickedConcepts.forEach(c=>{
+    const variant = c.variants[Math.floor(Math.random()*c.variants.length)];
+    const optOrder = shuffle(variant.opts.map((text,idx)=>({text,idx})));
+    current.push({
+      type:'mc',
+      q: variant.q,
+      opts: optOrder.map(o=>o.text),
+      answerIdx: optOrder.findIndex(o=>o.idx===variant.answer),
+      explain: variant.explain,
+    });
+  });
+  const sa = SA_BANK[Math.floor(Math.random()*SA_BANK.length)];
+  current.push({ type:'sa', q: sa.q, accept: sa.accept, explain: sa.explain });
+
+  render();
+}
+
+function render(){
+  const area = document.getElementById('quizArea');
+  area.innerHTML = '';
+  current.forEach((item,i)=>{
+    const card = document.createElement('div');
+    card.className = 'qcard';
+    card.dataset.idx = i;
+    let inner = `<div class="qhead"><span class="qnum">Q${i+1}</span><span class="qtype">${item.type==='mc' ? '객관식' : '주관식 · 단답형'}</span></div>`;
+    inner += `<div class="qtext">${item.q}</div>`;
+    if(item.type==='mc'){
+      item.opts.forEach((opt,oi)=>{
+        inner += `<label class="opt" data-oi="${oi}"><input type="radio" name="q${i}" value="${oi}">${opt}</label>`;
+      });
+    } else {
+      inner += `<input type="text" class="sa-input" placeholder="답을 입력해줘">`;
+    }
+    inner += `<div class="explain"></div>`;
+    card.innerHTML = inner;
+    area.appendChild(card);
+  });
+
+  area.querySelectorAll('.opt').forEach(label=>{
+    label.addEventListener('click', ()=>{
+      const card = label.closest('.qcard');
+      card.querySelectorAll('.opt').forEach(o=>o.classList.remove('picked'));
+      label.classList.add('picked');
+    });
+  });
+
+  document.getElementById('submitBtn').disabled = false;
+  document.getElementById('score').classList.remove('show');
+}
+
+function grade(){
+  let correctCount = 0;
+  const cards = document.querySelectorAll('.qcard');
+  cards.forEach((card,i)=>{
+    const item = current[i];
+    const explainEl = card.querySelector('.explain');
+    if(item.type==='mc'){
+      const picked = card.querySelector('.opt.picked');
+      const pickedIdx = picked ? parseInt(picked.dataset.oi) : -1;
+      card.querySelectorAll('.opt').forEach(o=>{
+        const oi = parseInt(o.dataset.oi);
+        if(oi === item.answerIdx) o.classList.add('correct');
+        else if(oi === pickedIdx) o.classList.add('wrong');
+      });
+      if(pickedIdx === item.answerIdx) correctCount++;
+    } else {
+      const input = card.querySelector('.sa-input');
+      const val = input.value.trim().toLowerCase().replace(/\s+/g,' ');
+      const ok = val.length>0 && item.accept.some(a=>{
+        const t = a.toLowerCase();
+        if(val === t) return true;
+        if(t.length >= 2 && val.includes(t)) return true;
+        if(val.length >= 2 && t.includes(val)) return true;
+        return false;
+      });
+      input.classList.add(ok ? 'correct' : 'wrong');
+      input.disabled = true;
+      if(ok) correctCount++;
+    }
+    explainEl.innerHTML = `<b>해설.</b> ${item.explain}`;
+    explainEl.classList.add('show');
+  });
+
+  document.querySelectorAll('.opt').forEach(o=>o.style.pointerEvents='none');
+  document.getElementById('submitBtn').disabled = true;
+
+  const scoreEl = document.getElementById('score');
+  scoreEl.innerHTML = `${correctCount} / ${current.length} 문제 정답!<span>다시 풀고 싶으면 '새 문제 출제'를 눌러봐 — 보기 순서와 문제가 바뀌어.</span>`;
+  scoreEl.classList.add('show');
+}
+
+document.getElementById('submitBtn').addEventListener('click', grade);
+document.getElementById('retryBtn').addEventListener('click', buildQuiz);
+
+buildQuiz();
+</script>
+</body>
+</html>
