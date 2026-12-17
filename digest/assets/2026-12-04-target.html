@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>목표주가는 왜 '팔라'고 못할까</title>
+<style>
+  :root{
+    --text:#2C2C2B; --text2:#7D7A75; --canvas:#FFFFFF; --soft:#F9F8F7; --surface2:#F0EFED;
+    --border:#E6E5E3; --blue:#2783DE; --blue-soft:#E5F2FC; --orange:#D5803B; --orange-soft:#FBEBDE;
+    --red:#E56458; --red-soft:#FCE9E7; --green:#46A171; --green-soft:#E8F1EC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Apple SD Gothic Neo",Roboto,sans-serif;color:var(--text);background:var(--canvas);line-height:1.5;font-size:16px}
+  .wrap{max-width:960px;margin:0 auto;padding:24px 24px 32px}
+  .eyebrow{font-size:13px;font-weight:600;color:var(--blue);letter-spacing:.04em;margin-bottom:6px}
+  h1{font-size:24px;line-height:1.3;margin-bottom:6px}
+  .sub{font-size:15px;color:var(--text2);margin-bottom:20px}
+  .section-title{font-size:17px;font-weight:700;margin:26px 0 12px}
+  .section-title:first-of-type{margin-top:0}
+
+  .bars{border:1px solid var(--border);border-radius:12px;padding:18px 20px;background:var(--canvas)}
+  .bar-row{margin-bottom:14px}
+  .bar-row:last-child{margin-bottom:0}
+  .bar-label{display:flex;justify-content:space-between;align-items:baseline;font-size:13.5px;margin-bottom:6px}
+  .bar-label .nm{color:var(--text2)}
+  .bar-label .vl{font-weight:700;font-size:14.5px}
+  .bar-track{height:26px;border-radius:7px;background:var(--surface2);overflow:hidden}
+  .bar-fill{height:100%;border-radius:7px;display:flex;align-items:center;justify-content:flex-end;padding-right:9px;font-size:12px;font-weight:700;color:#fff}
+  .bar-fill.kr{width:4%;background:var(--red)}
+  .bar-fill.us{width:38%;background:var(--blue)}
+  .bars-note{font-size:13px;color:var(--text2);margin-top:10px}
+
+  .mech{border:1px solid var(--border);border-radius:12px;padding:18px 20px;background:var(--canvas)}
+  .mstep{display:flex;gap:14px;align-items:flex-start;position:relative;padding-bottom:18px}
+  .mstep:last-of-type{padding-bottom:0}
+  .mstep::before{content:"";position:absolute;left:15px;top:34px;bottom:2px;width:2px;background:var(--border)}
+  .mstep:last-of-type::before{display:none}
+  .mnum{flex:0 0 32px;width:32px;height:32px;border-radius:50%;background:var(--blue-soft);color:#1B6BB8;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+  .mstep.hot .mnum{background:var(--red-soft);color:#C6493E}
+  .mtxt{padding-top:4px;font-size:14.5px}
+  .mtxt b{font-size:15px;display:block}
+  .mdesc{display:block;font-size:13.5px;color:var(--text2);margin-top:2px}
+  .paradox{margin-top:16px;border-radius:10px;background:var(--orange-soft);padding:13px 15px;font-size:13.5px;color:#8A4E1C}
+  .paradox b{display:block;margin-bottom:4px;color:#8A4E1C}
+
+  .tri{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 0}
+  .node{border:1px solid var(--border);border-radius:12px;padding:14px 16px;background:var(--soft);font-size:13.5px;text-align:center;min-width:150px}
+  .node b{display:block;font-size:14.5px;margin-bottom:3px}
+  .node.hot{background:var(--red-soft);border-color:#F3CFCA}
+  .tarrow{font-size:13px;color:var(--text2);text-align:center;padding:0 4px}
+
+  .foot{margin-top:22px;font-size:12.5px;color:var(--text2)}
+
+  @media (max-width:640px){
+    .wrap{padding:16px 16px 24px}
+    h1{font-size:21px}
+    .tri{flex-direction:column}
+    .tarrow{transform:rotate(90deg)}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">2026.12.04 데일리 뉴스 · 시각자료</div>
+  <h1>📊 목표주가는 왜 '팔라'고 못할까</h1>
+  <div class="sub">증권사 목표주가가 번번이 틀리는 게 예측 실패가 아니라 구조 문제인 이유를 한 장으로 보기</div>
+
+  <div class="section-title">매도(팔아라) 리포트 비율 — 한국 vs 미국</div>
+  <div class="bars">
+    <div class="bar-row">
+      <div class="bar-label"><span class="nm">국내 증권사 리포트 중 '매도' 의견</span><span class="vl">1% 안팎</span></div>
+      <div class="bar-track"><div class="bar-fill kr">1%</div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label"><span class="nm">미국 증권사 리포트 중 '매도' 의견</span><span class="vl">10%대</span></div>
+      <div class="bar-track"><div class="bar-fill us">10%대</div></div>
+    </div>
+    <div class="bars-note">나머지는 전부 '매수' 아니면 '중립'. 비율이 작은 게 아니라 <b>거의 없는</b> 수준이라 목표주가도 낙관 쪽에 쏠릴 구조야.</div>
+  </div>
+
+  <div class="section-title">'팔라'는 리포트가 못 나오는 이유</div>
+  <div class="mech">
+    <div class="mstep">
+      <div class="mnum">1</div>
+      <div class="mtxt"><b>애널리스트가 분석하는 회사 = 영업 상대</b><span class="mdesc">그 회사가 상장·증자를 맡기는 기업금융(IB) 고객이거나, 실적 설명회 초청 등으로 관계가 이어져 있어</span></div>
+    </div>
+    <div class="mstep">
+      <div class="mnum">2</div>
+      <div class="mtxt"><b>'매도'를 쓰면 그 관계가 끊긴다</b><span class="mdesc">회사가 불쾌해하면 다음 설명회 초청이 끊기고, IB 거래도 다른 증권사로 넘어갈 수 있어</span></div>
+    </div>
+    <div class="mstep hot">
+      <div class="mnum">3</div>
+      <div class="mtxt"><b>그래서 다들 '매수' 또는 '중립'에 머문다</b><span class="mdesc">목표주가도 현재가보다 높게 잡는 쪽으로 쏠리고, 주가가 떨어져도 목표가를 잘 안 낮춰</span></div>
+    </div>
+  </div>
+
+  <div class="section-title">세 주체의 관계</div>
+  <div class="tri">
+    <div class="node"><b>증권사</b>리포트·목표주가를 냄</div>
+    <div class="tarrow">IB 거래로 얽혀 있음 →</div>
+    <div class="node hot"><b>상장사</b>증권사의 '고객'이기도 함</div>
+  </div>
+  <div class="tri">
+    <div class="node"><b>기관투자자</b>그 리포트를 보고 매매·펀드매니저 평가</div>
+    <div class="tarrow">← 영업 네트워크로 연결</div>
+    <div class="node"><b>증권사</b></div>
+  </div>
+
+  <div class="paradox"><b>⚠️ 착각하기 쉬운 자리</b>목표주가는 "이 가격까지 간다는 보증"이 아니라 "이 구조 안에서 나온 추정"이야. 여러 증권사 목표주가가 일제히 높을 때가, 다 같이 낙관할 수밖에 없는 구조이기 때문에 오히려 더 조심해야 할 신호일 수 있어.</div>
+
+  <div class="foot">※ 이해를 돕기 위한 개략도 · 2026.12.04 오늘의 딥다이브(뉴닉 '목표주가' 특집) 내용 기반</div>
+</div>
+</body>
+</html>
