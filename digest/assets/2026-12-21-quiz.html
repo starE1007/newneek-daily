@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026.12.21 오늘의 뉴스 퀴즈</title>
+<style>
+  :root{
+    --text:#2C2C2B; --text2:#7D7A75; --canvas:#FFFFFF; --soft:#F9F8F7; --surface2:#F0EFED;
+    --border:#E6E5E3; --blue:#2783DE; --blue-soft:#E5F2FC; --orange:#D5803B; --orange-soft:#FBEBDE;
+    --red:#E56458; --red-soft:#FCE9E7; --green:#46A171; --green-soft:#E8F1EC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Apple SD Gothic Neo",Roboto,sans-serif;color:var(--text);background:var(--canvas);line-height:1.5;font-size:16px}
+  .wrap{max-width:720px;margin:0 auto;padding:22px 20px 32px}
+  .eyebrow{font-size:13px;font-weight:600;color:var(--blue);letter-spacing:.04em;margin-bottom:6px}
+  h1{font-size:21px;line-height:1.3;margin-bottom:4px}
+  .sub{font-size:14px;color:var(--text2);margin-bottom:18px}
+
+  .qcard{border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--soft);margin-bottom:14px}
+  .qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .qnum{font-size:12.5px;font-weight:700;color:var(--blue);background:var(--blue-soft);padding:2px 9px;border-radius:99px}
+  .qtype{font-size:12px;color:var(--text2)}
+  .qtext{font-size:15px;font-weight:600;margin-bottom:12px}
+
+  .opt{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:9px;padding:10px 12px;margin-bottom:8px;background:var(--canvas);cursor:pointer;font-size:14px;transition:border-color .15s,background .15s}
+  .opt:hover{border-color:var(--blue)}
+  .opt input{accent-color:var(--blue)}
+  .opt.picked{border-color:var(--blue);background:var(--blue-soft)}
+  .opt.correct{border-color:var(--green);background:var(--green-soft)}
+  .opt.wrong{border-color:var(--red);background:var(--red-soft)}
+
+  .sa-input{width:100%;border:1px solid var(--border);border-radius:9px;padding:10px 12px;font-size:14px;font-family:inherit}
+  .sa-input:focus{outline:none;border-color:var(--blue)}
+  .sa-input.correct{border-color:var(--green);background:var(--green-soft)}
+  .sa-input.wrong{border-color:var(--red);background:var(--red-soft)}
+
+  .explain{display:none;margin-top:10px;font-size:13.5px;color:var(--text2);background:var(--surface2);border-radius:8px;padding:10px 12px}
+  .explain.show{display:block}
+  .explain b{color:var(--text)}
+
+  .btnrow{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+  button{font-family:inherit;font-size:14.5px;font-weight:700;border-radius:99px;padding:11px 20px;border:none;cursor:pointer}
+  #submitBtn{background:var(--blue);color:#fff}
+  #submitBtn:disabled{background:#B9D4EC;cursor:default}
+  #retryBtn{background:var(--surface2);color:var(--text)}
+
+  .score{display:none;margin-top:16px;border-radius:12px;padding:16px 18px;background:var(--blue-soft);font-size:15px;font-weight:700;color:#1B6BB8}
+  .score.show{display:block}
+  .score span{font-weight:400;font-size:13px;color:var(--text2);display:block;margin-top:4px}
+
+  @media (max-width:640px){
+    .wrap{padding:16px 14px 24px}
+    h1{font-size:19px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">2026.12.21 데일리 뉴스 · 퀴즈</div>
+  <h1>🧠 오늘의 뉴스 퀴즈</h1>
+  <div class="sub">암기 말고 이해! 객관식 4문제 + 주관식 1문제. 제출하면 바로 채점 · 해설이 떠.</div>
+
+  <div id="quizArea"></div>
+
+  <div class="btnrow">
+    <button id="submitBtn">제출하고 채점하기</button>
+    <button id="retryBtn">🔄 새 문제 출제</button>
+  </div>
+  <div class="score" id="score"></div>
+</div>
+<script>
+
+const MC_BANK = [
+
+  { id:'linkage', variants:[
+    { q:'마러라고 회담에서 핵잠수함 협상이 재개되자 무역적자·방위비 청구서가 같이 올라왔어. 이 구조를 설명하는 말로 가장 알맞은 것은?',
+      opts:['서로 다른 사안을 한 바구니에 묶어 주고받는 연계(linkage) — 상대가 꼭 받아야 하는 카드일수록 거기에 값을 붙이기 쉬워진다',
+            '정상회담은 의제를 하나만 다룰 수 없게 국제법으로 정해져 있다',
+            '안보 의제가 타결되면 통상 의제는 자동으로 같은 조건으로 타결된다',
+            '무역적자가 일정 규모를 넘으면 안보 협상을 중단해야 하는 미국 규정이 있다'],
+      answer:0,
+      explain:'정답은 첫 번째. <b>연계</b>는 사안을 묶어 한꺼번에 주고받는 협상 방식이야. 핵잠 연료는 미국 동의 없이는 못 구하는 품목이라, 우리가 꼭 받아야 할수록 <b>값이 붙는 구조</b>가 돼.' },
+    { q:'이번 회담에서 핵잠 연료가 특히 비싼 카드가 된 이유로 가장 타당한 것은?',
+      opts:['연료 가격이 국제 시장에서 최근 급등했기 때문',
+            '한국이 이미 확보해둔 물량이 많아 협상 가치가 낮았기 때문',
+            '미국 동의 없이는 확보할 수 없는 품목이라 대체 공급처가 사실상 없기 때문',
+            '한국이 연료를 받지 않아도 핵잠을 건조할 수 있기 때문'],
+      answer:2,
+      explain:'정답은 세 번째. 협상에서 카드값을 정하는 건 <b>대체 가능성</b>이야. 다른 데서 구할 수 없을수록 상대가 부르는 값이 올라가지 — 그래서 한 걸음 나아간 자리에 청구서가 따라온 거야.' },
+  ]},
+
+  { id:'deficit-number', variants:[
+    { q:'트럼프 대통령은 대한 무역적자를 900억 달러라고 했지만, 미 인구조사국 집계로는 1~10월 누적 817억 달러야. 이 차이를 읽는 방법으로 가장 알맞은 것은?',
+      opts:['둘 중 하나는 조작된 통계라서 신뢰할 수 없다',
+            '900억은 연간 추정에 가깝고 817억은 10개월치 확정 집계라, 기간이 다른 숫자를 나란히 놓은 것이다',
+            '인구조사국은 무역 통계를 내지 않으므로 817억은 근거가 없다',
+            '적자 규모는 매달 바뀌므로 어떤 숫자도 의미가 없다'],
+      answer:1,
+      explain:'정답은 두 번째. 둘 다 <b>틀린 숫자는 아니야</b> — 기간이 다를 뿐이지. 숫자를 들을 때 <b>출처와 집계 기간</b>부터 확인하는 게 비교의 출발점이야.' },
+    { q:'협상 자리에서 나온 수치를 다룰 때 가장 합리적인 태도는?',
+      opts:['상대가 말한 수치는 협상 전략이 섞인 청구서의 금액란이므로, 출처·기간을 확인한 뒤 공식 통계와 맞춰 본다',
+            '정상이 공개석상에서 말한 수치이므로 공식 통계보다 우선한다',
+            '수치 차이가 10% 안쪽이면 어느 쪽을 써도 결론이 같으므로 확인할 필요가 없다',
+            '언론 보도마다 수치가 다르면 그 사안 자체를 다루지 않는 것이 맞다'],
+      answer:0,
+      explain:'정답은 첫 번째. 협상에서 숫자는 사실 보고가 아니라 <b>요구의 크기를 보여주는 장치</b>이기도 해. 크게 부르는 게 기본이니, 받는 쪽은 기준을 맞춰 보는 게 먼저야.' },
+  ]},
+
+  { id:'rate-gap', variants:[
+    { q:'일본은행이 금리를 1.25%에서 1.5%로 올렸는데도 엔화는 161엔대로 더 약해졌어. 이유로 가장 알맞은 것은?',
+      opts:['금리를 올리면 통화 가치는 언제나 떨어지는 관계이기 때문',
+            '인상이 이미 예상돼 값에 반영된 데다, 올린 뒤에도 미·일 금리차가 2.5~2.75%p 그대로 남아 엔을 빌려 달러에 넣을 유인이 꺾이지 않았기 때문',
+            '일본은행이 인상과 동시에 엔화를 대량으로 찍어냈기 때문',
+            '일본의 물가상승률이 2%를 밑돌아 인상 효과가 사라졌기 때문'],
+      answer:1,
+      explain:'정답은 두 번째. 환율을 움직이는 건 금리의 <b>높이</b>가 아니라 금리의 <b>차이</b>야. 격차가 그대로면 돈이 돌아올 이유가 없고, 예상된 인상은 발표 전에 이미 값에 들어가 있지.' },
+    { q:'12/14 회차에서 걱정했던 엔캐리 청산이 이번 인상 뒤에도 일어나지 않은 까닭을 가장 잘 짚은 것은?',
+      opts:['일본은행이 인상을 발표만 하고 실제로는 시행하지 않았기 때문',
+            '엔캐리 거래는 금리와 무관하게 움직이기 때문',
+            '인상 폭이 미·일 금리차를 메우기엔 작아, 엔으로 빌려 해외에 넣어둔 돈을 되돌릴 유인이 여전히 약했기 때문',
+            '한국 증시가 올라 외국인이 자금을 빼지 못했기 때문'],
+      answer:2,
+      explain:'정답은 세 번째. 청산을 부르는 건 <b>격차의 축소</b>지 인상 그 자체가 아니야. 0.25%p를 올려도 2.5%p 넘는 차이가 남으면 전제가 크게 흔들리지 않아.' },
+  ]},
+
+  { id:'tariff-path', variants:[
+    { q:'관세율 15% 유지 여부가 내 생활까지 내려오는 경로로 가장 알맞은 것은?',
+      opts:['관세 인상 → 수출기업 가격 경쟁력 하락 → 실적 전망 하향·외국인 매도 → 주가·환율 → 채용과 물가',
+            '관세 인상 → 수입물가 하락 → 국내 물가 안정 → 금리 인하',
+            '관세 인상 → 정부 세수 증가 → 복지 확대 → 가계소득 증가',
+            '관세 인상 → 원화 강세 → 수출 증가 → 일자리 증가'],
+      answer:0,
+      explain:'정답은 첫 번째. 관세는 <b>우리 수출품을 미국 시장에서 비싸게 만드는</b> 장치야. 그래서 기업 실적 → 증시·환율 → 채용·물가 순으로 번져 와.' },
+    { q:'정상회담 결과를 지켜볼 때, 내 통장에 더 가까운 날짜로 꼽을 만한 것은?',
+      opts:['핵잠 실무협상이 재개되는 내년 초 일정',
+            '방위비 분담금 협상이 시작되는 시점',
+            '관세율을 더 올릴지 가르는 USTR 301조 공청회가 열리는 내년 1월',
+            '다음 한미 정상회담이 열리는 시점'],
+      answer:2,
+      explain:'정답은 세 번째. 회담 자체보다 <b>301조 조사 결과</b>가 관세율을 움직이고, 그게 수출기업 실적을 거쳐 증시·환율·채용으로 와. 날짜로 적어둘 건 <b>내년 1월 공청회</b>야.' },
+  ]},
+
+  { id:'bok-law', variants:[
+    { q:'23일 발표될 2차 공공기관 지방이전 계획에 한국은행이 포함되더라도 곧바로 옮겨가지 않는 이유는?',
+      opts:['한국은행은 공공기관이 아니어서 계획의 적용을 받지 않기 때문',
+            '한국은행법 7조가 본점을 서울에 두도록 정해 둬서, 국회 법 개정을 거쳐야 실제 이전이 가능하기 때문',
+            '중앙은행은 국제 협약상 수도에 있어야 하기 때문',
+            '총재가 반대하면 어떤 정부 계획도 집행할 수 없기 때문'],
+      answer:1,
+      explain:'정답은 두 번째. <b>발표가 곧 확정은 아니야</b> — 법이 본점 소재지를 못 박아 둔 기관은 입법 절차라는 관문이 하나 더 있어.' },
+    { q:'정부 발표와 실제 시행 사이에 법 개정 절차가 끼어 있을 때, 뉴스를 읽는 방법으로 가장 알맞은 것은?',
+      opts:['발표 내용을 확정 사실로 받아들이고 바로 대비한다',
+            '법 개정이 필요한 사안은 결국 무산되므로 신경 쓰지 않아도 된다',
+            '발표는 정부의 방향 제시로 보고, 국회 통과 여부·시기를 별도의 관문으로 따로 지켜본다',
+            '국회 동의 없이도 시행령으로 전부 처리할 수 있으므로 절차는 의미가 없다'],
+      answer:2,
+      explain:'정답은 세 번째. 정책은 <b>발표 → 입법 → 시행</b>의 단계를 지나. 어느 관문에 걸려 있는지를 구분해 둬야 \'언제부터 내 일이 되는지\'를 가늠할 수 있어.' },
+  ]},
+
+];
+
+const SA_BANK = [
+  { q:'서로 다른 사안(안보와 통상)을 한 바구니에 묶어 한꺼번에 주고받는 협상 방식을 두 글자로 뭐라고 해?',
+    accept:['연계','linkage','연계전략','연계 전략'],
+    explain:'정답은 <b>연계</b>(linkage). 내가 꼭 받아야 할 카드가 클수록 상대가 거기에 값을 붙이기 쉬워지는 구조야.' },
+  { q:'미 인구조사국 집계 기준 2026년 1~10월 누적 대한 무역적자는 몇 억 달러야? (숫자만)',
+    accept:['817','817억'],
+    explain:'정답은 <b>817억 달러</b>. 트럼프 대통령이 말한 900억 달러는 연간 추정에 가까운 숫자라 기간이 달라.' },
+  { q:'일본은행이 12/18 올린 기준금리는 연 몇 %야? (숫자만)',
+    accept:['1.5','1.5%','15'],
+    explain:'정답은 <b>1.5%</b>. 1.25%에서 0.25%p 올린 건데, 31년 만의 최고 수준이야.' },
+  { q:'금리를 올려도 엔화가 약해진 건, 올린 뒤에도 미국과 일본 사이의 금리 ______가 2.5%p 넘게 남아 있었기 때문이야. (두 글자)',
+    accept:['차이','격차','금리차'],
+    explain:'정답은 <b>차이</b>(격차). 환율을 움직이는 건 금리의 높이가 아니라 <b>금리차</b>야.' },
+  { q:'싼 엔화로 빌려 금리 높은 나라 자산에 넣어둔 돈이 되돌아가는 현상을 뭐라고 해?',
+    accept:['엔캐리 청산','엔캐리청산','엔 캐리 청산','캐리 청산'],
+    explain:'정답은 <b>엔캐리 청산</b>. 이번 인상 뒤에도 금리차가 그대로라 일어나지 않았어.' },
+  { q:'관세율을 더 올릴지 가르는 미 무역대표부(USTR)의 조사 근거가 되는 미국 국내법 조항은 무역법 몇 조야? (숫자만)',
+    accept:['301','301조'],
+    explain:'정답은 <b>301조</b>. 내년 1월 공청회가 관세율 15% 유지 여부의 첫 관문이야.' },
+  { q:'정부가 2차 공공기관 지방이전 계획을 발표하는 날짜는 12월 며칠이야? (숫자만)',
+    accept:['23','23일'],
+    explain:'정답은 <b>23일</b> 오전 10시. 한국은행·산은·기은 포함 여부가 쟁점이야.' },
+  { q:'한국은행 본점을 서울에 두도록 정해 둔 법 조항은 한국은행법 몇 조야? (숫자만)',
+    accept:['7','7조','제7조'],
+    explain:'정답은 <b>7조</b>. 이전 대상에 포함돼도 국회 법 개정을 거쳐야 실제로 옮길 수 있어.' },
+  { q:'내년 실손보험료는 전 세대 평균 몇 % 오를 전망이야? (숫자만, 범위의 앞 숫자)',
+    accept:['8','8%','8~9','8~9%'],
+    explain:'정답은 <b>8~9%</b>. 1.5%(2024)→7.5%→7.8%에 이어 3년 연속 인상폭이 커지는 거야.' },
+  { q:'이재명 대통령과 트럼프 대통령이 네 번째로 만난 플로리다 트럼프 사저 이름은?',
+    accept:['마러라고','마라라고','mar-a-lago'],
+    explain:'정답은 <b>마러라고</b>. 핵잠 협상 재개에 합의했지만 공동합의문은 나오지 않았어.' },
+];
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+let current = [];
+
+function buildQuiz(){
+  current = [];
+  const pickedConcepts = shuffle(MC_BANK).slice(0,4);
+  pickedConcepts.forEach(c=>{
+    const variant = c.variants[Math.floor(Math.random()*c.variants.length)];
+    const optOrder = shuffle(variant.opts.map((text,idx)=>({text,idx})));
+    current.push({
+      type:'mc',
+      q: variant.q,
+      opts: optOrder.map(o=>o.text),
+      answerIdx: optOrder.findIndex(o=>o.idx===variant.answer),
+      explain: variant.explain,
+    });
+  });
+  const sa = SA_BANK[Math.floor(Math.random()*SA_BANK.length)];
+  current.push({ type:'sa', q: sa.q, accept: sa.accept, explain: sa.explain });
+
+  render();
+}
+
+function render(){
+  const area = document.getElementById('quizArea');
+  area.innerHTML = '';
+  current.forEach((item,i)=>{
+    const card = document.createElement('div');
+    card.className = 'qcard';
+    card.dataset.idx = i;
+    let inner = `<div class="qhead"><span class="qnum">Q${i+1}</span><span class="qtype">${item.type==='mc' ? '객관식' : '주관식 · 단답형'}</span></div>`;
+    inner += `<div class="qtext">${item.q}</div>`;
+    if(item.type==='mc'){
+      item.opts.forEach((opt,oi)=>{
+        inner += `<label class="opt" data-oi="${oi}"><input type="radio" name="q${i}" value="${oi}">${opt}</label>`;
+      });
+    } else {
+      inner += `<input type="text" class="sa-input" placeholder="답을 입력해줘">`;
+    }
+    inner += `<div class="explain"></div>`;
+    card.innerHTML = inner;
+    area.appendChild(card);
+  });
+
+  area.querySelectorAll('.opt').forEach(label=>{
+    label.addEventListener('click', ()=>{
+      const card = label.closest('.qcard');
+      card.querySelectorAll('.opt').forEach(o=>o.classList.remove('picked'));
+      label.classList.add('picked');
+    });
+  });
+
+  document.getElementById('submitBtn').disabled = false;
+  document.getElementById('score').classList.remove('show');
+}
+
+function grade(){
+  let correctCount = 0;
+  const cards = document.querySelectorAll('.qcard');
+  cards.forEach((card,i)=>{
+    const item = current[i];
+    const explainEl = card.querySelector('.explain');
+    if(item.type==='mc'){
+      const picked = card.querySelector('.opt.picked');
+      const pickedIdx = picked ? parseInt(picked.dataset.oi) : -1;
+      card.querySelectorAll('.opt').forEach(o=>{
+        const oi = parseInt(o.dataset.oi);
+        if(oi === item.answerIdx) o.classList.add('correct');
+        else if(oi === pickedIdx) o.classList.add('wrong');
+      });
+      if(pickedIdx === item.answerIdx) correctCount++;
+    } else {
+      const input = card.querySelector('.sa-input');
+      const val = input.value.trim().toLowerCase().replace(/\s+/g,' ');
+      const ok = val.length>0 && item.accept.some(a=>{
+        const t = a.toLowerCase();
+        if(val === t) return true;
+        if(t.length >= 2 && val.includes(t)) return true;
+        if(val.length >= 2 && t.includes(val)) return true;
+        return false;
+      });
+      input.classList.add(ok ? 'correct' : 'wrong');
+      input.disabled = true;
+      if(ok) correctCount++;
+    }
+    explainEl.innerHTML = `<b>해설.</b> ${item.explain}`;
+    explainEl.classList.add('show');
+  });
+
+  document.querySelectorAll('.opt').forEach(o=>o.style.pointerEvents='none');
+  document.getElementById('submitBtn').disabled = true;
+
+  const scoreEl = document.getElementById('score');
+  scoreEl.innerHTML = `${correctCount} / ${current.length} 문제 정답!<span>다시 풀고 싶으면 '새 문제 출제'를 눌러봐 — 보기 순서와 문제가 바뀌어.</span>`;
+  scoreEl.classList.add('show');
+}
+
+document.getElementById('submitBtn').addEventListener('click', grade);
+document.getElementById('retryBtn').addEventListener('click', buildQuiz);
+
+buildQuiz();
+</script>
+</body>
+</html>

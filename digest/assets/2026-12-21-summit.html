@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>안보 회담에 통상 청구서가 따라온 구조 — 한눈에 보기</title>
+<style>
+  :root{
+    --text:#2C2C2B; --text2:#7D7A75; --canvas:#FFFFFF; --soft:#F9F8F7; --surface2:#F0EFED;
+    --border:#E6E5E3; --blue:#2783DE; --blue-soft:#E5F2FC; --orange:#D5803B; --orange-soft:#FBEBDE;
+    --red:#E56458; --red-soft:#FCE9E7; --green:#46A171; --green-soft:#E8F1EC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Apple SD Gothic Neo",Roboto,sans-serif;color:var(--text);background:var(--canvas);line-height:1.5;font-size:16px}
+  .wrap{max-width:960px;margin:0 auto;padding:24px 24px 32px}
+  .eyebrow{font-size:13px;font-weight:600;color:var(--blue);letter-spacing:.04em;margin-bottom:6px}
+  h1{font-size:24px;line-height:1.3;margin-bottom:6px}
+  .sub{font-size:15px;color:var(--text2);margin-bottom:20px}
+  .section-title{font-size:17px;font-weight:700;margin:26px 0 12px}
+  .section-title:first-of-type{margin-top:0}
+
+  /* 숫자 비교 막대 */
+  .bars{border:1px solid var(--border);border-radius:12px;padding:18px 20px;background:var(--canvas)}
+  .bar-row{margin-bottom:14px}
+  .bar-row:last-of-type{margin-bottom:0}
+  .bar-label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:14px;margin-bottom:5px}
+  .bar-label b{font-size:15.5px;white-space:nowrap;flex:0 0 auto}
+  .bar-label .who{color:var(--text2);font-size:13px;text-align:right;flex:1 1 auto;min-width:0}
+  .bar-track{height:26px;background:var(--surface2);border-radius:6px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:6px;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;font-size:12.5px;font-weight:700;color:#fff}
+  .bar-fill.claim{width:100%;background:var(--red)}
+  .bar-fill.actual{width:90.8%;background:var(--blue)}
+  .bar-note{margin-top:12px;font-size:13px;color:var(--text2)}
+  .bar-note b{color:var(--text)}
+
+  /* 연계 구조 */
+  .link{border:1px solid var(--border);border-radius:12px;padding:18px 20px;background:var(--canvas)}
+  .link-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch}
+  .side{border-radius:10px;padding:14px 16px}
+  .side.kr{background:var(--blue-soft)}
+  .side.us{background:var(--orange-soft)}
+  .side .who{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;display:inline-block;margin-bottom:9px}
+  .side.kr .who{background:#CBE3F8;color:#1B6BB8}
+  .side.us .who{background:#F3D8BF;color:#9A5620}
+  .side ul{list-style:none}
+  .side li{font-size:14px;padding:5px 0 5px 14px;position:relative}
+  .side li::before{content:"•";position:absolute;left:0;font-weight:700}
+  .side.kr li::before{color:#1B6BB8}
+  .side.us li::before{color:#9A5620}
+  .side li small{display:block;font-size:12.5px;color:var(--text2);margin-top:1px}
+  .swap{align-self:center;text-align:center;font-size:13px;font-weight:700;color:var(--text2)}
+  .swap .ar{display:block;font-size:22px;color:#B9B6B1;line-height:1.1}
+  .paradox{margin-top:16px;background:var(--red-soft);border-radius:10px;padding:12px 16px;font-size:14px;color:#B23F34}
+  .paradox b{display:block;margin-bottom:2px;font-size:14.5px}
+
+  /* 전이 경로 */
+  .flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+  .step{flex:1 1 150px;min-width:140px;border-radius:10px;padding:12px;font-size:13.5px;font-weight:600;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:4px}
+  .step small{font-weight:500;font-size:12px;opacity:.85}
+  .step.s1{background:var(--orange-soft);color:#9A5620}
+  .step.s2,.step.s3{background:var(--orange-soft);color:#9A5620}
+  .step.s4{background:var(--red-soft);color:#B23F34}
+  .arrow{align-self:center;color:#B9B6B1;font-size:16px;font-weight:700}
+
+  /* 타임라인 */
+  .timeline{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
+  .t-item{flex:1 1 200px;border:1px solid var(--border);border-radius:10px;padding:12px 14px;background:var(--soft)}
+  .t-item .when{font-size:12.5px;font-weight:700;color:var(--blue);margin-bottom:2px}
+  .t-item .what{font-size:14px}
+  .t-item.next{background:var(--blue-soft);border-color:#CBE3F8}
+  .t-arrow{align-self:center;color:#B9B6B1;font-size:16px;font-weight:700}
+
+  .foot{margin-top:20px;font-size:12.5px;color:var(--text2)}
+  @media (max-width:640px){
+    .wrap{padding:16px 16px 24px}
+    h1{font-size:21px}
+    .link-grid{grid-template-columns:1fr}
+    .swap .ar{transform:rotate(90deg)}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">2026.12.21 데일리 뉴스 · 시각자료</div>
+  <h1>🇰🇷🇺🇸 안보 회담 자리에 통상 청구서가 같이 올라왔어</h1>
+  <div class="sub">마러라고 회담에서 오간 것 — 숫자는 얼마나 맞고, 무엇과 무엇이 맞바꿔졌고, 내 통장에 가까운 날짜는 언제인지</div>
+
+  <div class="section-title">① 무역적자 900억 달러, 맞는 숫자일까</div>
+  <div class="bars">
+    <div class="bar-row">
+      <div class="bar-label"><b>900억 달러</b><span class="who">트럼프 대통령이 회담에서 말한 액수</span></div>
+      <div class="bar-track"><div class="bar-fill claim">주장치</div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label"><b>817억 달러</b><span class="who">미 인구조사국 통계 · 2026년 1~10월 누적</span></div>
+      <div class="bar-track"><div class="bar-fill actual">실제 집계</div></div>
+    </div>
+    <div class="bar-note">둘 다 '틀린 숫자'는 아니야 — 900억은 <b>연간 추정</b>에 가깝고, 817억은 <b>10개월치 확정 집계</b>거든. 중요한 건, 협상에서 나오는 숫자는 사실 보고가 아니라 <b>청구서의 금액란</b>이라는 것. 크게 부르는 게 기본이라 받는 쪽은 늘 출처와 기간부터 확인해야 해.</div>
+  </div>
+
+  <div class="section-title">② '연계(linkage)' — 안보와 통상을 한 바구니에 담기</div>
+  <div class="link">
+    <div class="link-grid">
+      <div class="side kr">
+        <span class="who">🇰🇷 한국이 받아야 하는 것</span>
+        <ul>
+          <li>핵추진잠수함 건조 협상 재개<small>1년 넘게 멈춰 있던 현안</small></li>
+          <li>우라늄 농축 · 사용후핵연료 재처리<small>연료 확보용 별도 양자협정 추진</small></li>
+          <li>관세율 15% 유지<small>더 올릴 여지가 아직 남아 있음</small></li>
+        </ul>
+      </div>
+      <div class="swap"><span class="ar">⇄</span>맞바꿈</div>
+      <div class="side us">
+        <span class="who">🇺🇸 미국이 청구한 것</span>
+        <ul>
+          <li>무역적자 해소<small>구체적 합의 없이 후속 협의로</small></li>
+          <li>방위비 분담금 연 30억 달러 복원<small>주한미군 철수까지 거론</small></li>
+          <li>대미 투자 확대<small>조선(마스가) · 알래스카 LNG 등</small></li>
+        </ul>
+      </div>
+    </div>
+    <div class="paradox"><b>⚠️ 연계의 역설</b>핵잠 연료는 미국 동의 없이는 구할 수 없는 품목이야. 그래서 <b>우리가 꼭 받아야 하는 카드가 클수록, 상대는 거기에 값을 붙이기 쉬워져</b> — 안보에서 한 걸음 나아간 자리에 통상 청구서가 같이 따라오는 이유가 이거야. 이번 회담에 공동합의문이 없었던 것도 같은 맥락이고.</div>
+  </div>
+
+  <div class="section-title">③ 관세가 오르면 내 통장까지 오는 길</div>
+  <div class="flow">
+    <div class="step s1">관세율 인상<small>301조 조사 결과에 달림</small></div>
+    <div class="arrow">→</div>
+    <div class="step s2">수출기업 가격 경쟁력 하락<small>반도체 · 자동차 · 조선</small></div>
+    <div class="arrow">→</div>
+    <div class="step s3">실적 전망 하향 → 외국인 매도<small>주가 하락 · 환율 상승</small></div>
+    <div class="arrow">→</div>
+    <div class="step s4">채용 · 성과급 · 물가에 반영<small>내 월급과 장바구니</small></div>
+  </div>
+
+  <div class="section-title">④ 적어둘 날짜</div>
+  <div class="timeline">
+    <div class="t-item"><div class="when">12/18 (현지)</div><div class="what">마러라고 4차 한미 정상회담 — <b>공동합의문 없음</b></div></div>
+    <div class="t-arrow">→</div>
+    <div class="t-item next"><div class="when">내년 1월</div><div class="what"><b>USTR 301조 공청회</b> — 관세율 15% 유지 여부의 첫 관문</div></div>
+    <div class="t-arrow">→</div>
+    <div class="t-item"><div class="when">내년 초</div><div class="what">핵잠 <b>실무협상 재개</b> — 연료 확보용 양자협정 논의</div></div>
+  </div>
+
+  <div class="foot">※ 이해를 돕기 위한 개략도 · 2026.12.21 오늘의 딥다이브 내용 기반 · 무역적자 수치는 미 인구조사국 상품무역 통계(1~10월 누적) 기준</div>
+</div>
+</body>
+</html>
