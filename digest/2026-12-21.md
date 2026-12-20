@@ -38,6 +38,9 @@ date: 2026-12-21
 - **오늘** 12월 1~20일 수출입 실적, **내일** 11월 생산자물가지수가 발표돼.
 - 💰 생활 체크: 내년 **실손보험료가 평균 8~9%** 오를 전망이야. 1.5%(2024)→7.5%→7.8%→**8~9%**로 3년 연속 인상폭이 커지는 건데, 5년간 쌓인 적자가 **10조원**을 넘은 게 이유야.
 - **날짜만**: 오늘 조희대 대법원장 탄핵심판 답변서 제출 기한, **12/24** 윤석열 전 대통령 상고심 선고.
+- **독일에서 '극우 방화벽'이 전후 처음 깨졌어.** 8일 작센안할트 주의회가 AfD(극우) 지크문트를 주총리로 뽑았는데, 같은 시기 베를린은 거꾸로 강경 좌파가 1위 — 극우화라기보다 **양극화**에 가까워. 내년 4월 프랑스 대선·이탈리아 선거까지 겹쳐 유럽 전역이 주목 포인트야.
+
+▤ https://cdn.jsdelivr.net/gh/starE1007/newneek-daily@main/digest/assets/2026-12-21-europe-timeline.html 640
 
 ## 🔁 어제 복습
 "12/18 유럽이 테슬라 자율주행에 문을 연 건 기술을 올려서가 아니라, 이름을 '완전자율주행'에서 '보조 운전'으로 바꾸고 개입 조건을 조여서였어 — 규제가 진짜 걱정한 건 기술 부족이 아니라 운전자의 ______였거든."
@@ -46,7 +49,7 @@ date: 2026-12-21
   **과신**. 오늘 남길 건 — **안보와 통상은 따로 오지 않는다(연계). 내가 꼭 받아야 할 안보 카드가 클수록, 통상 청구서의 금액도 같이 커진다.**
 
 ## 🔗 참고
-- [핵잠 협상 재시동·무역적자 새 불씨](https://view.asiae.co.kr/article/2026121915525776638) · [새 합의 없는 한·미 정상회담](https://www.newspim.com/news/view/20261219000104) · [정상 신뢰는 확인, 실익은 안갯속](https://www.etoday.co.kr/news/view/2662999) · [무역적자 900억 달러 주장·실제 817억](https://www.newspim.com/news/view/20261219000137) · [트럼프 "방위비 30억 달러 복원"](https://m.sedaily.com/article/20128708) · [안보 회담에 통상 청구서](https://www.thebriefai.kr/news/articleView.html?idxno=14059) · [일본은행 1.5% 인상·31년 만 최고](https://www.fnnews.com/news/202612181246163837) · [31년 만 최고금리, 엔화 반등 신호탄 될까](https://www.dt.co.kr/article/12101434) · [코스피 5,150선·외국인 11거래일 매도](https://www.koreareport.co.kr/news/articleView.html?idxno=56179) · [23일 공공기관 지방이전 윤곽](https://www.news1.kr/politics/president/6392900) · [내년 경제정책·공공기관 이전 이번주 윤곽](https://www.hankyung.com/article/2026122012151) · [실손보험료 내년 8~9% 인상 전망](https://www.nongmin.com/article/20261220500029)
+- [핵잠 협상 재시동·무역적자 새 불씨](https://view.asiae.co.kr/article/2026121915525776638) · [새 합의 없는 한·미 정상회담](https://www.newspim.com/news/view/20261219000104) · [정상 신뢰는 확인, 실익은 안갯속](https://www.etoday.co.kr/news/view/2662999) · [무역적자 900억 달러 주장·실제 817억](https://www.newspim.com/news/view/20261219000137) · [트럼프 "방위비 30억 달러 복원"](https://m.sedaily.com/article/20128708) · [안보 회담에 통상 청구서](https://www.thebriefai.kr/news/articleView.html?idxno=14059) · [일본은행 1.5% 인상·31년 만 최고](https://www.fnnews.com/news/202612181246163837) · [31년 만 최고금리, 엔화 반등 신호탄 될까](https://www.dt.co.kr/article/12101434) · [코스피 5,150선·외국인 11거래일 매도](https://www.koreareport.co.kr/news/articleView.html?idxno=56179) · [23일 공공기관 지방이전 윤곽](https://www.news1.kr/politics/president/6392900) · [내년 경제정책·공공기관 이전 이번주 윤곽](https://www.hankyung.com/article/2026122012151) · [실손보험료 내년 8~9% 인상 전망](https://www.nongmin.com/article/20261220500029) · [독일 '극우 방화벽' 붕괴 종합](https://www.koreatimes.com/article/11634456) · [AfD 지크문트 주총리 선출](https://news.jkn.co.kr/post/1152500) · [연간 출입국자 사상 첫 1억 명](https://www.ajunews.com/view/20261209133113620)
 
 ▤ https://cdn.jsdelivr.net/gh/starE1007/newneek-daily@main/digest/assets/2026-12-21-quiz.html 2900
 
@@ -60,3 +63,6 @@ date: 2026-12-21
 
 **③ 날짜 체크**
 **12/23** 코리아그랜드세일 개막(~2/13, 53일) — 외국인 전용 혜택 중심이라 프로모션 노출은 이날 맞춰 올리면 돼. 같은 날 오전 10시 공공기관 지방이전 발표도 있어.
+
+**④ 연간 출입국자 사상 첫 1억 명 돌파 — 외국인 +20.7%**
+중국(685만)·일본(392만)·대만(226만)·미국(164만) 순, 지방공항(김해·제주 등)도 1,956만 명(+19.7%)으로 늘어 인천 쏠림이 조금씩 풀리는 중이야.
