@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>수출 절반이 반도체 — 역대 최대의 속사정</title>
+<style>
+  :root{
+    --text:#2C2C2B; --text2:#7D7A75; --canvas:#FFFFFF; --soft:#F9F8F7; --surface2:#F0EFED;
+    --border:#E6E5E3; --blue:#2783DE; --blue-soft:#E5F2FC; --orange:#D5803B; --orange-soft:#FBEBDE;
+    --red:#E56458; --red-soft:#FCE9E7; --green:#46A171; --green-soft:#E8F1EC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Apple SD Gothic Neo",Roboto,sans-serif;color:var(--text);background:var(--canvas);line-height:1.5;font-size:16px}
+  .wrap{max-width:960px;margin:0 auto;padding:24px 24px 32px}
+  .eyebrow{font-size:13px;font-weight:600;color:var(--blue);letter-spacing:.04em;margin-bottom:6px}
+  h1{font-size:24px;line-height:1.3;margin-bottom:6px}
+  .sub{font-size:15px;color:var(--text2);margin-bottom:20px}
+  .section-title{font-size:17px;font-weight:700;margin:26px 0 12px}
+  .section-title:first-of-type{margin-top:0}
+
+  /* 비교 막대 */
+  .cmp{border:1px solid var(--border);border-radius:12px;padding:18px 20px;background:var(--canvas)}
+  .yr{margin-bottom:18px}
+  .yr:last-child{margin-bottom:0}
+  .yr .ylab{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+  .yr .ylab b{font-size:14.5px}
+  .yr .ylab span{font-size:13px;color:var(--text2)}
+  .bar{display:flex;height:40px;border-radius:8px;overflow:hidden;background:var(--surface2)}
+  .seg{display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden}
+  .seg.semi{background:var(--red)}
+  .seg.rest{background:#A9B6C2}
+  .barnote{margin-top:14px;font-size:13px;color:var(--text2);background:var(--soft);border-radius:8px;padding:10px 12px}
+  .barnote b{color:var(--text)}
+
+  /* 성장률 비교 */
+  .gr{display:flex;gap:14px;align-items:flex-end;border:1px solid var(--border);border-radius:12px;padding:20px 20px 16px;background:var(--canvas)}
+  .grcol{flex:1 1 0;text-align:center}
+  .grbarwrap{height:150px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:8px}
+  .grbar{width:72px;border-radius:7px 7px 0 0;display:flex;align-items:flex-start;justify-content:center;padding-top:8px;font-size:14px;font-weight:700;color:#fff}
+  .grbar.all{height:150px;background:var(--blue)}
+  .grbar.ex{height:62px;background:var(--orange)}
+  .grcap{font-size:13.5px;font-weight:600}
+  .grcap small{display:block;font-weight:400;font-size:12.5px;color:var(--text2);margin-top:2px}
+  .grnote{margin-top:14px;font-size:13px;color:#B23F34;background:var(--red-soft);border-radius:8px;padding:10px 12px}
+
+  /* 메커니즘 */
+  .mech{border:1px solid var(--border);border-radius:12px;padding:18px 20px;background:var(--canvas)}
+  .mstep{display:flex;gap:14px;align-items:flex-start;position:relative;padding-bottom:18px}
+  .mstep.last{padding-bottom:0}
+  .mstep::before{content:"";position:absolute;left:15px;top:34px;bottom:2px;width:2px;background:var(--border)}
+  .mstep.last::before{display:none}
+  .mnum{flex:0 0 32px;width:32px;height:32px;border-radius:50%;background:var(--blue-soft);color:#1B6BB8;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+  .mstep.hot .mnum{background:var(--red-soft);color:#C6493E}
+  .mtxt{padding-top:4px;font-size:14.5px}
+  .mtxt b{font-size:15px}
+  .mtxt .mdesc{display:block;font-size:13.5px;color:var(--text2);margin-top:2px}
+  .paradox{margin-top:16px;background:var(--red-soft);border-radius:10px;padding:12px 16px;font-size:14px;color:#B23F34}
+  .paradox b{display:block;margin-bottom:2px;font-size:14.5px}
+  .paradox strong{font-weight:700}
+
+  .legend{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-top:12px;font-size:13px;color:var(--text2)}
+  .legend .item{display:flex;align-items:center;gap:7px}
+  .dot{width:13px;height:13px;border-radius:3px;display:inline-block}
+  .dot.semi{background:var(--red)}
+  .dot.rest{background:#A9B6C2}
+
+  .foot{margin-top:20px;font-size:12.5px;color:var(--text2)}
+  @media (max-width:640px){
+    .wrap{padding:16px 16px 24px}
+    h1{font-size:21px}
+    .grbar{width:56px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">2026.12.22 데일리 뉴스 · 시각자료</div>
+  <h1>📦 수출은 역대 최대, 그런데 절반이 반도체 하나</h1>
+  <div class="sub">숫자가 1년 만에 두 배 가까이 뛴 게 '물량'이 아니라 '값' 때문인 이유, 그리고 그게 내 체감 경기와 어긋나는 이유</div>
+
+  <div class="section-title">1년 사이 무슨 일이 있었나 — 12월 1~20일 수출</div>
+  <div class="cmp">
+    <div class="yr">
+      <div class="ylab"><b>2025년</b><span>총 430억 달러</span></div>
+      <div class="bar">
+        <div class="seg semi" style="width:27.1%">반도체 약 117억 · 27.1%</div>
+        <div class="seg rest" style="width:72.9%">그 밖의 모든 수출 약 313억</div>
+      </div>
+    </div>
+    <div class="yr">
+      <div class="ylab"><b>2026년 (올해)</b><span>총 789억 달러 · 역대 최대</span></div>
+      <div class="bar">
+        <div class="seg semi" style="width:49.8%">반도체 393억 · 49.8%</div>
+        <div class="seg rest" style="width:50.2%">그 밖의 모든 수출 396억</div>
+      </div>
+    </div>
+    <div class="legend">
+      <span class="item"><span class="dot semi"></span> 반도체</span>
+      <span class="item"><span class="dot rest"></span> 나머지 전 품목 합계</span>
+    </div>
+    <div class="barnote">
+      총액은 <b>+83.5%</b>, 반도체만 보면 <b>+237.3%</b>. 반대로 <b>나머지 전 품목을 다 합쳐도 313억 → 396억</b> 수준이야.
+      조업일수는 오히려 <b>하루 적었는데</b> 일평균 수출은 <b>+95.4%</b> — 배를 더 많이 띄운 게 아니라 <b>같은 칩이 훨씬 비싸게</b> 팔렸다는 뜻.
+    </div>
+  </div>
+
+  <div class="section-title">그래서 성장률은 좋은데… 반도체를 빼보면</div>
+  <div class="gr">
+    <div class="grcol">
+      <div class="grbarwrap"><div class="grbar all">3.9%</div></div>
+      <div class="grcap">내년 성장률 전망<small>반도체 포함 · 전체</small></div>
+    </div>
+    <div class="grcol">
+      <div class="grbarwrap"><div class="grbar ex">1.6%</div></div>
+      <div class="grcap">반도체 빼면<small>컴퓨터·전자·광학기기 제조업 제외</small></div>
+    </div>
+  </div>
+  <div class="grnote">
+    올 상반기에도 반도체 관련 업종은 <b>+21.8%</b>, 나머지 제조업은 <b>−0.2%</b>였어. 한쪽만 위로 가고 다른 쪽은 제자리인 <b>K자형</b> 구조야. (한국경제연구원 2027년 경제전망, 12/7)
+  </div>
+
+  <div class="section-title">'값으로 부푼 성장'이 내게 닿는 경로</div>
+  <div class="mech">
+    <div class="mstep">
+      <div class="mnum">1</div>
+      <div class="mtxt"><b>AI 서버용 메모리 품귀 → 반도체 가격 급등</b><span class="mdesc">물량보다 단가가 먼저 뛴다 (HBM·D램)</span></div>
+    </div>
+    <div class="mstep">
+      <div class="mnum">2</div>
+      <div class="mtxt"><b>수출액·무역흑자·성장률 지표가 한꺼번에 좋아짐</b><span class="mdesc">12월 1~20일 무역수지 288억 달러 흑자</span></div>
+    </div>
+    <div class="mstep">
+      <div class="mnum">3</div>
+      <div class="mtxt"><b>그런데 반도체는 사람을 적게 쓰고 공장은 이미 있어</b><span class="mdesc">설비는 돌리던 걸 돌리고, 늘어난 건 대부분 '마진'</span></div>
+    </div>
+    <div class="mstep">
+      <div class="mnum">4</div>
+      <div class="mtxt"><b>고용·내수로 내려오는 통로가 좁음</b><span class="mdesc">성장률 3.9%인데 취업자 증가 전망은 12만 → 15만 명</span></div>
+    </div>
+    <div class="mstep hot last">
+      <div class="mnum">5</div>
+      <div class="mtxt"><b>반대로 값이 꺾이면 지표부터 빠르게 꺼짐</b><span class="mdesc">물량이 아니라 가격이 올린 숫자라, 되돌림도 가격을 따라감</span></div>
+    </div>
+    <div class="paradox"><b>⚠️ 그래서 봐야 할 건</b>'역대 최대'라는 머리기사가 아니라 <strong>무엇이 그 숫자를 올렸나</strong>, 그리고 <strong>나머지 절반이 같이 움직이기 시작했나</strong>야. 어제 현대차가 15% 오른 게 그래서 눈에 띈 거고 — 다만 그건 실적이 아니라 아직 '기대'에 가까워.</div>
+  </div>
+
+  <div class="foot">※ 이해를 돕기 위한 개략도 · 관세청 12월 1~20일 수출입 잠정치(12/21 발표)와 한국경제연구원 2027년 전망 기반 · 2025년 반도체 금액은 증가율·비중으로 역산한 근사값</div>
+</div>
+</body>
+</html>

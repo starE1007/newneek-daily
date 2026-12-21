@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026.12.22 오늘의 뉴스 퀴즈</title>
+<style>
+  :root{
+    --text:#2C2C2B; --text2:#7D7A75; --canvas:#FFFFFF; --soft:#F9F8F7; --surface2:#F0EFED;
+    --border:#E6E5E3; --blue:#2783DE; --blue-soft:#E5F2FC; --orange:#D5803B; --orange-soft:#FBEBDE;
+    --red:#E56458; --red-soft:#FCE9E7; --green:#46A171; --green-soft:#E8F1EC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Apple SD Gothic Neo",Roboto,sans-serif;color:var(--text);background:var(--canvas);line-height:1.5;font-size:16px}
+  .wrap{max-width:720px;margin:0 auto;padding:22px 20px 32px}
+  .eyebrow{font-size:13px;font-weight:600;color:var(--blue);letter-spacing:.04em;margin-bottom:6px}
+  h1{font-size:21px;line-height:1.3;margin-bottom:4px}
+  .sub{font-size:14px;color:var(--text2);margin-bottom:18px}
+
+  .qcard{border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--soft);margin-bottom:14px}
+  .qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .qnum{font-size:12.5px;font-weight:700;color:var(--blue);background:var(--blue-soft);padding:2px 9px;border-radius:99px}
+  .qtype{font-size:12px;color:var(--text2)}
+  .qtext{font-size:15px;font-weight:600;margin-bottom:12px}
+
+  .opt{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:9px;padding:10px 12px;margin-bottom:8px;background:var(--canvas);cursor:pointer;font-size:14px;transition:border-color .15s,background .15s}
+  .opt:hover{border-color:var(--blue)}
+  .opt input{accent-color:var(--blue)}
+  .opt.picked{border-color:var(--blue);background:var(--blue-soft)}
+  .opt.correct{border-color:var(--green);background:var(--green-soft)}
+  .opt.wrong{border-color:var(--red);background:var(--red-soft)}
+
+  .sa-input{width:100%;border:1px solid var(--border);border-radius:9px;padding:10px 12px;font-size:14px;font-family:inherit}
+  .sa-input:focus{outline:none;border-color:var(--blue)}
+  .sa-input.correct{border-color:var(--green);background:var(--green-soft)}
+  .sa-input.wrong{border-color:var(--red);background:var(--red-soft)}
+
+  .explain{display:none;margin-top:10px;font-size:13.5px;color:var(--text2);background:var(--surface2);border-radius:8px;padding:10px 12px}
+  .explain.show{display:block}
+  .explain b{color:var(--text)}
+
+  .btnrow{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+  button{font-family:inherit;font-size:14.5px;font-weight:700;border-radius:99px;padding:11px 20px;border:none;cursor:pointer}
+  #submitBtn{background:var(--blue);color:#fff}
+  #submitBtn:disabled{background:#B9D4EC;cursor:default}
+  #retryBtn{background:var(--surface2);color:var(--text)}
+
+  .score{display:none;margin-top:16px;border-radius:12px;padding:16px 18px;background:var(--blue-soft);font-size:15px;font-weight:700;color:#1B6BB8}
+  .score.show{display:block}
+  .score span{font-weight:400;font-size:13px;color:var(--text2);display:block;margin-top:4px}
+
+  @media (max-width:640px){
+    .wrap{padding:16px 14px 24px}
+    h1{font-size:19px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">2026.12.22 데일리 뉴스 · 퀴즈</div>
+  <h1>🧠 오늘의 뉴스 퀴즈</h1>
+  <div class="sub">암기 말고 이해! 객관식 4문제 + 주관식 1문제. 제출하면 바로 채점 · 해설이 떠.</div>
+
+  <div id="quizArea"></div>
+
+  <div class="btnrow">
+    <button id="submitBtn">제출하고 채점하기</button>
+    <button id="retryBtn">🔄 새 문제 출제</button>
+  </div>
+  <div class="score" id="score"></div>
+</div>
+<script>
+
+
+const MC_BANK = [
+
+  { id:'price-vs-volume', variants:[
+    { q:'12월 1~20일 수출이 1년 만에 83.5% 늘었는데, 같은 기간 조업일수는 오히려 하루 적었고 일평균 수출은 95.4% 늘었어. 이 조합이 가리키는 바로 가장 정확한 것은?',
+      opts:['배를 두 배 가까이 더 띄워 물량을 밀어낸 결과다',
+            '수출 증가가 물량 확대보다는 반도체 단가 상승에서 나왔다는 뜻이다',
+            '연말을 앞두고 밀어내기 수출이 집중된 결과다',
+            '조업일수 집계 기준이 작년과 달라졌다는 뜻이다'],
+      answer:1,
+      explain:'정답은 두 번째. 일하는 날이 <b>줄었는데</b> 일평균 금액이 두 배 가까이 뛰었다는 건, 같은 양을 훨씬 비싸게 팔았다는 신호야. 수출액 = 물량 × 단가인데 이번엔 <b>단가</b>가 주인공이었어.' },
+    { q:'"수출액이 역대 최대"라는 머리기사를 읽을 때, 그 숫자가 얼마나 튼튼한지 가늠하려면 가장 먼저 확인해야 할 것은?',
+      opts:['발표한 곳이 민간 기관인지 정부 기관인지',
+            '수출액이 원화와 달러 중 무엇으로 집계됐는지',
+            '그날 코스피와 환율이 어느 방향으로 움직였는지',
+            '작년 같은 기간의 금액이 얼마였는지, 그리고 늘어난 게 물량인지 단가인지'],
+      answer:3,
+      explain:'정답은 네 번째. 증가율은 <b>비교 대상(작년)</b>에 따라 달라지고, 같은 금액이라도 <b>물량</b>이 올린 것과 <b>값</b>이 올린 것은 지속성이 달라. 값이 올린 숫자는 값이 꺾이면 같이 꺼져.' },
+  ]},
+
+  { id:'ex-semi-growth', variants:[
+    { q:'내년 성장률 전망이 3.9%인데 "반도체를 빼면 1.6%"라는 계산이 말해주는 것으로 가장 알맞은 것은?',
+      opts:['반도체 호황이 나머지 산업의 인력·자금을 빨아들여 성장을 끌어내리고 있다는 뜻',
+            '경제 전체가 대체로 고르게 3.9%씩 성장하고 있다는 뜻',
+            '전체 성장률의 상당 부분을 한 업종이 떠받치고 있어, 평균값이 나머지 산업의 실제 체감을 가린다는 뜻',
+            '반도체를 제외하면 한국 경제가 역성장한다는 뜻'],
+      answer:2,
+      explain:'정답은 세 번째. 평균은 <b>쏠림을 가려</b>. 한 업종이 유난히 크게 성장하면 전체 평균이 올라가지만, 그 업종 밖에 있는 사람의 체감은 1.6% 쪽에 가까워. (참고로 1.6%도 역성장은 아니야.)' },
+    { q:'올 상반기에 반도체 관련 업종은 +21.8%, 나머지 제조업은 −0.2%였어. 이런 모양을 \'K자형\'이라고 부르는 이유로 가장 알맞은 것은?',
+      opts:['경기 회복 속도를 V·U·L처럼 알파벳 모양으로 분류할 때 그중 네 번째 유형이라서',
+            '알파벳 K처럼 한 갈래는 위로, 다른 갈래는 아래·옆으로 갈라져 격차가 벌어지는 모양이라서',
+            '한국(Korea)의 머리글자를 딴 한국 경제 특유의 경기 유형이라서',
+            '성장을 이끄는 핵심 산업(Key industry)의 머리글자에서 온 말이라서'],
+      answer:1,
+      explain:'정답은 두 번째. 같은 호황·같은 충격을 만나도 어떤 부문은 위로, 어떤 부문은 아래로 갈라지는 걸 K의 두 획에 빗댄 표현이야. 핵심은 평균이 아니라 <b>격차</b>.' },
+  ]},
+
+  { id:'employment-channel', variants:[
+    { q:'수출이 역대 최대인데 성장률 3.9% 전망에도 취업자 증가 전망은 12만 → 15만 명에 그쳐. 그 이유를 가장 잘 설명한 것은?',
+      opts:['수출 증가분이 대부분 해외 현지법인 실적으로 잡혀 국내 고용과 분리되기 때문',
+            '반도체는 설비 중심 산업이라 생산이 늘어도 사람을 크게 더 쓰지 않고, 공장도 이미 지어져 있어 고용으로 번지는 통로가 좁기 때문',
+            '수출 통계와 고용 통계는 집계 기관이 달라 서로 연동되지 않기 때문',
+            '제조업에서 늘어난 일자리가 통계상 서비스업으로 분류되기 때문'],
+      answer:1,
+      explain:'정답은 두 번째. 늘어난 게 <b>물량이 아니라 마진</b>이고, 반도체는 원래 노동집약적이지 않아. 그래서 수출 신기록이 채용·월급으로 내려오는 길이 좁은 거야.' },
+    { q:'"수출 지표는 좋은데 체감 경기는 왜 다를까"를 따질 때 가장 핵심적인 질문은?',
+      opts:['수출 실적 발표가 월초에 나왔는지 월말에 나왔는지',
+            '수출 대금이 달러로 들어왔는지 원화로 들어왔는지',
+            '그 수출을 올린 업종이 사람을 많이 쓰고 내수와 얼마나 연결돼 있는가',
+            '수출이 늘어난 지역이 아시아인지 미주인지'],
+      answer:2,
+      explain:'정답은 세 번째. 같은 1억 달러라도 고용을 많이 만드는 업종에서 나온 돈과, 설비 몇 대가 만들어낸 돈은 <b>내 생활에 닿는 경로의 굵기</b>가 달라.' },
+  ]},
+
+  { id:'ecb-supply-shock', variants:[
+    { q:'ECB가 12/17 예금금리를 2.75%로 올린 배경은 경기 과열이 아니라 에너지값이었어. 공급 충격(기름값)에서 온 물가에 금리를 올리는 게 까다로운 이유는?',
+      opts:['금리 인상이 산유국의 공급 결정에 직접 영향을 주기 때문',
+            '금리는 수요를 눌러 물가를 잡는 도구인데, 물가의 원인이 공급 쪽이라 원인은 그대로 둔 채 경기만 더 식힐 위험이 있기 때문',
+            '에너지 가격은 변동이 심해 물가 통계에서 따로 떼어 집계하기 때문',
+            '유로존은 에너지 수입 비중이 낮아 금리 정책과 연결이 약하기 때문'],
+      answer:1,
+      explain:'정답은 두 번째. 금리는 <b>수요</b>를 조절하는 수단이야. 원인이 공급(기름값)이면 금리를 올려도 그 원인은 안 사라지고 경기만 눌릴 수 있어 — 그래서 ECB 안에서도 신중론이 나오는 거야.' },
+    { q:'ECB가 물가 목표(2%) 복귀 시점을 2029년으로 미뤄 잡았다는 건 어떤 의미로 읽는 게 가장 적절해?',
+      opts:['2029년까지의 금리 경로를 미리 확정해 공표한 것',
+            '물가 목표 자체를 2%에서 더 높은 수치로 바꿨다는 것',
+            '물가가 그때까지 높다가 2029년에 한 번에 떨어진다고 본다는 것',
+            '이번 물가 상승을 금방 지나갈 일시적 현상이 아니라 몇 해에 걸쳐 풀어야 할 문제로 본다는 것'],
+      answer:3,
+      explain:'정답은 네 번째. 중앙은행이 목표 복귀 시점을 미루는 건 <b>이 물가가 끈적하다</b>고 판단했다는 신호야. 그만큼 긴축이 길어질 수 있다는 뜻이기도 해.' },
+  ]},
+
+  { id:'who-holds-index', variants:[
+    { q:'어제 코스피는 2.72% 올랐지만 외국인은 12거래일 연속 순매도(−4,210억)였고 기관이 1.3조를 샀어. 이런 장세를 조심해서 봐야 하는 이유로 가장 알맞은 것은?',
+      opts:['기관 매수는 대체로 단기 차익이 목적이라 며칠 안에 되팔리기 때문',
+            '외국인 보유 비중이 줄면 그만큼 지수가 하향 조정되기 때문',
+            '지수를 떠받치는 주체가 한쪽에 쏠려 있으면, 그 주체의 매수가 멈추는 순간 지지대가 사라져 되돌림이 빨라질 수 있기 때문',
+            '기관 자금은 연말에 집중되는 계절성이 있어 연초에는 반드시 반대로 움직이기 때문'],
+      answer:2,
+      explain:'정답은 세 번째. 오른 것 자체보다 <b>누가 사서 올렸나</b>가 중요해. 매수 주체가 하나뿐이면 그 손이 멈출 때 받쳐줄 사람이 없어.' },
+    { q:'어제 지수를 끌어올린 주인공이 반도체가 아니라 현대차(+15%)였다는 점이 눈에 띄는 이유는?',
+      opts:['자동차 수출액이 이번 집계에서 반도체 수출액을 넘어섰기 때문에',
+            '현대차가 메모리 반도체 생산에 직접 뛰어들기로 했기 때문에',
+            '외국인이 파는 물량을 기관이 받아주는 구조가 이번에 처음 나타났기 때문에',
+            '그동안 반도체에만 쏠려 있던 돈이 \'나머지 절반\'으로 번질 가능성을 보여준 신호라서'],
+      answer:3,
+      explain:'정답은 네 번째. 다만 상승 이유가 실적이 아니라 <b>CES 로봇 전략·미국의 중국차 금지법</b> 같은 기대 요인이라, 아직 \'확인된 반등\'이 아니라 \'기대\'에 가깝다는 점도 같이 봐야 해.' },
+  ]},
+
+  { id:'mom-vs-yoy', variants:[
+    { q:'11월 생산자물가는 전월 대비 −0.4%인데 전년 동월 대비로는 +6.6%야. 이 두 숫자가 동시에 성립하는 이유로 가장 알맞은 것은?',
+      opts:['전월 대비와 전년 동월 대비가 서로 다른 품목 묶음을 조사하기 때문',
+            '한 달 사이에는 조금 내렸지만 1년 전과 비교하면 여전히 훨씬 높은 수준이기 때문',
+            '전년 동월 대비 수치에는 환율 변동이 따로 더해지기 때문',
+            '둘 중 하나는 잠정치라 확정 과정에서 부호가 바뀔 예정이기 때문'],
+      answer:1,
+      explain:'정답은 두 번째. <b>올라간 계단에서 한 칸 내려온 것</b>과 같아 — 변화 방향(전월비)은 아래지만, 서 있는 높이(전년비)는 아직 높아. 그래서 "물가가 내렸다"와 "여전히 비싸다"가 같이 참일 수 있어.' },
+    { q:'생산자물가(PPI)를 소비자물가보다 먼저 챙겨 보는 이유로 가장 알맞은 것은?',
+      opts:['조사 품목 수가 더 많아 소비자물가보다 정밀하기 때문',
+            '세금이 빠진 가격이라 물가의 순수한 움직임을 보여주기 때문',
+            '기업이 물건을 만들어 넘길 때의 가격이라, 시차를 두고 소비자가 사는 가격으로 번져갈 수 있기 때문',
+            '한국은행이 기준금리를 정할 때 가장 앞세우는 지표이기 때문'],
+      answer:2,
+      explain:'정답은 세 번째. PPI는 <b>공장 문 앞의 가격</b>이라 소비자물가의 선행 지표로 쓰여. 다만 모든 변동이 그대로 소비자가로 넘어오는 건 아니야.' },
+  ]},
+
+];
+
+const SA_BANK = [
+
+  { q:'12월 1~20일 수출에서 반도체가 차지한 비중은 몇 %야? (숫자만, 소수점 첫째 자리까지)',
+    accept:['49.8','49.8%'],
+    explain:'정답은 <b>49.8%</b>. 1년 전 27.1%에서 22.7%포인트 뛰어 절반에 육박했어.' },
+  { q:'성장률 평균이 좋아 보여도 업종별로 한쪽은 위로, 다른 쪽은 아래·옆으로 갈라지는 모양을 알파벳 한 글자를 써서 뭐라고 해? (OO자형)',
+    accept:['K','k','K자형','케이','K자'],
+    explain:'정답은 <b>K자형</b>. 반도체 관련 +21.8%, 나머지 제조업 −0.2%처럼 두 갈래로 갈라지는 구조를 가리켜.' },
+  { q:'수출액은 \'물량 × 단가\'로 쪼갤 수 있어. 이번 수출 신기록을 주로 끌어올린 쪽은 물량과 단가 중 어느 쪽이야?',
+    accept:['단가','가격','값'],
+    explain:'정답은 <b>단가(가격)</b>. 조업일수가 하루 적었는데도 일평균 수출이 95.4% 늘었다는 게 그 근거야.' },
+  { q:'ECB가 12/17 0.25%포인트 올린 예금금리는 연 몇 %야? (숫자만)',
+    accept:['2.75','2.75%'],
+    explain:'정답은 <b>2.75%</b>. 올해 세 번째 인상이고, 12월 23일부터 적용돼.' },
+  { q:'ECB가 물가 목표인 2%에 도달할 것으로 새로 제시한 연도는? (숫자만)',
+    accept:['2029','2029년'],
+    explain:'정답은 <b>2029년</b>. 복귀 시점을 미뤘다는 건 이번 물가를 \'끈적한\' 문제로 본다는 신호야.' },
+  { q:'내년 성장률 전망 3.9%에서 반도체가 든 제조업을 빼면 몇 %로 내려가? (숫자만)',
+    accept:['1.6','1.6%'],
+    explain:'정답은 <b>1.6%</b>. 한국경제연구원이 12/7 내놓은 2027년 전망의 계산이야.' },
+  { q:'어제 코스피에서 외국인이 순매도를 이어간 가운데 1.3조원을 순매수하며 지수를 떠받친 투자 주체는?',
+    accept:['기관','기관투자자','기관 투자자'],
+    explain:'정답은 <b>기관</b>. 외국인은 12거래일 연속 순매도였고, 매수 주체가 한쪽에 쏠린 장은 되돌림이 빠를 수 있어.' },
+  { q:'금리는 원래 \'수요\'를 눌러 물가를 잡는 도구야. 그런데 이번 ECB 인상처럼 물가의 원인이 기름값일 때, 이런 종류의 물가 상승을 가리켜 OO 충격이라고 해. OO에 들어갈 두 글자는?',
+    accept:['공급','공급충격','supply'],
+    explain:'정답은 <b>공급</b> 충격. 원인이 공급 쪽이면 금리를 올려도 원인은 그대로라, 경기만 더 식힐 위험이 있어.' },
+];
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+let current = [];
+
+function buildQuiz(){
+  current = [];
+  const pickedConcepts = shuffle(MC_BANK).slice(0,4);
+  pickedConcepts.forEach(c=>{
+    const variant = c.variants[Math.floor(Math.random()*c.variants.length)];
+    const optOrder = shuffle(variant.opts.map((text,idx)=>({text,idx})));
+    current.push({
+      type:'mc',
+      q: variant.q,
+      opts: optOrder.map(o=>o.text),
+      answerIdx: optOrder.findIndex(o=>o.idx===variant.answer),
+      explain: variant.explain,
+    });
+  });
+  const sa = SA_BANK[Math.floor(Math.random()*SA_BANK.length)];
+  current.push({ type:'sa', q: sa.q, accept: sa.accept, explain: sa.explain });
+
+  render();
+}
+
+function render(){
+  const area = document.getElementById('quizArea');
+  area.innerHTML = '';
+  current.forEach((item,i)=>{
+    const card = document.createElement('div');
+    card.className = 'qcard';
+    card.dataset.idx = i;
+    let inner = `<div class="qhead"><span class="qnum">Q${i+1}</span><span class="qtype">${item.type==='mc' ? '객관식' : '주관식 · 단답형'}</span></div>`;
+    inner += `<div class="qtext">${item.q}</div>`;
+    if(item.type==='mc'){
+      item.opts.forEach((opt,oi)=>{
+        inner += `<label class="opt" data-oi="${oi}"><input type="radio" name="q${i}" value="${oi}">${opt}</label>`;
+      });
+    } else {
+      inner += `<input type="text" class="sa-input" placeholder="답을 입력해줘">`;
+    }
+    inner += `<div class="explain"></div>`;
+    card.innerHTML = inner;
+    area.appendChild(card);
+  });
+
+  area.querySelectorAll('.opt').forEach(label=>{
+    label.addEventListener('click', ()=>{
+      const card = label.closest('.qcard');
+      card.querySelectorAll('.opt').forEach(o=>o.classList.remove('picked'));
+      label.classList.add('picked');
+    });
+  });
+
+  document.getElementById('submitBtn').disabled = false;
+  document.getElementById('score').classList.remove('show');
+}
+
+function grade(){
+  let correctCount = 0;
+  const cards = document.querySelectorAll('.qcard');
+  cards.forEach((card,i)=>{
+    const item = current[i];
+    const explainEl = card.querySelector('.explain');
+    if(item.type==='mc'){
+      const picked = card.querySelector('.opt.picked');
+      const pickedIdx = picked ? parseInt(picked.dataset.oi) : -1;
+      card.querySelectorAll('.opt').forEach(o=>{
+        const oi = parseInt(o.dataset.oi);
+        if(oi === item.answerIdx) o.classList.add('correct');
+        else if(oi === pickedIdx) o.classList.add('wrong');
+      });
+      if(pickedIdx === item.answerIdx) correctCount++;
+    } else {
+      const input = card.querySelector('.sa-input');
+      const val = input.value.trim().toLowerCase().replace(/\s+/g,' ');
+      const ok = val.length>0 && item.accept.some(a=>{
+        const t = a.toLowerCase();
+        if(val === t) return true;
+        if(t.length >= 2 && val.includes(t)) return true;
+        if(val.length >= 2 && t.includes(val)) return true;
+        return false;
+      });
+      input.classList.add(ok ? 'correct' : 'wrong');
+      input.disabled = true;
+      if(ok) correctCount++;
+    }
+    explainEl.innerHTML = `<b>해설.</b> ${item.explain}`;
+    explainEl.classList.add('show');
+  });
+
+  document.querySelectorAll('.opt').forEach(o=>o.style.pointerEvents='none');
+  document.getElementById('submitBtn').disabled = true;
+
+  const scoreEl = document.getElementById('score');
+  scoreEl.innerHTML = `${correctCount} / ${current.length} 문제 정답!<span>다시 풀고 싶으면 '새 문제 출제'를 눌러봐 — 보기 순서와 문제가 바뀌어.</span>`;
+  scoreEl.classList.add('show');
+}
+
+document.getElementById('submitBtn').addEventListener('click', grade);
+document.getElementById('retryBtn').addEventListener('click', buildQuiz);
+
+buildQuiz();
+</script>
