@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>미국 반도체 '매치법'이 한국에 닿는 길</title>
+<style>
+  :root{
+    --text:#2C2C2B; --text2:#7D7A75; --canvas:#FFFFFF; --soft:#F9F8F7; --surface2:#F0EFED;
+    --border:#E6E5E3; --blue:#2783DE; --blue-soft:#E5F2FC; --orange:#D5803B; --orange-soft:#FBEBDE;
+    --red:#E56458; --red-soft:#FCE9E7; --green:#46A171; --green-soft:#E8F1EC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Apple SD Gothic Neo",Roboto,sans-serif;color:var(--text);background:var(--canvas);line-height:1.5;font-size:16px}
+  .wrap{max-width:960px;margin:0 auto;padding:24px 24px 32px}
+  .eyebrow{font-size:13px;font-weight:600;color:var(--blue);letter-spacing:.04em;margin-bottom:6px}
+  h1{font-size:24px;line-height:1.3;margin-bottom:6px}
+  .sub{font-size:15px;color:var(--text2);margin-bottom:20px}
+  .section-title{font-size:17px;font-weight:700;margin:26px 0 12px}
+  .section-title:first-of-type{margin-top:0}
+
+  /* 무엇이 바뀌었나 - 전/후 */
+  .tax-row{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap}
+  .tax-box{flex:1 1 200px;border:1px solid var(--border);border-radius:10px;padding:12px 14px;background:var(--soft)}
+  .tax-box > b{display:block;font-size:14.5px;margin-bottom:2px}
+  .tax-box span b{color:var(--text)}
+  .tax-box span{font-size:13px;color:var(--text2)}
+  .tax-op{align-self:center;font-size:20px;font-weight:700;color:#B9B6B1}
+  .tax-box.result{background:var(--red-soft);border-color:#F3CFCA}
+  .tax-box.result span{color:#B23F34}
+  .tax-note{margin-top:10px;font-size:13px;color:var(--text2)}
+
+  /* 메커니즘 */
+  .mech{border:1px solid var(--border);border-radius:12px;padding:18px 20px;background:var(--canvas)}
+  .mstep{display:flex;gap:14px;align-items:flex-start;position:relative;padding-bottom:18px}
+  .mstep:last-of-type{padding-bottom:0}
+  .mstep::before{content:"";position:absolute;left:15px;top:34px;bottom:2px;width:2px;background:var(--border)}
+  .mstep:last-of-type::before{display:none}
+  .mnum{flex:0 0 32px;width:32px;height:32px;border-radius:50%;background:var(--blue-soft);color:#1B6BB8;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+  .mstep.hot .mnum{background:var(--red-soft);color:#C6493E}
+  .mtxt{padding-top:4px;font-size:14.5px}
+  .mtxt b{font-size:15px}
+  .mtxt .mdesc{display:block;font-size:13.5px;color:var(--text2);margin-top:2px}
+  .paradox{margin-top:16px;background:var(--blue-soft);border-radius:10px;padding:12px 16px;font-size:14px;color:#1B6BB8}
+  .paradox b{display:block;margin-bottom:2px;font-size:14.5px}
+
+  /* 예외 vs 직격 */
+  .vs-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .vs{border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--soft)}
+  .vs .badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;margin-bottom:8px}
+  .badge.safe{background:var(--green-soft);color:#2F7A52}
+  .badge.hit{background:var(--red-soft);color:#C6493E}
+  .vs h3{font-size:15.5px;margin-bottom:6px}
+  .vs p{font-size:13.5px;color:var(--text2)}
+  .vs p b{color:var(--text)}
+  .vs p + p{margin-top:8px}
+
+  /* 일정 */
+  .timeline{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
+  .t-item{flex:1 1 180px;border:1px solid var(--border);border-radius:10px;padding:12px 14px;background:var(--soft)}
+  .t-item .when{font-size:12.5px;font-weight:700;color:var(--blue);margin-bottom:2px}
+  .t-item .what{font-size:14px}
+  .t-item.next{background:var(--red-soft);border-color:#F3CFCA}
+  .t-item.next .when{color:#C6493E}
+  .t-arrow{align-self:center;color:#B9B6B1;font-size:16px;font-weight:700}
+
+  .foot{margin-top:20px;font-size:12.5px;color:var(--text2)}
+  @media (max-width:640px){
+    .wrap{padding:16px 16px 24px}
+    .vs-grid{grid-template-columns:1fr}
+    h1{font-size:21px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">2026.12.23 데일리 뉴스 · 시각자료</div>
+  <h1>🔌 미국이 통과시킨 반도체법, 왜 한국 주가가 빠졌을까</h1>
+  <div class="sub">겨눈 건 중국인데 청구서는 한국에도 온다 — '칩'이 아니라 '장비'를 막는다는 게 무슨 뜻인지 한 장으로 보기</div>
+
+  <div class="section-title">무엇이 달라졌나 — 규제의 과녁이 옮겨갔어</div>
+  <div class="tax-row">
+    <div class="tax-box"><b>예전 제재</b><span>중국에 <b>첨단 칩</b>을 팔지 마라 — 완제품 수출 차단</span></div>
+    <div class="tax-op">→</div>
+    <div class="tax-box"><b>이번 법 (통칭 '매치법')</b><span>중국에 <b>반도체 장비</b>를 팔지 마라 — 칩을 만드는 기계로 과녁 이동</span></div>
+    <div class="tax-op">+</div>
+    <div class="tax-box result"><b>여기가 진짜 변화</b><span>이미 들어가 있는 장비의 <b>유지·보수에도 허가</b> 필요</span></div>
+  </div>
+  <div class="tax-note">반도체 장비는 사놓고 끝나는 물건이 아니라 엔지니어가 계속 붙어 손봐야 돌아가는 기계야. 그래서 '수리를 막는다'는 건 공장을 당장 세우는 게 아니라 <b>서서히 멈춰 세우는</b> 방식이야.</div>
+
+  <div class="section-title">미국 법이 한국 기업에 닿는 경로</div>
+  <div class="mech">
+    <div class="mstep">
+      <div class="mnum">1</div>
+      <div class="mtxt"><b>미 상·하원 통과 (12/20 상원 만장일치 · 12/21 하원 331 대 0)</b><span class="mdesc">트럼프 대통령 서명만 남은 상태</span></div>
+    </div>
+    <div class="mstep">
+      <div class="mnum">2</div>
+      <div class="mtxt"><b>동맹국에 '같은 수준으로 맞춰라' 요구</b><span class="mdesc">발효 후 150일 이내(최대 90일 유예) — 한국·일본·네덜란드가 대상</span></div>
+    </div>
+    <div class="mstep">
+      <div class="mnum">3</div>
+      <div class="mtxt"><b>안 맞추면 미국이 직접 규제</b><span class="mdesc">미국 기술이 들어간 그 나라 장비까지 미 상무부가 수출·유지보수를 제한 — ASML 액침 DUV 노광기 등</span></div>
+    </div>
+    <div class="mstep">
+      <div class="mnum">4</div>
+      <div class="mtxt"><b>중국향 장비·부품 판로가 좁아짐</b><span class="mdesc">한국 반도체·디스플레이 장비 수출의 <b>47.5%(43억 8,000만 달러)</b>가 중국행</span></div>
+    </div>
+    <div class="mstep hot">
+      <div class="mnum">5</div>
+      <div class="mtxt"><b>신규 수주뿐 아니라 '서비스 매출'까지 감소</b><span class="mdesc">기존 장비 수리·기술지원으로 꾸준히 들어오던 돈이 같이 막힘 — 어제 주성엔지니어링·피에스케이 5%대 급락</span></div>
+    </div>
+    <div class="paradox"><b>💡 포인트는 '잔고'가 아니라 '현금 흐름'</b>장비는 한 번 팔면 끝이 아니라 수리·업그레이드로 매년 돈이 들어오는 구조야. 그 통로가 막히면 당장 매출이 0이 되진 않아도, 내년·내후년 실적 예상치부터 깎여. 주가가 먼저 빠진 이유가 이거야.</div>
+  </div>
+
+  <div class="section-title">누가 비껴가고 누가 맞았나</div>
+  <div class="vs-grid">
+    <div class="vs">
+      <span class="badge safe">예외 조항 대상</span>
+      <h3>삼성전자 시안 · SK하이닉스 우시/다롄</h3>
+      <p>법 제정 시점에 <b>이미 있던</b> 중국 내 외국계 공장은 제외될 것으로 보여. 본사와 최종 모회사가 '우려국' 밖에 있어야 한다는 조건을 충족해서야.</p>
+      <p>다만 예외가 최종 확정된 건 아니고, 증설·공정 전환 같은 <b>중장기 계획은 여전히 제약</b>을 받아.</p>
+    </div>
+    <div class="vs">
+      <span class="badge hit">직격탄</span>
+      <h3>소부장 중견·중소기업</h3>
+      <p>중국 매출 비중이 <b>30~50%</b>에 달하는 장비·부품사들이야. 예외 조항은 '공장'을 보호하지 <b>장비를 파는 회사</b>를 보호하지 않아.</p>
+      <p>어제 코스피에서 삼성전자(−3.61%)·SK하이닉스(−5.21%)보다 소부장주가 더 크게 빠진 게 그 차이를 보여줘.</p>
+    </div>
+  </div>
+
+  <div class="section-title">앞으로 볼 날짜</div>
+  <div class="timeline">
+    <div class="t-item"><div class="when">12/21 (현지)</div><div class="what">하원 통과 — <b>서명 대기</b></div></div>
+    <div class="t-arrow">→</div>
+    <div class="t-item next"><div class="when">2027. 1/10</div><div class="what"><b>미중 무역휴전 만료</b> — 중국 희토류 수출통제 유예도 같은 날 끝나</div></div>
+    <div class="t-arrow">→</div>
+    <div class="t-item"><div class="when">발효 + 150일</div><div class="what">한국 정부가 동조 조치를 낼지 결정해야 하는 시한 (최대 90일 유예 가능)</div></div>
+  </div>
+
+  <div class="foot">※ 이해를 돕기 위한 개략도 · 2026.12.23 오늘의 딥다이브 내용 기반 · 수치는 보도 기준이며 법안 최종 적용 범위는 서명·후속 규칙에서 확정</div>
+</div>
+</body>
+</html>

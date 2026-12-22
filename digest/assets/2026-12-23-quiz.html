@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026.12.23 오늘의 뉴스 퀴즈</title>
+<style>
+  :root{
+    --text:#2C2C2B; --text2:#7D7A75; --canvas:#FFFFFF; --soft:#F9F8F7; --surface2:#F0EFED;
+    --border:#E6E5E3; --blue:#2783DE; --blue-soft:#E5F2FC; --orange:#D5803B; --orange-soft:#FBEBDE;
+    --red:#E56458; --red-soft:#FCE9E7; --green:#46A171; --green-soft:#E8F1EC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Apple SD Gothic Neo",Roboto,sans-serif;color:var(--text);background:var(--canvas);line-height:1.5;font-size:16px}
+  .wrap{max-width:720px;margin:0 auto;padding:22px 20px 32px}
+  .eyebrow{font-size:13px;font-weight:600;color:var(--blue);letter-spacing:.04em;margin-bottom:6px}
+  h1{font-size:21px;line-height:1.3;margin-bottom:4px}
+  .sub{font-size:14px;color:var(--text2);margin-bottom:18px}
+
+  .qcard{border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--soft);margin-bottom:14px}
+  .qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .qnum{font-size:12.5px;font-weight:700;color:var(--blue);background:var(--blue-soft);padding:2px 9px;border-radius:99px}
+  .qtype{font-size:12px;color:var(--text2)}
+  .qtext{font-size:15px;font-weight:600;margin-bottom:12px}
+
+  .opt{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:9px;padding:10px 12px;margin-bottom:8px;background:var(--canvas);cursor:pointer;font-size:14px;transition:border-color .15s,background .15s}
+  .opt:hover{border-color:var(--blue)}
+  .opt input{accent-color:var(--blue)}
+  .opt.picked{border-color:var(--blue);background:var(--blue-soft)}
+  .opt.correct{border-color:var(--green);background:var(--green-soft)}
+  .opt.wrong{border-color:var(--red);background:var(--red-soft)}
+
+  .sa-input{width:100%;border:1px solid var(--border);border-radius:9px;padding:10px 12px;font-size:14px;font-family:inherit}
+  .sa-input:focus{outline:none;border-color:var(--blue)}
+  .sa-input.correct{border-color:var(--green);background:var(--green-soft)}
+  .sa-input.wrong{border-color:var(--red);background:var(--red-soft)}
+
+  .explain{display:none;margin-top:10px;font-size:13.5px;color:var(--text2);background:var(--surface2);border-radius:8px;padding:10px 12px}
+  .explain.show{display:block}
+  .explain b{color:var(--text)}
+
+  .btnrow{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+  button{font-family:inherit;font-size:14.5px;font-weight:700;border-radius:99px;padding:11px 20px;border:none;cursor:pointer}
+  #submitBtn{background:var(--blue);color:#fff}
+  #submitBtn:disabled{background:#B9D4EC;cursor:default}
+  #retryBtn{background:var(--surface2);color:var(--text)}
+
+  .score{display:none;margin-top:16px;border-radius:12px;padding:16px 18px;background:var(--blue-soft);font-size:15px;font-weight:700;color:#1B6BB8}
+  .score.show{display:block}
+  .score span{font-weight:400;font-size:13px;color:var(--text2);display:block;margin-top:4px}
+
+  @media (max-width:640px){
+    .wrap{padding:16px 14px 24px}
+    h1{font-size:19px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">2026.12.23 데일리 뉴스 · 퀴즈</div>
+  <h1>🧠 오늘의 뉴스 퀴즈</h1>
+  <div class="sub">암기 말고 이해! 객관식 4문제 + 주관식 1문제. 제출하면 바로 채점 · 해설이 떠.</div>
+
+  <div id="quizArea"></div>
+
+  <div class="btnrow">
+    <button id="submitBtn">제출하고 채점하기</button>
+    <button id="retryBtn">🔄 새 문제 출제</button>
+  </div>
+  <div class="score" id="score"></div>
+</div>
+<script>
+
+const MC_BANK = [
+
+  { id:'target-shift', variants:[
+    { q:'이번 미국 수출통제법이 기존 대중 반도체 제재와 가장 크게 달라진 지점은?',
+      opts:['중국에 수출되는 완제품 칩의 가격 하한선을 새로 정했다',
+            '규제 대상이 칩 완제품에서 칩을 만드는 장비로, 그리고 이미 설치된 장비의 유지·보수까지 넓어졌다',
+            '중국 기업이 미국 증시에 상장하는 것을 제한했다',
+            '중국산 반도체를 쓴 전자제품의 미국 수입을 막았다'],
+      answer:1,
+      explain:'정답은 두 번째. 예전 제재는 "완제품 칩을 팔지 마라"였는데, 이번엔 <b>장비</b>로 과녁이 옮겨갔고 거기에 <b>유지·보수 허가</b>까지 붙었어. 과녁이 어디냐가 파급 경로를 바꿔.' },
+    { q:'"새 장비 판매뿐 아니라 기존 장비의 유지·보수에도 허가를 받게 한다"는 조항이 특히 아프게 작용하는 이유로 가장 알맞은 것은?',
+      opts:['반도체 장비는 엔지니어가 계속 손봐야 가동되는 기계라, 수리를 막으면 공장을 서서히 멈춰 세우는 효과가 나기 때문',
+            '유지·보수 비용이 장비 구매 가격보다 비싸 기업들이 구매 자체를 포기하기 때문',
+            '허가 절차가 생기면 장비 가격이 곧바로 두 배로 오르기 때문',
+            '수리를 못 하면 장비가 즉시 작동을 멈추도록 설계돼 있기 때문'],
+      answer:0,
+      explain:'정답은 첫 번째. 공장을 하루아침에 세우는 게 아니라 <b>시간을 두고 조이는</b> 방식이야. 즉시 멈추는 건 아니라서 당장은 조용하지만, 생산 효율과 증설 계획부터 깎여.' },
+  ]},
+
+  { id:'ally-sync', variants:[
+    { q:'이 법에 담긴 \'동맹국 동조\' 조항의 작동 방식을 가장 정확히 설명한 것은?',
+      opts:['동맹국이 동참하지 않으면 그 나라 수출품 전체에 관세를 매긴다',
+            '동맹국이 정해진 기한 안에 같은 수준의 통제를 도입하지 않으면, 미국 기술이 들어간 그 나라 장비에 미국이 직접 수출통제를 적용할 수 있다',
+            '동맹국이 동참할 경우에만 미국이 자국 기업의 중국 수출을 허용한다',
+            '동맹국 정부가 미국에 장비 수출 내역을 매달 보고하도록 의무화했다'],
+      answer:1,
+      explain:'정답은 두 번째. 직접 강제하는 대신 <b>"안 맞추면 우리가 너희 장비까지 규제하겠다"</b>는 지렛대를 쓰는 구조야. 미국 기술이 안 들어간 장비가 사실상 없다는 게 이 지렛대의 힘이고.' },
+    { q:'미국이 동맹국에 통제 수준을 맞추라고 요구하면서 유예 기간(발효 후 150일, 최대 90일 추가)을 둔 이유를 추론한 것으로 가장 타당한 것은?',
+      opts:['그 기간 동안 동맹국 기업들이 중국에 재고를 미리 밀어 넣게 해주려는 배려다',
+            '각국이 자국 법·행정 절차로 규제를 도입하려면 시간이 걸리고, 그 사이 협상 여지도 남겨두는 설계다',
+            '유예 기간이 끝나면 법 자체가 자동으로 효력을 잃기 때문이다',
+            '중국이 그 안에 미국과 합의하면 법을 철회하기로 사전에 약속했기 때문이다'],
+      answer:1,
+      explain:'정답은 두 번째. 입법으로 시한을 걸고 그 안에 알아서 따라오게 만드는 방식이야. 시한이 있다는 건 <b>그 전까지는 협상 테이블이 열려 있다</b>는 뜻이기도 해.' },
+  ]},
+
+  { id:'exception-gap', variants:[
+    { q:'삼성전자·SK하이닉스의 중국 기존 공장은 예외 조항 대상으로 거론되는데, 정작 어제 국내 소부장(소재·부품·장비) 주가가 더 크게 빠진 이유로 가장 알맞은 것은?',
+      opts:['소부장 기업들이 중국 공장 예외 조항에서 명시적으로 배제됐기 때문',
+            '예외 조항은 중국에 있는 기존 \'생산시설\'을 보호하는 것이지, 중국에 장비·부품을 파는 회사의 판로를 보호하지는 않기 때문',
+            '소부장 기업은 대부분 중국 자본이 지분을 갖고 있어 규제 대상이 되기 때문',
+            '대형 반도체 기업과 달리 소부장 기업은 환율 변동에 더 민감하기 때문'],
+      answer:1,
+      explain:'정답은 두 번째. 예외는 <b>공장</b>을 향한 것이고, 소부장은 그 공장 바깥에서 <b>장비를 파는 쪽</b>이야. 같은 뉴스라도 어느 자리에 서 있느냐에 따라 충격이 갈려.' },
+    { q:'"중국 기존 공장 예외 조항이 있으니 삼성·SK는 안심"이라는 해석을 그대로 받아들이기 어려운 이유로 가장 알맞은 것은?',
+      opts:['예외 적용이 아직 최종 확정되지 않았고, 적용되더라도 증설·공정 전환 같은 중장기 계획에는 제약이 남기 때문',
+            '예외 조항은 공장 가동을 1년만 허용하는 한시 규정이기 때문',
+            '예외 조항이 적용되면 대신 미국 내 투자 의무가 부과되기 때문',
+            '예외를 받으면 그 대가로 중국 정부의 규제를 받게 되기 때문'],
+      answer:0,
+      explain:'정답은 첫 번째. "지금 돌아가는 건 건드리지 않는다"와 "앞으로도 자유롭게 키울 수 있다"는 전혀 다른 얘기야. 예외는 <b>현상 유지</b>를 허락할 뿐이야.' },
+  ]},
+
+  { id:'service-revenue', variants:[
+    { q:'장비 기업의 주가가 아직 매출이 줄지도 않은 시점에 먼저 급락한 이유를 가장 잘 설명한 것은?',
+      opts:['규제 발표만으로 이미 체결된 계약이 자동 해지되기 때문',
+            '주가는 현재 실적이 아니라 앞으로 들어올 돈을 미리 반영하는데, 신규 수주와 수리·기술지원 같은 서비스 매출 전망이 함께 깎였기 때문',
+            '규제 대상 기업은 상장 유지 요건을 충족하지 못하게 되기 때문',
+            '장비 기업은 매출의 대부분을 선수금으로 미리 받기 때문'],
+      answer:1,
+      explain:'정답은 두 번째. 주가는 <b>미래 실적의 할인된 값</b>이야. 그래서 아직 아무것도 안 줄었어도 "앞으로 줄겠다"는 판단이 서면 그 자리에서 빠져.' },
+    { q:'반도체 장비 사업에서 \'서비스 매출\'이 중요한 이유로 가장 알맞은 것은?',
+      opts:['서비스 매출은 규제 대상에서 늘 제외돼 안정적인 수입원이기 때문',
+            '장비를 한 번 팔고 끝나는 게 아니라 수리·업그레이드로 매년 돈이 들어오는 구조라, 이 통로가 막히면 꾸준한 현금 흐름이 사라지기 때문',
+            '서비스 매출이 전체 매출에서 차지하는 비중이 신규 장비 판매보다 항상 크기 때문',
+            '서비스 계약은 환율과 무관하게 원화로 결제되기 때문'],
+      answer:1,
+      explain:'정답은 두 번째. 장비 산업의 수익은 \'파는 순간\'보다 <b>그 뒤로 이어지는 관계</b>에서 나와. 그래서 유지·보수 규제가 신규 판매 규제만큼이나 뼈아픈 거야.' },
+  ]},
+
+  { id:'growth-premise', variants:[
+    { q:'정부가 22일 내놓은 내년 성장률 전망 3.9%와, 같은 시기 통과된 반도체 장비 수출통제법을 함께 놓고 볼 때 읽어야 할 핵심은?',
+      opts:['성장률 전망은 통계 기법상 대외 규제의 영향을 받지 않는다',
+            '전망의 전제가 반도체 중심 수출 호조인 만큼, 그 공급망에 생긴 제약이 전망의 전제 자체를 흔들 수 있다는 점',
+            '수출통제는 중국만 겨냥하므로 한국 성장률에는 오히려 반사이익이 된다',
+            '성장률 전망치가 한국은행 전망보다 낮으므로 이미 규제 영향이 반영돼 있다'],
+      answer:1,
+      explain:'정답은 두 번째. 전망치는 <b>가정 위에 세운 숫자</b>야. "반도체 수출이 16.9% 는다"가 가정인데 그 산업의 장비·소재 길이 좁아지면, 숫자보다 <b>가정</b>을 먼저 의심해야 해.' },
+    { q:'수출은 역대 최대인데 정부가 내년 민생 재정을 16조원 늘려 50조원으로 잡은 상황이 말해주는 것으로 가장 알맞은 것은?',
+      opts:['수출 호조가 가계 소득으로 번지는 속도가 느려, 지표와 체감 사이에 간극이 있다는 뜻',
+            '정부가 수출 통계를 신뢰하지 않는다는 뜻',
+            '재정 지출을 늘리면 수출이 더 늘어난다고 판단했다는 뜻',
+            '수출 대금이 국내로 들어오지 않고 해외에 남아 있다는 뜻'],
+      answer:0,
+      explain:'정답은 첫 번째. 평균은 좋은데 아래쪽 체감이 따라오지 않으니 <b>재정으로 메우려는</b> 거야. 지표와 체감의 간극 자체가 정책의 이유가 된 셈이지.' },
+  ]},
+
+];
+
+const SA_BANK = [
+
+  { q:'이번 미국 수출통제법에서 규제의 과녁이 된 것은 칩 완제품이 아니라 무엇이야? (두 글자)',
+    accept:['장비','반도체 장비','제조장비'],
+    explain:'정답은 <b>장비</b>. 칩을 파는 걸 막는 데서 칩을 만드는 기계를 막는 쪽으로 옮겨갔고, 여기에 유지·보수 허가까지 붙었어.' },
+  { q:'미 하원 표결 결과는 찬성 331표에 반대 몇 표였어? (숫자만)',
+    accept:['0','0표','영'],
+    explain:'정답은 <b>0표</b>. 상원도 만장일치였어 — 대중 반도체 통제는 미국 내에서 당파를 가리지 않는 사안이라는 신호야.' },
+  { q:'동맹국이 미국과 같은 수준의 장비 통제를 도입해야 하는 기한은 법 발효 후 며칠이야? (숫자만, 추가 유예 제외)',
+    accept:['150','150일'],
+    explain:'정답은 <b>150일</b>. 최대 90일까지 유예를 더 받을 수 있어.' },
+  { q:'한국 반도체·디스플레이 장비 수출 가운데 중국으로 간 비중은 몇 %야? (숫자만, 소수점 첫째 자리까지)',
+    accept:['47.5','47.5%'],
+    explain:'정답은 <b>47.5%</b>(43억 8,000만 달러). 절반 가까이가 중국행이라 남의 집 불이 아니야.' },
+  { q:'미중 무역휴전과 중국의 희토류 수출통제 유예가 함께 만료되는 날짜는 1월 며칠이야? (숫자만)',
+    accept:['10','10일'],
+    explain:'정답은 <b>1월 10일</b>. 이 날짜가 연장되느냐가 내년 초 가장 큰 변수야.' },
+  { q:'장비를 한 번 판 뒤 수리·업그레이드·기술지원으로 매년 꾸준히 들어오는 매출을 뭐라고 불러? (OO 매출)',
+    accept:['서비스','서비스 매출','유지보수','유지·보수'],
+    explain:'정답은 <b>서비스 매출</b>. 유지·보수 규제가 신규 판매 규제만큼 아픈 이유가 여기 있어.' },
+  { q:'어제 코스피 종가는 몇 포인트야? (숫자만, 소수점 둘째 자리까지)',
+    accept:['5173.41','5,173.41','5173'],
+    explain:'정답은 <b>5,173.41</b>(−2.21%). 5,200선을 내줬어.' },
+  { q:'어제 외국인은 코스피에서 며칠 연속 순매도를 이어갔어? (숫자만)',
+    accept:['13','13일','13거래일'],
+    explain:'정답은 <b>13거래일</b> 연속. 금액은 1조 1,357억원이었어.' },
+  { q:'정부가 22일 발표한 2027년 경제정책방향의 성장률 전망치는 몇 %야? (숫자만, 소수점 첫째 자리까지)',
+    accept:['3.9','3.9%'],
+    explain:'정답은 <b>3.9%</b>. 한국은행(4.1%)보다 낮고 KDI와 같아.' },
+  { q:'정부가 일자리·서민금융·주거 3대 민생 프로젝트에 넣기로 한 내년 재정 규모는 몇 조원이야? (숫자만)',
+    accept:['50','50조','50조원'],
+    explain:'정답은 <b>50조원</b>. 올해보다 16조원 늘었고, 주거 35조·일자리 11.5조·서민금융 3.7조로 나뉘어.' },
+  { q:'매치법의 동조 요구 대상이 된 네덜란드 기업으로, 액침 DUV 노광 장비를 만드는 회사 이름은?',
+    accept:['ASML','asml','에이에스엠엘'],
+    explain:'정답은 <b>ASML</b>. 이 회사 장비가 규제 대상에 들어가면서 EU도 "모든 선택지를 열어뒀다"며 반발했어.' },
+  { q:'삼성전자·SK하이닉스의 중국 공장이 이번 규제를 비껴갈 근거가 된 조항을 두 글자로 뭐라고 해?',
+    accept:['예외','예외조항','예외 조항'],
+    explain:'정답은 <b>예외</b> 조항. 법 제정 시점에 이미 있던 외국계 공장이 대상이야 — 다만 최종 확정은 아니고 증설엔 제약이 남아.' },
+  { q:'중국 매출 비중이 30~50%에 달해 이번 규제의 직격탄을 맞은 국내 기업군을 세 글자로 뭐라고 불러?',
+    accept:['소부장','소재부품장비'],
+    explain:'정답은 <b>소부장</b>(소재·부품·장비). 어제 주성엔지니어링·피에스케이가 5%대 급락했어.' },
+  { q:'어제 원·달러 환율 종가는 몇 원이야? (숫자만, 소수점 첫째 자리까지)',
+    accept:['1339.3','1,339.3'],
+    explain:'정답은 <b>1,339.3원</b>. 나흘 만에 반등해 6.9원 올랐어.' },
+  { q:'오늘 오전 10시 발표되는 2차 공공기관 지방이전 계획의 검토 대상 기관은 몇 곳이야? (숫자만)',
+    accept:['350','350곳'],
+    explain:'정답은 약 <b>350곳</b>. 한국은행 포함 여부가 최대 쟁점이야.' },
+  { q:'정부가 신용·소득이 낮은 사람에게 연 4.5%로 100만원을 빌려주기로 한 새 대출 상품 이름은?',
+    accept:['민생지킴크레딧','민생지킴 크레딧','민생크레딧'],
+    explain:'정답은 <b>민생지킴크레딧</b>. 3대 민생 프로젝트의 서민금융 쪽 신설 상품이야.' },
+
+];
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+let current = [];
+
+function buildQuiz(){
+  current = [];
+  const pickedConcepts = shuffle(MC_BANK).slice(0,4);
+  pickedConcepts.forEach(c=>{
+    const variant = c.variants[Math.floor(Math.random()*c.variants.length)];
+    const optOrder = shuffle(variant.opts.map((text,idx)=>({text,idx})));
+    current.push({
+      type:'mc',
+      q: variant.q,
+      opts: optOrder.map(o=>o.text),
+      answerIdx: optOrder.findIndex(o=>o.idx===variant.answer),
+      explain: variant.explain,
+    });
+  });
+  const sa = SA_BANK[Math.floor(Math.random()*SA_BANK.length)];
+  current.push({ type:'sa', q: sa.q, accept: sa.accept, explain: sa.explain });
+
+  render();
+}
+
+function render(){
+  const area = document.getElementById('quizArea');
+  area.innerHTML = '';
+  current.forEach((item,i)=>{
+    const card = document.createElement('div');
+    card.className = 'qcard';
+    card.dataset.idx = i;
+    let inner = `<div class="qhead"><span class="qnum">Q${i+1}</span><span class="qtype">${item.type==='mc' ? '객관식' : '주관식 · 단답형'}</span></div>`;
+    inner += `<div class="qtext">${item.q}</div>`;
+    if(item.type==='mc'){
+      item.opts.forEach((opt,oi)=>{
+        inner += `<label class="opt" data-oi="${oi}"><input type="radio" name="q${i}" value="${oi}">${opt}</label>`;
+      });
+    } else {
+      inner += `<input type="text" class="sa-input" placeholder="답을 입력해줘">`;
+    }
+    inner += `<div class="explain"></div>`;
+    card.innerHTML = inner;
+    area.appendChild(card);
+  });
+
+  area.querySelectorAll('.opt').forEach(label=>{
+    label.addEventListener('click', ()=>{
+      const card = label.closest('.qcard');
+      card.querySelectorAll('.opt').forEach(o=>o.classList.remove('picked'));
+      label.classList.add('picked');
+    });
+  });
+
+  document.getElementById('submitBtn').disabled = false;
+  document.getElementById('score').classList.remove('show');
+}
+
+function grade(){
+  let correctCount = 0;
+  const cards = document.querySelectorAll('.qcard');
+  cards.forEach((card,i)=>{
+    const item = current[i];
+    const explainEl = card.querySelector('.explain');
+    if(item.type==='mc'){
+      const picked = card.querySelector('.opt.picked');
+      const pickedIdx = picked ? parseInt(picked.dataset.oi) : -1;
+      card.querySelectorAll('.opt').forEach(o=>{
+        const oi = parseInt(o.dataset.oi);
+        if(oi === item.answerIdx) o.classList.add('correct');
+        else if(oi === pickedIdx) o.classList.add('wrong');
+      });
+      if(pickedIdx === item.answerIdx) correctCount++;
+    } else {
+      const input = card.querySelector('.sa-input');
+      const val = input.value.trim().toLowerCase().replace(/\s+/g,' ');
+      const ok = val.length>0 && item.accept.some(a=>{
+        const t = a.toLowerCase();
+        if(val === t) return true;
+        if(t.length >= 2 && val.includes(t)) return true;
+        if(val.length >= 2 && t.includes(val)) return true;
+        return false;
+      });
+      input.classList.add(ok ? 'correct' : 'wrong');
+      input.disabled = true;
+      if(ok) correctCount++;
+    }
+    explainEl.innerHTML = `<b>해설.</b> ${item.explain}`;
+    explainEl.classList.add('show');
+  });
+
+  document.querySelectorAll('.opt').forEach(o=>o.style.pointerEvents='none');
+  document.getElementById('submitBtn').disabled = true;
+
+  const scoreEl = document.getElementById('score');
+  scoreEl.innerHTML = `${correctCount} / ${current.length} 문제 정답!<span>다시 풀고 싶으면 '새 문제 출제'를 눌러봐 — 보기 순서와 문제가 바뀌어.</span>`;
+  scoreEl.classList.add('show');
+}
+
+document.getElementById('submitBtn').addEventListener('click', grade);
+document.getElementById('retryBtn').addEventListener('click', buildQuiz);
+
+buildQuiz();
+</script>
+</body>
+</html>
