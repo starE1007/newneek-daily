@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>한국은행이 세종으로? 발표에서 이사까지 남은 세 관문</title>
+<style>
+  :root{
+    --text:#2C2C2B; --text2:#7D7A75; --canvas:#FFFFFF; --soft:#F9F8F7; --surface2:#F0EFED;
+    --border:#E6E5E3; --blue:#2783DE; --blue-soft:#E5F2FC; --orange:#D5803B; --orange-soft:#FBEBDE;
+    --red:#E56458; --red-soft:#FCE9E7; --green:#46A171; --green-soft:#E8F1EC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Apple SD Gothic Neo",Roboto,sans-serif;color:var(--text);background:var(--canvas);line-height:1.5;font-size:16px}
+  .wrap{max-width:960px;margin:0 auto;padding:24px 24px 32px}
+  .eyebrow{font-size:13px;font-weight:600;color:var(--blue);letter-spacing:.04em;margin-bottom:6px}
+  h1{font-size:24px;line-height:1.3;margin-bottom:6px}
+  .sub{font-size:15px;color:var(--text2);margin-bottom:20px}
+  .section-title{font-size:17px;font-weight:700;margin:26px 0 12px}
+  .section-title:first-of-type{margin-top:0}
+
+  /* 숫자 요약 */
+  .tax-row{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap}
+  .tax-box{flex:1 1 170px;border:1px solid var(--border);border-radius:10px;padding:12px 14px;background:var(--soft)}
+  .tax-box > b{display:block;font-size:14.5px;margin-bottom:2px}
+  .tax-box span b{display:inline;font-size:inherit;margin:0}
+  .tax-box span{font-size:13px;color:var(--text2)}
+  .tax-op{align-self:center;font-size:20px;font-weight:700;color:#B9B6B1}
+  .tax-box.result{background:var(--blue-soft);border-color:#CBE3F8}
+  .tax-note{margin-top:10px;font-size:13px;color:var(--text2)}
+
+  /* 지역 막대 */
+  .bars{border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--canvas)}
+  .bar-row{display:flex;align-items:center;gap:10px;margin-bottom:9px;font-size:14px}
+  .bar-row:last-child{margin-bottom:0}
+  .bar-label{flex:0 0 86px;text-align:right;color:var(--text2);font-weight:600;font-size:13.5px}
+  .bar-track{flex:1 1 auto;display:block;background:var(--surface2);border-radius:6px;height:22px;position:relative;overflow:hidden}
+  .bar-fill{display:block;height:100%;border-radius:6px;background:#CBE3F8;border-right:3px solid var(--blue)}
+  .bar-fill.top{background:#9FC9EF;border-right-color:#1B6BB8}
+  .bar-num{flex:0 0 52px;font-weight:700;font-size:13.5px}
+
+  /* 가는 곳 / 남는 곳 */
+  .vs-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .vs{border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--soft)}
+  .vs .badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;margin-bottom:8px}
+  .badge.go{background:var(--orange-soft);color:#B06426}
+  .badge.stay{background:var(--green-soft);color:#2F7A52}
+  .vs h3{font-size:15.5px;margin-bottom:6px}
+  .vs p{font-size:13.5px;color:var(--text2)}
+  .vs p b{color:var(--text)}
+  .vs ul{margin:6px 0 0 16px;font-size:13.5px;color:var(--text2)}
+  .vs ul li{margin-bottom:3px}
+  .vs ul li b{color:var(--text)}
+
+  /* 3관문 */
+  .mech{border:1px solid var(--border);border-radius:12px;padding:18px 20px;background:var(--canvas)}
+  .mstep{display:flex;gap:14px;align-items:flex-start;position:relative;padding-bottom:18px}
+  .mstep:last-of-type{padding-bottom:0}
+  .mstep::before{content:"";position:absolute;left:15px;top:34px;bottom:2px;width:2px;background:var(--border)}
+  .mstep:last-of-type::before{display:none}
+  .mnum{flex:0 0 32px;width:32px;height:32px;border-radius:50%;background:var(--green-soft);color:#2F7A52;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+  .mstep.todo .mnum{background:var(--surface2);color:#9A958E}
+  .mstep.hot .mnum{background:var(--red-soft);color:#C6493E}
+  .mtxt{padding-top:4px;font-size:14.5px}
+  .mtxt b{font-size:15px}
+  .mtxt .mdesc{display:block;font-size:13.5px;color:var(--text2);margin-top:2px}
+  .mtag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:2px}
+  .mtag.done{background:var(--green-soft);color:#2F7A52}
+  .mtag.wait{background:var(--surface2);color:#7D7A75}
+  .paradox{margin-top:16px;background:var(--red-soft);border-radius:10px;padding:12px 16px;font-size:14px;color:#B23F34}
+  .paradox b{display:block;margin-bottom:2px;font-size:14.5px}
+
+  /* 영향 흐름 */
+  .flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+  .step{flex:1 1 150px;min-width:140px;border-radius:10px;padding:12px 12px;font-size:13.5px;font-weight:600;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:4px}
+  .step small{font-weight:500;font-size:12px;opacity:.85}
+  .step.s1{background:var(--blue-soft);color:#1B6BB8}
+  .step.s2,.step.s3{background:var(--orange-soft);color:#9A5620}
+  .step.s4{background:var(--red-soft);color:#B23F34}
+  .arrow{align-self:center;color:#B9B6B1;font-size:16px;font-weight:700}
+
+  .foot{margin-top:20px;font-size:12.5px;color:var(--text2)}
+  @media (max-width:640px){
+    .wrap{padding:16px 16px 24px}
+    .vs-grid{grid-template-columns:1fr}
+    h1{font-size:21px}
+    .bar-label{flex:0 0 68px;font-size:12.5px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">2026.12.24 데일리 뉴스 · 시각자료</div>
+  <h1>🏛️ 한국은행이 세종으로? 발표에서 이사까지 남은 세 관문</h1>
+  <div class="sub">21년 만의 2차 공공기관 지방이전 — 누가 어디로 가고, 왜 한국은행만 유독 시끄러운지 한 장으로 보기</div>
+
+  <div class="section-title">숫자로 30초 정리</div>
+  <div class="tax-row">
+    <div class="tax-box"><b>수도권 340곳</b><span>이전 여부를 따져본 모수</span></div>
+    <div class="tax-op">→</div>
+    <div class="tax-box result"><b>174곳 이전 확정</b><span>약 <b>절반</b>이 지방으로</span></div>
+    <div class="tax-op">·</div>
+    <div class="tax-box"><b>2027년 하반기~</b><span>순차 이동 시작</span></div>
+  </div>
+  <div class="tax-note">정부가 기대하는 효과는 인구 <b>7만 5,000명</b> 분산과 향후 10년간 지방 일자리 <b>5만 개</b>. 1차 이전(혁신도시)이 2005년이었으니 <b>21년 만</b>이야.</div>
+
+  <div class="section-title">어디로 가나 — 많이 받는 곳 상위 6</div>
+  <div class="bars">
+    <div class="bar-row"><span class="bar-label">세종</span><span class="bar-track"><span class="bar-fill top" style="width:100%"></span></span><span class="bar-num">27곳</span></div>
+    <div class="bar-row"><span class="bar-label">대전</span><span class="bar-track"><span class="bar-fill" style="width:70%"></span></span><span class="bar-num">19곳</span></div>
+    <div class="bar-row"><span class="bar-label">강원</span><span class="bar-track"><span class="bar-fill" style="width:67%"></span></span><span class="bar-num">18곳</span></div>
+    <div class="bar-row"><span class="bar-label">광주·전남</span><span class="bar-track"><span class="bar-fill" style="width:59%"></span></span><span class="bar-num">16곳</span></div>
+    <div class="bar-row"><span class="bar-label">충북</span><span class="bar-track"><span class="bar-fill" style="width:59%"></span></span><span class="bar-num">16곳</span></div>
+    <div class="bar-row"><span class="bar-label">전북</span><span class="bar-track"><span class="bar-fill" style="width:56%"></span></span><span class="bar-num">15곳</span></div>
+  </div>
+  <div class="tax-note">상위 6곳만 더해도 <b>111곳</b> — 나머지 63곳은 그 밖의 시·도로 흩어져. 세종·대전·충북을 합치면 62곳이라, 무게중심은 <b>행정수도 주변</b>에 쏠려 있어.</div>
+
+  <div class="section-title">가는 곳 vs 서울에 남는 곳</div>
+  <div class="vs-grid">
+    <div class="vs">
+      <span class="badge go">내려간다</span>
+      <h3>한국은행 · 농협 등</h3>
+      <ul>
+        <li><b>한국은행 → 세종</b> (시기는 미정)</li>
+        <li><b>농협 → 전북</b></li>
+      </ul>
+      <p style="margin-top:8px">한은은 명단에 들어갔지만 <b>이전 시점을 못 박지 않았어</b> — 중앙은행이라는 자리의 무게 때문에 '행정수도 완성 추이와 연계'라는 단서가 붙었거든.</p>
+    </div>
+    <div class="vs">
+      <span class="badge stay">남는다</span>
+      <h3>정책금융·감독기관</h3>
+      <ul>
+        <li>한국산업은행</li>
+        <li>한국수출입은행</li>
+        <li>중소기업은행</li>
+        <li>금융감독원</li>
+      </ul>
+      <p style="margin-top:8px">돈을 굴리고 감독하는 쪽은 <b>시장 가까이</b> 남았어. "한은은 가는데 산은은 왜 남느냐"는 형평성 논란이 여기서 나와.</p>
+    </div>
+  </div>
+
+  <div class="section-title">한은이 실제로 이사하려면 — 남은 세 관문</div>
+  <div class="mech">
+    <div class="mstep">
+      <div class="mnum">1</div>
+      <div class="mtxt"><b>정부 계획 발표<span class="mtag done">어제 통과</span></b><span class="mdesc">12/23 국무총리 주재로 '제2차 공공기관 지방이전 계획' 확정 — 여기까지가 어제 일어난 일 전부야</span></div>
+    </div>
+    <div class="mstep hot">
+      <div class="mnum">2</div>
+      <div class="mtxt"><b>국회가 한국은행법을 고쳐야 함<span class="mtag wait">아직</span></b><span class="mdesc">한은법 <b>제7조</b>가 "주된 사무소를 서울특별시에 둔다"고 못 박아 둬서, 정부 계획만으로는 본점이 한 발짝도 못 움직여. 법을 바꾸는 건 정부가 아니라 <b>국회</b>야</span></div>
+    </div>
+    <div class="mstep todo">
+      <div class="mnum">3</div>
+      <div class="mtxt"><b>시기·범위를 한은과 협의<span class="mtag wait">아직</span></b><span class="mdesc">본점 전체를 옮길지 일부만 옮길지, 언제 옮길지가 남았어. 정부는 "기관과 긴밀히 협의"라고만 했고 날짜는 없어</span></div>
+    </div>
+    <div class="paradox"><b>⚠️ 그래서 쟁점은 '위치'가 아니라 '독립성'</b>같은 한은법 제3조가 통화정책의 <b>중립적 수립과 자율적 집행</b>을 보장해. 한은 노조가 "근무지 변경이 아니라 중앙은행 제도 문제"라며 삭발·야간행진까지 간 건 이 조항 때문이야. 반대편 논리는 대통령이 정리했어 — <b>독립성은 보장하되, 그게 지방이전의 예외 근거가 될 수는 없다.</b></div>
+  </div>
+
+  <div class="section-title">나한테 오는 영향</div>
+  <div class="flow">
+    <div class="step s1">공공기관 174곳<br>이전 확정</div>
+    <div class="arrow">→</div>
+    <div class="step s2">직원·가족이<br>옮겨갈 동네 선점<small>세종 전셋값은 발표 전부터 올랐어</small></div>
+    <div class="arrow">→</div>
+    <div class="step s3">세종·대전·충북<br>주거 수요 집중</div>
+    <div class="arrow">→</div>
+    <div class="step s4">전월세·집값 들썩<small>실제 이사는 2027년 하반기부터</small></div>
+  </div>
+  <div class="tax-note">기억할 순서 — <b>가격이 먼저 움직이고 사람은 나중에 움직인다.</b> 발표 한 장에 이미 반영된 건 기대감이고, 실제 수요는 2027년 하반기부터 천천히 들어와.</div>
+
+  <div class="foot">※ 이해를 돕기 위한 개략도 · 2026.12.24 오늘의 딥다이브 내용 기반 · 한은 이전 시기와 법 개정 여부는 확정 전</div>
+</div>
+</body>
+</html>
