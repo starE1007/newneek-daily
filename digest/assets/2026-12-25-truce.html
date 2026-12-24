@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>미중 휴전 6개월 연장 — 무엇이 밀렸고 무엇이 그대로인가</title>
+<style>
+  :root{
+    --text:#2C2C2B; --text2:#7D7A75; --canvas:#FFFFFF; --soft:#F9F8F7; --surface2:#F0EFED;
+    --border:#E6E5E3; --blue:#2783DE; --blue-soft:#E5F2FC; --orange:#D5803B; --orange-soft:#FBEBDE;
+    --red:#E56458; --red-soft:#FCE9E7; --green:#46A171; --green-soft:#E8F1EC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Apple SD Gothic Neo",Roboto,sans-serif;color:var(--text);background:var(--canvas);line-height:1.5;font-size:16px}
+  .wrap{max-width:960px;margin:0 auto;padding:24px 24px 32px}
+  .eyebrow{font-size:13px;font-weight:600;color:var(--blue);letter-spacing:.04em;margin-bottom:6px}
+  h1{font-size:24px;line-height:1.3;margin-bottom:6px}
+  .sub{font-size:15px;color:var(--text2);margin-bottom:20px}
+  .section-title{font-size:17px;font-weight:700;margin:26px 0 12px}
+  .section-title:first-of-type{margin-top:0}
+
+  /* 맞교환 구조 */
+  .swap{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap}
+  .swap-box{flex:1 1 230px;border:1px solid var(--border);border-radius:10px;padding:13px 15px;background:var(--soft)}
+  .swap-box > b{display:block;font-size:14.5px;margin-bottom:3px}
+  .swap-box span{font-size:13.5px;color:var(--text2);display:block}
+  .swap-box span b{color:var(--text)}
+  .swap-box.us{background:var(--blue-soft);border-color:#C7E2F6}
+  .swap-box.cn{background:var(--orange-soft);border-color:#F0D8C0}
+  .swap-op{align-self:center;font-size:19px;font-weight:700;color:#B9B6B1}
+  .swap-note{margin-top:10px;font-size:13px;color:var(--text2)}
+  .swap-note b{color:var(--text)}
+
+  /* 타임라인 */
+  .timeline{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
+  .t-item{flex:1 1 170px;border:1px solid var(--border);border-radius:10px;padding:12px 14px;background:var(--soft)}
+  .t-item .when{font-size:12.5px;font-weight:700;color:var(--blue);margin-bottom:2px}
+  .t-item .what{font-size:13.5px}
+  .t-item.done{opacity:.72}
+  .t-item.next{background:var(--green-soft);border-color:#CDE4D8}
+  .t-item.next .when{color:#2F7A52}
+  .t-arrow{align-self:center;color:#B9B6B1;font-size:16px;font-weight:700}
+
+  /* 거부권 메커니즘 */
+  .mech{border:1px solid var(--border);border-radius:12px;padding:18px 20px;background:var(--canvas)}
+  .mstep{display:flex;gap:14px;align-items:flex-start;position:relative;padding-bottom:18px}
+  .mstep:last-of-type{padding-bottom:0}
+  .mstep::before{content:"";position:absolute;left:15px;top:34px;bottom:2px;width:2px;background:var(--border)}
+  .mstep:last-of-type::before{display:none}
+  .mnum{flex:0 0 32px;width:32px;height:32px;border-radius:50%;background:var(--blue-soft);color:#1B6BB8;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+  .mstep.hot .mnum{background:var(--red-soft);color:#C6493E}
+  .mstep.cool .mnum{background:var(--green-soft);color:#2F7A52}
+  .mtxt{padding-top:4px;font-size:14.5px}
+  .mtxt b{font-size:15px}
+  .mtxt .mdesc{display:block;font-size:13.5px;color:var(--text2);margin-top:2px}
+  .paradox{margin-top:16px;background:var(--blue-soft);border-radius:10px;padding:12px 16px;font-size:14px;color:#1B6BB8}
+  .paradox b{display:block;margin-bottom:2px;font-size:14.5px}
+
+  /* 밀린 것 vs 그대로인 것 */
+  .vs-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .vs{border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--soft)}
+  .vs .badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;margin-bottom:8px}
+  .badge.safe{background:var(--green-soft);color:#2F7A52}
+  .badge.hit{background:var(--red-soft);color:#C6493E}
+  .vs h3{font-size:15.5px;margin-bottom:6px}
+  .vs p{font-size:13.5px;color:var(--text2)}
+  .vs p b{color:var(--text)}
+  .vs p + p{margin-top:8px}
+
+  .foot{margin-top:20px;font-size:12.5px;color:var(--text2)}
+  @media (max-width:640px){
+    .wrap{padding:16px 16px 24px}
+    .vs-grid{grid-template-columns:1fr}
+    .swap{flex-direction:column}
+    .swap-box{flex:0 0 auto}
+    .swap-op{align-self:center;margin:-2px 0}
+    h1{font-size:21px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">2026.12.25 데일리 뉴스 · 시각자료</div>
+  <h1>🤝 미중 휴전이 6개월 늘었어 — 절벽은 어디로 옮겨갔나</h1>
+  <div class="sub">휴전이 뭘 맞바꾼 건지, 왜 트럼프가 하루 만에 거부권을 접었는지, 그래서 뭐가 밀리고 뭐가 그대로인지 한 장으로 보기</div>
+
+  <div class="section-title">① 휴전의 알맹이 — 서로 카드를 '내려놓은' 게 아니라 '내린' 거야</div>
+  <div class="swap">
+    <div class="swap-box us"><b>🇺🇸 미국이 보류한 것</b><span>대중 <b>고율 관세</b> 부과 — 없앤 게 아니라 부과를 미뤄둔 상태</span></div>
+    <div class="swap-op">↔</div>
+    <div class="swap-box cn"><b>🇨🇳 중국이 보류한 것</b><span><b>희토류 수출통제</b> — 전기차·반도체·방산에 필수인 광물의 수도꼭지</span></div>
+    <div class="swap-op">=</div>
+    <div class="swap-box"><b>그래서 생기는 성질</b><span>둘 다 손에 쥔 채 테이블 밑으로 내린 거라, <b>만료일이 그대로 절벽</b>이 돼</span></div>
+  </div>
+  <div class="swap-note">※ 이번 공동성명에는 품목별 관세·수출통제 같은 <b>세부 조치가 빠졌어.</b> 서로 300억 달러어치 관세를 내리기로 한 합의도 12월 17일 기준 이행되지 않았고, 그리어 USTR 대표는 "중국의 희토류 공급이 기대한 속도엔 못 미친다"고 했어 — 휴전은 갈등의 해결이 아니라 <b>유예</b>야.</div>
+
+  <div class="section-title">② 절벽이 옮겨간 자리 — 시한 연장의 이력</div>
+  <div class="timeline">
+    <div class="t-item done"><div class="when">2026. 11/10</div><div class="what">원래 만료 예정일</div></div>
+    <div class="t-arrow">→</div>
+    <div class="t-item done"><div class="when">9월 워싱턴 정상회담</div><div class="what"><b>2개월</b> 연장 → 2027. 1/10</div></div>
+    <div class="t-arrow">→</div>
+    <div class="t-item done"><div class="when">12/23 (현지)</div><div class="what">공동성명으로 <b>6개월</b> 추가 연장</div></div>
+    <div class="t-arrow">→</div>
+    <div class="t-item next"><div class="when">2027. 7/10</div><div class="what"><b>새 만료일</b> — 다음 절벽은 여기</div></div>
+  </div>
+
+  <div class="section-title">③ 트럼프가 하루 만에 거부권을 접은 계산</div>
+  <div class="mech">
+    <div class="mstep hot">
+      <div class="mnum">1</div>
+      <div class="mtxt"><b>12/23 — 거부권 시사</b><span class="mdesc">WSJ에 문자로 "반도체 시장이 추락하고 있다" — 법이 업계에 타격을 준다는 우려</span></div>
+    </div>
+    <div class="mstep">
+      <div class="mnum">2</div>
+      <div class="mtxt"><b>그런데 표가 이미 압도적이었어</b><span class="mdesc">상원 만장일치 · 하원 <b>331 대 0</b> — 양원 모두 반대표 0</span></div>
+    </div>
+    <div class="mstep">
+      <div class="mnum">3</div>
+      <div class="mtxt"><b>거부권은 절대 권한이 아니야</b><span class="mdesc">대통령이 거부하면 법안은 의회로 돌아가고, 상·하원이 각각 <b>3분의 2 이상</b>으로 다시 의결하면 대통령 뜻과 무관하게 법이 돼</span></div>
+    </div>
+    <div class="mstep cool">
+      <div class="mnum">4</div>
+      <div class="mtxt"><b>12/24 — "서명하겠다, 거부권 안 쓴다"</b><span class="mdesc">NBC 인터뷰. 뒤집힐 게 뻔한 거부권은 중국을 자극할 명분만 주는 셈이고, 바로 전날 휴전을 연장해 둔 참이라 더 그래</span></div>
+    </div>
+    <div class="paradox"><b>💡 남길 원리</b>표 차이가 3분의 2를 넘으면 거부권은 '막는 힘'이 아니라 '시간을 버는 힘'일 뿐이야. 331 대 0은 그 시간조차 안 주는 숫자였어.</div>
+  </div>
+
+  <div class="section-title">④ 그래서 뭐가 밀리고 뭐가 그대로야</div>
+  <div class="vs-grid">
+    <div class="vs">
+      <span class="badge safe">7월로 밀린 것</span>
+      <h3>관세 싸움</h3>
+      <p>고율 관세 부과와 희토류 통제가 같이 <b>6개월 유예</b>됐어. 1월 10일에 몰려 있던 위험이 7월 10일로 옮겨간 거야.</p>
+      <p>1분기 환율·증시 변동성이 한 겹 얇아졌다는 뜻 — 어제 코스피가 오르고 환율이 내린 배경이기도 해.</p>
+    </div>
+    <div class="vs">
+      <span class="badge hit">그대로이거나 오히려 시작</span>
+      <h3>기술 싸움</h3>
+      <p>반도체 수출통제법은 <b>서명과 동시에 발효</b> 절차에 들어가. 그저께 본 '동맹국 동조 요구 <b>150일</b> 시계'가 그때부터 돌기 시작해.</p>
+      <p>중국은 이에 맞서 희토류 수출 제한 확대를 검토 중이라고 보도됐어 — 유예의 끝과 150일 시한이 <b>7월 언저리에서 겹쳐.</b></p>
+    </div>
+  </div>
+
+  <div class="foot">※ 이해를 돕기 위한 개략도 · 2026.12.25 오늘의 딥다이브 내용 기반 · 날짜는 현지시간, 수치는 보도 기준</div>
+</div>
+</body>
+</html>
