@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>미국이 아바나를 때렸다 — 한눈에 보는 지도</title>
+<style>
+  :root{
+    --text:#2C2C2B; --text2:#7D7A75; --canvas:#FFFFFF; --soft:#F9F8F7; --surface2:#F0EFED;
+    --border:#E6E5E3; --blue:#2783DE; --blue-soft:#E5F2FC; --orange:#D5803B; --orange-soft:#FBEBDE;
+    --red:#E56458; --red-soft:#FCE9E7; --green:#46A171; --green-soft:#E8F1EC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Apple SD Gothic Neo",Roboto,sans-serif;color:var(--text);background:var(--canvas);line-height:1.5;font-size:16px}
+  .wrap{max-width:960px;margin:0 auto;padding:24px 24px 32px}
+  .eyebrow{font-size:13px;font-weight:600;color:var(--blue);letter-spacing:.04em;margin-bottom:6px}
+  h1{font-size:23px;line-height:1.3;margin-bottom:6px}
+  .sub{font-size:15px;color:var(--text2);margin-bottom:20px}
+  .card{border:1px solid var(--border);border-radius:12px;background:var(--canvas);overflow:hidden}
+  .map-scroll{overflow-x:auto}
+  .map-scroll svg{display:block;min-width:660px;width:100%;height:auto}
+  .legend{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;padding:12px 16px;border-top:1px solid var(--border);background:var(--soft);font-size:13px;color:var(--text2)}
+  .legend .item{display:flex;align-items:center;gap:8px}
+  .dash-sample{display:inline-block;width:34px;height:0;border-top:3px dashed var(--orange)}
+  .links{margin-top:14px;font-size:13.5px;color:var(--text2)}
+  .links a{color:var(--blue);text-decoration:none}
+  .links .hint{color:var(--text2);font-size:12.5px}
+  .section-title{font-size:17px;font-weight:700;margin:26px 0 12px}
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .cmp .box{border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--soft)}
+  .cmp .badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;margin-bottom:8px}
+  .badge.hot{background:var(--red-soft);color:#C6493E}
+  .badge.calm{background:var(--green-soft);color:#2F7A52}
+  .cmp h3{font-size:16px;margin-bottom:8px}
+  .qa{font-size:13.5px;color:var(--text2);display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dashed var(--border)}
+  .qa:last-of-type{border-bottom:none}
+  .qa b{color:var(--text)}
+  .yes{color:#C6493E;font-weight:700}
+  .no{color:#2F7A52;font-weight:700}
+  .result{margin-top:10px;font-size:14px;font-weight:700}
+  .result.hot{color:#C6493E}
+  .result.calm{color:#2F7A52}
+  .flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+  .step{flex:1 1 150px;min-width:132px;border-radius:10px;padding:12px;font-size:13.5px;font-weight:600;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:4px}
+  .step small{font-weight:500;font-size:12px;opacity:.85}
+  .step.s1{background:var(--surface2);color:#5E5B57}
+  .step.s2{background:var(--blue-soft);color:#1B6BB8}
+  .step.s3{background:var(--orange-soft);color:#9A5620}
+  .step.s4{background:var(--red-soft);color:#B23F34}
+  .arrow{align-self:center;color:#B9B6B1;font-size:16px;font-weight:700}
+  .foot{margin-top:20px;font-size:12.5px;color:var(--text2)}
+  @media (max-width:640px){
+    .wrap{padding:16px 16px 24px}
+    h1{font-size:20px}
+    .cmp{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">2026.12.29 데일리 뉴스 · 시각자료</div>
+  <h1>🇺🇸🇨🇺 미국이 아바나를 때렸어 — 어디를, 왜 기름값은 안 튀었나</h1>
+  <div class="sub">65년 만의 쿠바 본토 타격. 위치부터 보고, 똑같은 '미군 공습'인데 이란 때와 유가 반응이 왜 달랐는지까지</div>
+
+  <div class="card">
+    <div class="map-scroll">
+    <svg viewBox="0 0 820 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="카리브해 지도: 플로리다, 쿠바 아바나 피격 지점, 관타나모 기지 위치">
+      <defs>
+        <marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+          <path d="M0,0 L8,4 L0,8 Z" fill="#D5803B"/>
+        </marker>
+      </defs>
+
+      <rect x="0" y="0" width="820" height="470" fill="#D8E9F7"/>
+
+      <!-- US mainland / Florida peninsula -->
+      <path d="M240,0 L600,0 L600,38 Q560,70 520,118 Q492,152 460,146 Q446,104 464,58 Q450,30 400,22 Q320,18 240,24 Z" fill="#F0EFED" stroke="#B9D4EC" stroke-width="1.5"/>
+      <text x="330" y="16" font-size="13.5" font-weight="600" fill="#7D7A75" text-anchor="middle" font-family="inherit" dy="12">미국 본토</text>
+      <text x="516" y="76" font-size="13.5" font-weight="600" fill="#7D7A75" text-anchor="middle" font-family="inherit">플로리다</text>
+
+      <!-- Gulf of Mexico label -->
+      <text x="130" y="140" font-style="italic" fill="#5B87B5" font-size="13" text-anchor="middle" font-family="inherit">멕시코만</text>
+      <!-- Atlantic label -->
+      <text x="740" y="80" font-style="italic" fill="#5B87B5" font-size="13" text-anchor="middle" font-family="inherit">대서양</text>
+
+      <!-- Cuba island -->
+      <path d="M150,232 Q250,210 350,228 Q455,244 560,266 Q604,274 616,292 Q584,304 520,294 Q400,276 296,272 Q192,270 140,256 Q130,242 150,232 Z" fill="#F0EFED" stroke="#B9D4EC" stroke-width="1.5"/>
+      <text x="356" y="256" font-size="16" font-weight="700" fill="#2C2C2B" text-anchor="middle" font-family="inherit">쿠바</text>
+
+      <!-- Florida Strait label + distance -->
+      <line x1="470" y1="150" x2="430" y2="226" stroke="#D5803B" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#ah)"/>
+      <text x="566" y="178" font-size="12.5" font-weight="700" fill="#9A5620" text-anchor="middle" font-family="inherit">플로리다 해협 · 약 150km</text>
+
+      <!-- Strike marker at Havana (west-north end of Cuba) -->
+      <g>
+        <circle cx="206" cy="242" r="26" fill="#E56458" opacity="0.15"/>
+        <circle cx="206" cy="242" r="13" fill="#E56458" stroke="#FFFFFF" stroke-width="3"/>
+        <line x1="199" y1="249" x2="213" y2="235" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <g font-family="inherit">
+        <line x1="206" y1="268" x2="190" y2="318" stroke="#9AA5B1" stroke-width="1.5"/>
+        <rect x="60" y="320" width="266" height="54" rx="8" fill="#FFFFFF" stroke="#E6E5E3"/>
+        <text x="193" y="340" font-size="14" font-weight="700" fill="#2C2C2B" text-anchor="middle">아바나 (수도) — 피격</text>
+        <text x="193" y="360" font-size="12.5" font-weight="700" fill="#E56458" text-anchor="middle">해군 조선소 · 드론 창고 4곳 · 폭탄 32발</text>
+      </g>
+
+      <!-- Guantanamo marker (eastern tip) -->
+      <g>
+        <circle cx="596" cy="286" r="9" fill="#7D7A75" stroke="#FFFFFF" stroke-width="2.5"/>
+        <line x1="604" y1="296" x2="628" y2="330" stroke="#9AA5B1" stroke-width="1.5"/>
+        <rect x="520" y="332" width="230" height="40" rx="8" fill="#FFFFFF" stroke="#E6E5E3"/>
+        <text x="635" y="357" font-size="13" font-weight="700" fill="#5E5B57" text-anchor="middle" font-family="inherit">관타나모 美 해군기지 (쿠바 땅 안)</text>
+      </g>
+
+      <!-- Caribbean label -->
+      <text x="420" y="412" font-style="italic" fill="#5B87B5" font-size="14" text-anchor="middle" font-family="inherit">카리브해</text>
+
+      <!-- No-oil chip -->
+      <g font-family="inherit">
+        <rect x="596" y="398" width="196" height="54" rx="8" fill="#E8F1EC" stroke="#CFE3D8"/>
+        <text x="694" y="418" font-size="13" font-weight="700" fill="#2F7A52" text-anchor="middle">산유국 ✕ · 원유 길목 ✕</text>
+        <text x="694" y="437" font-size="12" fill="#2F7A52" text-anchor="middle">그래서 기름값이 안 움직였어</text>
+      </g>
+    </svg>
+    </div>
+    <div class="legend">
+      <span class="item"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="#E56458"/></svg> 이번에 타격당한 지점</span>
+      <span class="item"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6" fill="#7D7A75"/></svg> 기존 미군 기지</span>
+      <span class="item"><span class="dash-sample"></span> 거리·방향</span>
+    </div>
+    <div class="links" style="padding:0 16px 16px">
+      <div>📍 <a href="https://www.google.com/maps/search/?api=1&query=Havana+Cuba" target="_blank">아바나</a> <span class="hint">— 쿠바 북서쪽 끝, 플로리다 해협을 사이에 두고 미국 본토와 마주본 자리</span></div>
+      <div>📍 <a href="https://www.google.com/maps/search/?api=1&query=Guantanamo+Bay+Naval+Base" target="_blank">관타나모 해군기지</a> <span class="hint">— 쿠바 동남부, 쿠바 영토 안에 있는 미군 기지</span></div>
+      <div>📍 <a href="https://www.google.com/maps/search/?api=1&query=Strait+of+Hormuz" target="_blank">호르무즈 해협</a> <span class="hint">— 이란과 아라비아반도 사이, 페르시아만↔인도양을 잇는 길목(비교용)</span></div>
+    </div>
+  </div>
+
+  <div class="section-title">같은 '미군 공습'인데 유가 반응이 달랐던 이유 — 질문은 딱 두 개</div>
+  <div class="cmp">
+    <div class="box">
+      <span class="badge hot">올 2월 · 이란</span>
+      <h3>유가 약 6% 급등</h3>
+      <div class="qa"><span>① 산유국인가?</span><b class="yes">예</b></div>
+      <div class="qa"><span>② 원유 길목에 있나?</span><b class="yes">예 — 호르무즈</b></div>
+      <div class="result hot">→ 공급이 실제로 끊길 수 있음 = 값이 뛴다</div>
+    </div>
+    <div class="box">
+      <span class="badge calm">12월 28일 · 쿠바</span>
+      <h3>유가 1% 미만 (장중 되돌림)</h3>
+      <div class="qa"><span>① 산유국인가?</span><b class="no">아니오</b></div>
+      <div class="qa"><span>② 원유 길목에 있나?</span><b class="no">아니오</b></div>
+      <div class="result calm">→ 공급에 구멍이 안 생김 = 값이 안 뛴다</div>
+    </div>
+  </div>
+
+  <div class="section-title">그럼 충격은 어디로 갔을까 — 기름이 아니라 '돈'으로</div>
+  <div class="flow">
+    <div class="step s1">미군, 아바나 타격<small>12/28 새벽 · 65년 만</small></div>
+    <div class="arrow">→</div>
+    <div class="step s2">원유 공급엔 구멍 없음<small>산유국도, 길목도 아니라서</small></div>
+    <div class="arrow">→</div>
+    <div class="step s3">그래도 '불확실성'은 커짐<small>안전자산으로 갈아타기</small></div>
+    <div class="arrow">→</div>
+    <div class="step s4">달러 강세 → 원화 약세<small>환율 장중 1,340원 돌파 · 비트코인 하락</small></div>
+  </div>
+
+  <div class="foot">※ 지도는 위치 이해를 돕기 위한 개략도(정밀 지도 아님) · 수치는 2026.12.28~29 국내 보도 기준 · 폭탄 수·비행경로는 미 당국자 설명 간에도 차이가 있어 보도된 값만 적었음</div>
+</div>
+</body>
+</html>
