@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>역대급 성장인데 내 통장은 왜 그대로일까</title>
+<style>
+  :root{
+    --text:#2C2C2B; --text2:#7D7A75; --canvas:#FFFFFF; --soft:#F9F8F7; --surface2:#F0EFED;
+    --border:#E6E5E3; --blue:#2783DE; --blue-soft:#E5F2FC; --orange:#D5803B; --orange-soft:#FBEBDE;
+    --red:#E56458; --red-soft:#FCE9E7; --green:#46A171; --green-soft:#E8F1EC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Apple SD Gothic Neo",Roboto,sans-serif;color:var(--text);background:var(--canvas);line-height:1.5;font-size:16px}
+  .wrap{max-width:960px;margin:0 auto;padding:24px 24px 32px}
+  .eyebrow{font-size:13px;font-weight:600;color:var(--blue);letter-spacing:.04em;margin-bottom:6px}
+  h1{font-size:22px;line-height:1.3;margin-bottom:6px}
+  .sub{font-size:14.5px;color:var(--text2);margin-bottom:20px}
+  .section-title{font-size:16.5px;font-weight:700;margin:26px 0 12px}
+  .section-title:first-of-type{margin-top:0}
+
+  /* bar chart 1: 성장률 전망 변화 */
+  .barrow{display:flex;align-items:flex-end;gap:18px;height:150px;padding:0 8px 8px;border-bottom:1px solid var(--border)}
+  .bar-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+  .bar-val{font-size:13px;font-weight:700;margin-bottom:6px}
+  .bar-shape{width:56%;border-radius:8px 8px 0 0;background:var(--blue-soft)}
+  .bar-shape.hot{background:var(--blue)}
+  .bar-label{margin-top:8px;font-size:12.5px;color:var(--text2);text-align:center}
+
+  /* bar chart 2: GNI 분배 */
+  .split{display:flex;border-radius:10px;overflow:hidden;height:40px;border:1px solid var(--border)}
+  .split div{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff}
+  .split .corp{background:var(--orange)}
+  .split .labor{background:var(--blue)}
+  .split .etc{background:var(--surface2);color:var(--text2)}
+  .split-legend{display:flex;gap:18px;margin-top:10px;font-size:13px;color:var(--text2);flex-wrap:wrap}
+  .split-legend span{display:flex;align-items:center;gap:6px}
+  .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+  .dot.corp{background:var(--orange)} .dot.labor{background:var(--blue)} .dot.etc{background:var(--surface2);border:1px solid var(--border)}
+
+  /* mechanism flow */
+  .mech{border:1px solid var(--border);border-radius:12px;padding:18px 20px;background:var(--canvas)}
+  .mstep{display:flex;gap:14px;align-items:flex-start;position:relative;padding-bottom:16px}
+  .mstep:last-of-type{padding-bottom:0}
+  .mstep::before{content:"";position:absolute;left:15px;top:34px;bottom:2px;width:2px;background:var(--border)}
+  .mstep:last-of-type::before{display:none}
+  .mnum{flex:0 0 32px;width:32px;height:32px;border-radius:50%;background:var(--blue-soft);color:#1B6BB8;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+  .mstep.hot .mnum{background:var(--red-soft);color:#C6493E}
+  .mtxt{padding-top:4px;font-size:14.5px}
+  .mtxt b{font-size:15px}
+  .mtxt .mdesc{display:block;font-size:13.5px;color:var(--text2);margin-top:2px}
+
+  /* 3대 민생 프로젝트 표 */
+  .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .proj{border:1px solid var(--border);border-radius:10px;padding:12px 14px;background:var(--soft)}
+  .proj .amt{font-size:18px;font-weight:700;color:#1B6BB8}
+  .proj .name{font-size:13.5px;font-weight:700;margin:4px 0 6px}
+  .proj .desc{font-size:12.5px;color:var(--text2)}
+
+  .foot{margin-top:20px;font-size:12.5px;color:var(--text2)}
+  @media (max-width:640px){
+    .wrap{padding:16px 16px 24px}
+    h1{font-size:19px}
+    .proj-grid{grid-template-columns:1fr}
+    .barrow{height:130px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">2026.12.29 데일리 뉴스 · 시각자료</div>
+  <h1>📊 역대급 성장인데, 내 통장은 왜 그대로일까</h1>
+  <div class="sub">성장률 전망은 두 배 가까이 뛰었는데 실질소득은 줄었어 — 숫자로 보는 분배의 틈</div>
+
+  <div class="section-title">올해 성장률 전망, 세 번 다 다르게 잡았어</div>
+  <div class="barrow">
+    <div class="bar-col"><div class="bar-val">2.0%</div><div class="bar-shape" style="height:40%"></div><div class="bar-label">1월 전망</div></div>
+    <div class="bar-col"><div class="bar-val">3.0%</div><div class="bar-shape" style="height:62%"></div><div class="bar-label">7월 전망</div></div>
+    <div class="bar-col"><div class="bar-val">3.8%</div><div class="bar-shape hot" style="height:82%"></div><div class="bar-label">12월 전망(확정치에 근접)</div></div>
+  </div>
+
+  <div class="section-title">1~3분기 늘어난 GNI 487조 원, 누구 몫으로 갔나</div>
+  <div class="split">
+    <div class="corp" style="width:79.5%">기업 79.5%</div>
+    <div class="labor" style="width:16.4%">근로자 16.4%</div>
+    <div class="etc" style="width:4.1%"></div>
+  </div>
+  <div class="split-legend">
+    <span><i class="dot corp"></i>기업 몫 79.5%</span>
+    <span><i class="dot labor"></i>근로자 몫(임금) 16.4%</span>
+    <span><i class="dot etc"></i>정부·기타 4.1%</span>
+  </div>
+
+  <div class="section-title">왜 번 돈이 내 손엔 늦게, 적게 들어오나</div>
+  <div class="mech">
+    <div class="mstep">
+      <div class="mnum">1</div>
+      <div class="mtxt"><b>반도체 수출이 역대급으로 터짐</b><span class="mdesc">AI 붐을 타고 삼성·SK 등 수출기업 매출·이익 급증</span></div>
+    </div>
+    <div class="mstep">
+      <div class="mnum">2</div>
+      <div class="mtxt"><b>번 돈은 기업 곳간에 먼저 쌓임</b><span class="mdesc">GNI 중 79.5%가 기업 몫 — 배당·재투자로 먼저 들어감</span></div>
+    </div>
+    <div class="mstep">
+      <div class="mnum">3</div>
+      <div class="mtxt"><b>임금 인상은 한 박자 늦게 따라옴</b><span class="mdesc">근로자 몫은 16.4%뿐 — 같은 기간 취업자 증가 폭도 16만→12만 명으로 하향</span></div>
+    </div>
+    <div class="mstep hot">
+      <div class="mnum">4</div>
+      <div class="mtxt"><b>그 사이 물가가 갉아먹어 실질소득 -0.1%</b><span class="mdesc">명목소득은 늘어도 물가 상승분을 빼면 쓸 수 있는 돈은 줄어듦</span></div>
+    </div>
+  </div>
+
+  <div class="section-title">그래서 정부가 내년에 50조 원을 어디에 쓰나</div>
+  <div class="proj-grid">
+    <div class="proj"><div class="amt">11.5조</div><div class="name">💼 일자리</div><div class="desc">공공일자리 150만 개, '국민역량계좌제' 신설 — 239만 명+α</div></div>
+    <div class="proj"><div class="amt">3.7조</div><div class="name">💰 서민금융</div><div class="desc">31조 규모 대출 공급, 연 4.5% '민생지킴크레딧' — 207만 명+α</div></div>
+    <div class="proj"><div class="amt">35조</div><div class="name">🏠 주거</div><div class="desc">보편형 임대주택, 청년 전월세 대출 연령 39세까지 — 251만 가구+α</div></div>
+  </div>
+
+  <div class="foot">※ 이해를 돕기 위한 개략 도식 · 2026.12.29 오늘의 딥다이브 내용 기반 (기획재정부 '2027년 경제정책방향' 발표)</div>
+</div>
+</body>
+</html>
