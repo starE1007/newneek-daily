@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1월 1일부터 월급에서 떼는 돈이 바뀐다</title>
+<style>
+  :root{
+    --text:#2C2C2B; --text2:#7D7A75; --canvas:#FFFFFF; --soft:#F9F8F7; --surface2:#F0EFED;
+    --border:#E6E5E3; --blue:#2783DE; --blue-soft:#E5F2FC; --orange:#D5803B; --orange-soft:#FBEBDE;
+    --red:#E56458; --red-soft:#FCE9E7; --green:#46A171; --green-soft:#E8F1EC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Apple SD Gothic Neo",Roboto,sans-serif;color:var(--text);background:var(--canvas);line-height:1.5;font-size:16px}
+  .wrap{max-width:960px;margin:0 auto;padding:24px 24px 32px}
+  .eyebrow{font-size:13px;font-weight:600;color:var(--blue);letter-spacing:.04em;margin-bottom:6px}
+  h1{font-size:22px;line-height:1.3;margin-bottom:6px}
+  .sub{font-size:14.5px;color:var(--text2);margin-bottom:20px}
+  .section-title{font-size:16.5px;font-weight:700;margin:26px 0 12px}
+  .section-title:first-of-type{margin-top:0}
+  .note{font-size:13px;color:var(--text2);margin-top:8px}
+
+  /* mechanism flow */
+  .mech{border:1px solid var(--border);border-radius:12px;padding:18px 20px;background:var(--canvas)}
+  .mstep{display:flex;gap:14px;align-items:flex-start;position:relative;padding-bottom:16px}
+  .mstep:last-of-type{padding-bottom:0}
+  .mstep::before{content:"";position:absolute;left:15px;top:34px;bottom:2px;width:2px;background:var(--border)}
+  .mstep:last-of-type::before{display:none}
+  .mnum{flex:0 0 32px;width:32px;height:32px;border-radius:50%;background:var(--blue-soft);color:#1B6BB8;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+  .mstep.hot .mnum{background:var(--red-soft);color:#C6493E}
+  .mstep.ok .mnum{background:var(--green-soft);color:#2F7A52}
+  .mtxt{padding-top:4px;font-size:14.5px}
+  .mtxt b{font-size:15px}
+  .mtxt .mdesc{display:block;font-size:13.5px;color:var(--text2);margin-top:2px}
+
+  /* 전후 비교 표 */
+  table{width:100%;border-collapse:collapse;font-size:14px;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+  thead th{background:var(--surface2);font-size:13px;font-weight:700;padding:10px 12px;text-align:left;color:var(--text)}
+  tbody td{padding:10px 12px;border-top:1px solid var(--border)}
+  tbody tr:nth-child(even){background:var(--soft)}
+  td.item{font-weight:600}
+  td.before{color:var(--text2)}
+  td.after{font-weight:700}
+  .up{color:#C6493E} .down{color:#2F7A52} .flat{color:var(--text2)}
+  .tag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:1px}
+  .tag.up{background:var(--red-soft);color:#C6493E}
+  .tag.down{background:var(--green-soft);color:#2F7A52}
+  .tag.flat{background:var(--surface2);color:var(--text2)}
+
+  /* 두 방향 카드 */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .dir{border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--soft)}
+  .dir .badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;margin-bottom:8px}
+  .dir.minus .badge{background:var(--red-soft);color:#C6493E}
+  .dir.plus .badge{background:var(--green-soft);color:#2F7A52}
+  .dir h3{font-size:15.5px;margin-bottom:6px}
+  .dir .big{font-size:20px;font-weight:700;margin:6px 0 4px}
+  .dir.minus .big{color:#C6493E}
+  .dir.plus .big{color:#2F7A52}
+  .dir p{font-size:13.5px;color:var(--text2)}
+
+  .foot{margin-top:20px;font-size:12.5px;color:var(--text2)}
+  @media (max-width:640px){
+    .wrap{padding:16px 16px 24px}
+    h1{font-size:19px}
+    .two{grid-template-columns:1fr}
+    table{font-size:13px}
+    thead th,tbody td{padding:8px 9px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">2026.12.30 데일리 뉴스 · 시각자료</div>
+  <h1>🧾 1월 1일부터 월급에서 떼는 돈이 바뀐다</h1>
+  <div class="sub">프리랜서는 덜 떼고, 근로자는 더 떼 — 그런데 '세금이 줄었다'는 건 절반만 맞는 말이야</div>
+
+  <div class="section-title">① 원천징수는 '세금'이 아니라 '선불'이야 — 그래서 환급금도 같이 줄어</div>
+  <div class="mech">
+    <div class="mstep">
+      <div class="mnum">1</div>
+      <div class="mtxt"><b>돈 주는 쪽이 미리 떼서 나라에 대신 낸다</b><span class="mdesc">이게 원천징수. 받는 사람이 신고하기 전에 먼저 걷어 두는 장치야</span></div>
+    </div>
+    <div class="mstep">
+      <div class="mnum">2</div>
+      <div class="mtxt"><b>떼는 비율이 3.3% → 2.2%로 내려감</b><span class="mdesc">소득세 3%→2% + 지방소득세 0.3%→0.2%. 100만 원 받으면 손에 96만 7,000원 → 97만 8,000원</span></div>
+    </div>
+    <div class="mstep">
+      <div class="mnum">3</div>
+      <div class="mtxt"><b>최종 세금은 5월 종합소득세 신고 때 따로 정해진다</b><span class="mdesc">1년치 소득·경비·공제를 다 더해서 '진짜 낼 세금'을 계산하는 자리</span></div>
+    </div>
+    <div class="mstep hot">
+      <div class="mnum">4</div>
+      <div class="mtxt"><b>선불로 낸 돈이 적어졌으니 5월에 돌려받을 돈도 줄어든다</b><span class="mdesc">낼 세금 총액은 그대로 — 1년에 걸쳐 나눠 낼지, 미리 내고 돌려받을지 순서만 바뀐 것</span></div>
+    </div>
+  </div>
+  <div class="note">※ 기준일은 <b>일한 날이 아니라 돈 받는 날</b>. 2026년 12월에 일을 마쳐도 2027년 1월 1일 이후에 입금되면 2.2%가 적용돼. 의료보건 용역·보험설계사·외국인 프로선수 등 일부 직종은 3.3% 유지.</div>
+
+  <div class="section-title">② 반대쪽에서는 더 떼간다 — 2027년 1월 1일 기준</div>
+  <table>
+    <thead>
+      <tr><th>항목</th><th>2026년</th><th>2027년</th><th>방향</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="item">국민연금</td><td class="before">9.5%</td><td class="after">10.0%</td><td><span class="tag up">더 냄</span></td></tr>
+      <tr><td class="item">고용보험(실업급여)</td><td class="before">1.8%</td><td class="after">2.0%</td><td><span class="tag up">더 냄</span></td></tr>
+      <tr><td class="item">건강보험</td><td class="before">7.19%</td><td class="after">7.19%</td><td><span class="tag flat">동결</span></td></tr>
+      <tr><td class="item">장기요양<small>(건보료 대비)</small></td><td class="before">13.14%</td><td class="after">13.90%</td><td><span class="tag up">더 냄</span></td></tr>
+      <tr><td class="item">인적용역 원천징수</td><td class="before">3.3%</td><td class="after">2.2%</td><td><span class="tag down">덜 뗌</span></td></tr>
+    </tbody>
+  </table>
+  <div class="note">※ 국민연금·고용보험은 <b>노사가 절반씩</b> 부담해서 본인 몫은 각각 5.0%·1.0%야. 국민연금은 2025년 법 개정에 따라 2026년부터 <b>해마다 0.5%p씩</b> 올라 2033년에 13%가 돼 — 올해 오르고 끝나는 게 아니라 8년짜리 계단의 두 번째 칸이야.</div>
+
+  <div class="section-title">③ 같은 사람이 둘 다면 방향이 반대로 움직인다</div>
+  <div class="two">
+    <div class="dir minus">
+      <div class="badge">월급으로 받는 돈</div>
+      <h3>공제액이 늘어</h3>
+      <div class="big">월 −8,300원쯤</div>
+      <p>월 보수 300만 원 기준. 국민연금 본인 부담이 월 1만 5,000원, 실업급여 보험료가 2만 7,000원 → 3만 원으로 늘어. 1월 명세서에서 바로 보여.</p>
+    </div>
+    <div class="dir plus">
+      <div class="badge">프리랜서로 받는 돈</div>
+      <h3>떼는 게 줄어</h3>
+      <div class="big">월 +11,000원쯤</div>
+      <p>건당 100만 원 기준. 단 이건 '늘어난 소득'이 아니라 <b>미리 안 뗀 돈</b>이라, 5월에 돌려받을 환급금에서 그만큼 빠져. 통장 잔고 관리용으로만 쓸 것.</p>
+    </div>
+  </div>
+
+  <div class="section-title">④ 가입 기준도 '시간'에서 '소득'으로 바뀐다</div>
+  <div class="mech">
+    <div class="mstep">
+      <div class="mnum">전</div>
+      <div class="mtxt"><b>월 60시간 이상 일해야 고용보험 가입</b><span class="mdesc">짧게 여러 군데서 일하면 어디서도 가입이 안 되는 사각지대가 있었어</span></div>
+    </div>
+    <div class="mstep ok">
+      <div class="mnum">후</div>
+      <div class="mtxt"><b>한 곳에서 월 보수 80만 원 이상이면 시간과 무관하게 가입</b><span class="mdesc">여러 곳 보수를 합쳐 80만 원을 넘기면 본인이 신청해서 가입할 수 있어 — 이른바 'N잡러' 구제</span></div>
+    </div>
+  </div>
+  <div class="note">※ 실업급여 보험료율을 올린 이유는 <b>육아휴직급여 같은 모성보호 지출이 늘어</b> 실업급여 계정 재정이 나빠졌기 때문이야. 정부 일반회계 전입금도 6,000억 원 → 9,000억 원으로 늘려. 구직급여는 상한액이 정액 고정에서 <b>하한액(최저임금의 80%)에 연동</b>되는 방식으로 바뀌어 상·하한 역전을 막아.</div>
+
+  <div class="foot">※ 이해를 돕기 위한 개략 도식 · 2026.12.30 오늘의 딥다이브 내용 기반 (12/22 공포 개정 소득세법, 12/29 국무회의 의결 고용노동부 소관 시행령 6건, 2027년 사회보험 요율 고시)</div>
+</div>
+</body>
+</html>
