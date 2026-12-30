@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>지수는 +22.9%, 개미 본전선은 7,764 — 2026 코스피 결산</title>
+<style>
+  :root{
+    --text:#2C2C2B; --text2:#7D7A75; --canvas:#FFFFFF; --soft:#F9F8F7; --surface2:#F0EFED;
+    --border:#E6E5E3; --blue:#2783DE; --blue-soft:#E5F2FC; --orange:#D5803B; --orange-soft:#FBEBDE;
+    --red:#E56458; --red-soft:#FCE9E7; --green:#46A171; --green-soft:#E8F1EC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Apple SD Gothic Neo",Roboto,sans-serif;color:var(--text);background:var(--canvas);line-height:1.5;font-size:16px}
+  .wrap{max-width:960px;margin:0 auto;padding:24px 24px 32px}
+  .eyebrow{font-size:13px;font-weight:600;color:var(--blue);letter-spacing:.04em;margin-bottom:6px}
+  h1{font-size:24px;line-height:1.3;margin-bottom:6px}
+  .sub{font-size:15px;color:var(--text2);margin-bottom:20px}
+  .card{border:1px solid var(--border);border-radius:12px;background:var(--canvas);overflow:hidden}
+  .chart-scroll{overflow-x:auto}
+  .chart-scroll svg{display:block;min-width:700px;width:100%;height:auto}
+  .legend{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;padding:12px 16px;border-top:1px solid var(--border);background:var(--soft);font-size:13px;color:var(--text2)}
+  .legend .item{display:flex;align-items:center;gap:8px}
+  .dash-sample{display:inline-block;width:34px;height:0;border-top:3px dashed var(--red)}
+  .line-sample{display:inline-block;width:34px;height:0;border-top:3px solid var(--blue)}
+  .section-title{font-size:17px;font-weight:700;margin:28px 0 12px}
+
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--border);text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  thead th{background:var(--soft);font-size:13px;color:var(--text2);font-weight:700}
+  tbody tr:last-child td{border-bottom:none}
+  td b{color:var(--text)}
+  .neg{color:#C6493E;font-weight:700}
+  .pos{color:#2F7A52;font-weight:700}
+
+  .mech{border:1px solid var(--border);border-radius:12px;padding:18px 20px;background:var(--canvas)}
+  .mstep{display:flex;gap:14px;align-items:flex-start;position:relative;padding-bottom:18px}
+  .mstep:last-of-type{padding-bottom:0}
+  .mstep::before{content:"";position:absolute;left:15px;top:34px;bottom:2px;width:2px;background:var(--border)}
+  .mstep.last::before{display:none}
+  .mnum{flex:0 0 32px;width:32px;height:32px;border-radius:50%;background:var(--blue-soft);color:#1B6BB8;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+  .mstep.hot .mnum{background:var(--red-soft);color:#C6493E}
+  .mtxt{padding-top:4px;font-size:14.5px}
+  .mtxt b{font-size:15px}
+  .mtxt .mdesc{display:block;font-size:13.5px;color:var(--text2);margin-top:2px}
+  .paradox{margin-top:16px;background:var(--red-soft);border-radius:10px;padding:12px 16px;font-size:14px;color:#B23F34}
+  .paradox>b:first-child{display:block;margin-bottom:2px;font-size:14.5px}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .box{border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--soft)}
+  .box .badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;margin-bottom:8px}
+  .badge.idx{background:var(--blue-soft);color:#1B6BB8}
+  .badge.me{background:var(--orange-soft);color:#B06426}
+  .box h3{font-size:15.5px;margin-bottom:6px}
+  .box p{font-size:13.5px;color:var(--text2)}
+  .box p b{color:var(--text)}
+
+  .foot{margin-top:20px;font-size:12.5px;color:var(--text2)}
+  @media (max-width:640px){
+    .wrap{padding:16px 16px 24px}
+    .two{grid-template-columns:1fr}
+    h1{font-size:21px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">2026.12.31 데일리 뉴스 · 시각자료</div>
+  <h1>📉 지수는 +22.9%, 개미 본전선은 7,764</h1>
+  <div class="sub">같은 1년을 두고 지수와 내 계좌가 왜 반대로 끝나는지 한 장으로 보기</div>
+
+  <div class="card">
+    <div class="chart-scroll">
+    <svg viewBox="0 0 860 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2026년 코스피 흐름: 연초 4214에서 6월 고점 9114를 찍고 연말 5177로 마감, 개인 손익분기점은 7764">
+      <rect x="0" y="0" width="860" height="390" fill="#FFFFFF"/>
+
+      <!-- grid -->
+      <g stroke="#E6E5E3" stroke-width="1">
+        <line x1="70" y1="60" x2="820" y2="60"/>
+        <line x1="70" y1="125" x2="820" y2="125"/>
+        <line x1="70" y1="190" x2="820" y2="190"/>
+        <line x1="70" y1="255" x2="820" y2="255"/>
+        <line x1="70" y1="320" x2="820" y2="320"/>
+      </g>
+      <g fill="#B9B6B1" font-size="11" text-anchor="end" font-family="inherit">
+        <text x="62" y="64">9,500</text>
+        <text x="62" y="129">8,125</text>
+        <text x="62" y="194">6,750</text>
+        <text x="62" y="259">5,375</text>
+        <text x="62" y="324">4,000</text>
+      </g>
+
+      <!-- breakeven line 7764 -->
+      <line x1="70" y1="142" x2="820" y2="142" stroke="#E56458" stroke-width="2.5" stroke-dasharray="7 6"/>
+      <g font-family="inherit">
+        <rect x="600" y="118" width="220" height="21" rx="6" fill="#FCE9E7"/>
+        <text x="710" y="133" font-size="12.5" font-weight="700" fill="#C6493E" text-anchor="middle">개인 전체 본전선 7,764</text>
+      </g>
+
+      <!-- index path (shape is illustrative; only labeled points are actual closes) -->
+      <path d="M80,310 C150,290 185,250 215,226 C280,180 340,130 380,112 C405,100 420,88 430,78
+               C470,96 500,150 550,188 C600,218 630,228 660,230 C695,240 715,254 730,258 C755,262 775,264 790,264"
+            fill="none" stroke="#2783DE" stroke-width="3" stroke-linecap="round"/>
+
+      <!-- points -->
+      <g>
+        <circle cx="80" cy="310" r="6" fill="#2783DE" stroke="#FFFFFF" stroke-width="2.5"/>
+        <circle cx="430" cy="78" r="7" fill="#D5803B" stroke="#FFFFFF" stroke-width="2.5"/>
+        <circle cx="790" cy="264" r="7" fill="#2783DE" stroke="#FFFFFF" stroke-width="2.5"/>
+      </g>
+
+      <!-- labels -->
+      <g font-family="inherit" text-anchor="middle">
+        <text x="110" y="336" font-size="12.5" font-weight="700" fill="#2C2C2B">작년 말 4,214</text>
+        <text x="110" y="352" font-size="11.5" fill="#7D7A75">올해 출발점</text>
+
+        <text x="430" y="46" font-size="13" font-weight="700" fill="#B06426">6/22 사상 최고 9,114</text>
+        <text x="430" y="62" font-size="11.5" fill="#B06426">상반기 +101%</text>
+
+        <text x="762" y="290" font-size="13" font-weight="700" fill="#2C2C2B">12/30 폐장 5,177</text>
+        <text x="762" y="306" font-size="11.5" fill="#C6493E">고점 대비 −43%</text>
+      </g>
+
+      <!-- half-year brackets -->
+      <g font-family="inherit">
+        <line x1="80" y1="366" x2="425" y2="366" stroke="#46A171" stroke-width="2"/>
+        <text x="252" y="383" font-size="12" font-weight="700" fill="#2F7A52" text-anchor="middle">상반기 +101.1%</text>
+        <line x1="435" y1="366" x2="790" y2="366" stroke="#E56458" stroke-width="2"/>
+        <text x="612" y="383" font-size="12" font-weight="700" fill="#C6493E" text-anchor="middle">하반기 −38.9%</text>
+      </g>
+
+      <!-- net annual -->
+      <g font-family="inherit">
+        <rect x="80" y="166" width="150" height="44" rx="8" fill="#E5F2FC" stroke="#CBE3F8"/>
+        <text x="155" y="185" font-size="12.5" font-weight="700" fill="#1B6BB8" text-anchor="middle">연간으로는 +22.9%</text>
+        <text x="155" y="202" font-size="11.5" fill="#1B6BB8" text-anchor="middle">G20 대표지수 1위</text>
+      </g>
+    </svg>
+    </div>
+    <div class="legend">
+      <span class="item"><span class="line-sample"></span> 코스피 흐름(개략 — 표기된 세 지점만 실제 종가)</span>
+      <span class="item"><span class="dash-sample"></span> 개인 투자자 전체의 손익분기 지수(추정)</span>
+    </div>
+  </div>
+
+  <div class="section-title">같은 1년, 두 개의 성적표</div>
+  <div class="two">
+    <div class="box">
+      <span class="badge idx">지수 수익률</span>
+      <h3>+22.9% — "1월에 사서 안 팔았다면"</h3>
+      <p>작년 말 종가와 올해 마지막 종가, <b>딱 두 점만</b> 비교한 값이야. 중간에 누가 언제 얼마를 넣었는지는 계산에 안 들어가 — 그래서 <b>경로를 못 보여줘</b>.</p>
+    </div>
+    <div class="box">
+      <span class="badge me">내 계좌 수익률</span>
+      <h3>본전까지 +50% 더 — "돈을 언제 넣었나"</h3>
+      <p>넣은 <b>금액이 큰 시점의 가격</b>이 내 평균 매수가를 끌고 가. 개인의 매수는 지수 7,000~9,000이던 상반기에 몰렸고, 그래서 본전선이 <b>7,764</b>에 찍혔어.</p>
+    </div>
+  </div>
+
+  <div class="section-title">올해 수급 — 누가 팔고 누가 받았나 (한국거래소 결산, 유가증권시장)</div>
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>주체</th><th>2026년</th><th>작년</th><th>손익(추정)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>외국인</b></td><td class="neg">−262조 6,000억</td><td>−9조</td><td class="pos">+48조 3,100억</td></tr>
+        <tr><td><b>개인</b></td><td class="pos">+126조 3,000억</td><td>−19조 6,000억</td><td class="neg">−28조 6,900억</td></tr>
+        <tr><td><b>기관</b></td><td class="pos">+46조 4,000억</td><td>—</td><td class="neg">−7조 6,100억</td></tr>
+        <tr><td><b>기타법인</b><br><span style="font-size:12px;color:#7D7A75">대부분 자사주 매입</span></td><td class="pos">+90조</td><td>—</td><td>—</td></tr>
+      </tbody>
+    </table>
+    <div class="legend">＋는 순매수, −는 순매도 · 손익은 리더스인덱스 추정치(공식 통계 아님)</div>
+  </div>
+
+  <div class="section-title">왜 지수가 올라도 내 계좌는 마이너스일 수 있나</div>
+  <div class="mech">
+    <div class="mstep">
+      <div class="mnum">1</div>
+      <div class="mtxt"><b>상반기 반년 만에 지수가 두 배</b><span class="mdesc">4,214 → 9,114. 오를수록 뉴스가 커지고 뉴스가 커질수록 유입이 늘어</span></div>
+    </div>
+    <div class="mstep">
+      <div class="mnum">2</div>
+      <div class="mtxt"><b>가장 많은 돈이 가장 비쌀 때 들어감</b><span class="mdesc">개인 순매수 126조의 상당 부분이 지수 7,000~9,000 구간에 집중</span></div>
+    </div>
+    <div class="mstep">
+      <div class="mnum">3</div>
+      <div class="mtxt"><b>내 평균 매수가가 지수보다 훨씬 위에 자리잡음</b><span class="mdesc">지수 평균이 아니라 '내가 산 값'의 평균이 기준선이 돼</span></div>
+    </div>
+    <div class="mstep hot last">
+      <div class="mnum">4</div>
+      <div class="mtxt"><b>하반기 −38.9%, 연간은 +22.9%인데 계좌는 −</b><span class="mdesc">지수는 출발점 위로 끝났지만 내 기준선(7,764) 아래로 끝남</span></div>
+    </div>
+    <div class="paradox"><b>⚠️ 그래서 기억할 것</b>"지수가 몇 % 올랐다"는 <b>처음부터 끝까지 들고 있던 사람</b>의 성적표야. 내 성적표는 '얼마나 올랐나'가 아니라 <b>'언제 얼마를 넣었나'</b>가 쓴다 — 급등 구간에서 비중을 키우면 지수가 플러스로 끝나도 내 계좌는 마이너스로 끝날 수 있어.</div>
+  </div>
+
+  <div class="foot">※ 차트는 이해를 돕기 위한 개략도(라벨이 붙은 세 지점만 실제 종가) · 2026.12.30 폐장 기준 · 한국거래소 '2026년 증권시장 결산' 및 리더스인덱스 추정치 기반</div>
+</div>
+</body>
+</html>
